@@ -1,19 +1,15 @@
 ---
-description: Mandatory Epilogik Quality Engineering Standard for testing and validation requests
+description: EQES — run the versioned quality runner for test/validate/regress requests
 alwaysApply: true
 ---
 
-# Epilogik Quality Engineering Standard (EQES)
+# EQES
 
-For every request to test, validate, audit, certify, or review an application, feature, screen, component, or journey:
+When the user asks to test, validate, audit, regress, certify, or "Run EQES":
 
-- Read `epilogik-quality.yml` and `.eqes/pin.json`.
-- Execute via `node scripts/qe.mjs …` (or the pinned runner). Do not replace EQES with ad-hoc commands that claim certification.
-- Prefer: `doctor` → scoped `test` → inspect `qe-results/report.json`.
-- Map natural language: “Run EQES”→`quick`; “Validate this feature”→`feature --target`; “regression”→`regression`; “API/contracts”→feature/regression with contract checks.
-- If the runner is missing, report that and help bootstrap (`EQES_HOME` / `qe install`). Do not claim certification.
-- Never report PASS for a required check that was not executed and verified.
-- Distinguish PASS, FAIL, BLOCKED, NOT_APPLICABLE, and SKIPPED. Observe mode can exit 0 while the gate is still FAIL/BLOCKED — say so explicitly.
-- Do not hide baseline failures. If fixes are authorized, fix, rerun failed checks, then impacted regression.
-- Do not deploy, write to production, or perform destructive operations unless separately authorized.
-- A score is informational and cannot override a failed quality gate.
+1. Use the **target application repo's** `epilogik-quality.yml` and `node scripts/qe.mjs` (not ad-hoc parallel commands; not GitHub Actions).
+2. Pin is `eqes.version` (currently **0.2.0**). Central repo: `epilogik-quality-engineering` / https://github.com/Epilogik/epilogik-quality-engineering
+3. Flow: `doctor` → scoped `test` → read `qe-results/report.json`.
+4. Never invent PASS. Distinguish PASS / FAIL / BLOCKED / NOT_APPLICABLE / SKIPPED.
+5. Observe mode can exit 0 with a failing gate — say so. Do not hide baselines.
+6. Delivery is Homelab/Hostinger over SSH — do not wait on GitHub checks.
