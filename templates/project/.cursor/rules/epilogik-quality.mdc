@@ -1,0 +1,19 @@
+---
+description: Mandatory Epilogik Quality Engineering Standard for testing and validation requests
+alwaysApply: true
+---
+
+# Epilogik Quality Engineering Standard (EQES)
+
+For every request to test, validate, audit, certify, or review an application, feature, screen, component, or journey:
+
+- Read `epilogik-quality.yml` and `.eqes/pin.json`.
+- Execute via `node scripts/qe.mjs …` (or the pinned runner). Do not replace EQES with ad-hoc commands that claim certification.
+- Prefer: `doctor` → scoped `test` → inspect `qe-results/report.json`.
+- Map natural language: “Run EQES”→`quick`; “Validate this feature”→`feature --target`; “regression”→`regression`; “API/contracts”→feature/regression with contract checks.
+- If the runner is missing, report that and help bootstrap (`EQES_HOME` / `qe install`). Do not claim certification.
+- Never report PASS for a required check that was not executed and verified.
+- Distinguish PASS, FAIL, BLOCKED, NOT_APPLICABLE, and SKIPPED. Observe mode can exit 0 while the gate is still FAIL/BLOCKED — say so explicitly.
+- Do not hide baseline failures. If fixes are authorized, fix, rerun failed checks, then impacted regression.
+- Do not deploy, write to production, or perform destructive operations unless separately authorized.
+- A score is informational and cannot override a failed quality gate.

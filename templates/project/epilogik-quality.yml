@@ -1,0 +1,54 @@
+standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  # Prefer workspace EQES_HOME / sibling epilogik-quality-engineering until a published remote exists.
+  source: "workspace"
+profile: full-stack
+# observe = non-blocking exit (CI calibration). enforce = nonzero exit on FAIL/BLOCKED.
+gate_mode: observe
+
+application:
+  name: replace-with-project-name
+  type: full-stack
+
+# Configure real commands supported by this repository.
+# Placeholders intentionally cause BLOCKED status until replaced.
+commands:
+  build: "REPLACE_ME"
+  lint: "REPLACE_ME"
+  unit: "REPLACE_ME"
+  integration: "REPLACE_ME"
+  e2e: "REPLACE_ME"
+  accessibility: "REPLACE_ME"
+  visual: "REPLACE_ME"
+  responsive: "REPLACE_ME"
+  performance: "REPLACE_ME"
+  contract: "REPLACE_ME"
+  security: "REPLACE_ME"
+  reliability: "REPLACE_ME"
+
+quality:
+  functional: required
+  accessibility: optional
+  visual: optional
+  responsive: optional
+  performance: optional
+  security: optional
+  contracts: optional
+  reliability: optional
+
+ui:
+  base_url: "${QE_BASE_URL}"
+  viewports:
+    - mobile
+    - desktop
+
+reporting:
+  directory: "qe-results"
+  formats: [json, html]
+  include_environment_variables: false
+
+environment:
+  notes: "Run only against local/test/staging. Never point EQES at production."
+  requires: []

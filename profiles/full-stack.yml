@@ -1,0 +1,8 @@
+profile: full-stack
+extends:
+  - web-ui
+  - api
+notes:
+  - Deduplicate shared check IDs and command keys.
+  - Keep all applicable UI and backend checks.
+  - Configure critical business journeys explicitly.

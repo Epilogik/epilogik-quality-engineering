@@ -1,0 +1,30 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: library
+gate_mode: observe
+application:
+  name: shared-dotnet
+  type: library
+commands:
+  build: "dotnet build Epilogik.Shared.Dotnet.slnx -c Release --nologo"
+  lint: "dotnet build Epilogik.Shared.Dotnet.slnx -c Release --nologo"
+  unit: "dotnet test Epilogik.Shared.Dotnet.slnx -c Release --nologo --filter Category!=AwsIntegration"
+quality:
+  functional: required
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  performance: optional
+  security: optional
+  contracts: optional
+  integration: optional
+  e2e: not_applicable
+  reliability: optional
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  requires: [dotnet10]

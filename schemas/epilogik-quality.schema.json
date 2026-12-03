@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epilogik.local/schemas/epilogik-quality.schema.json",
+  "title": "EQES Project Configuration",
+  "type": "object",
+  "required": ["standard", "standard_version", "application", "commands", "quality"],
+  "properties": {
+    "standard": { "const": "EQES" },
+    "standard_version": { "type": "string", "minLength": 1 },
+    "eqes": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "source": { "type": "string" },
+        "integrity": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "profile": { "type": "string" },
+    "gate_mode": { "enum": ["observe", "enforce"] },
+    "application": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": [
+            "web-ui",
+            "mobile-web",
+            "api",
+            "backend",
+            "worker",
+            "desktop",
+            "full-stack",
+            "library",
+            "contracts",
+            "infra",
+            "workflows"
+          ]
+        },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["required", "optional", "not_applicable"]
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "required": { "type": "boolean" },
+          "timeout_ms": { "type": "integer", "minimum": 1000 },
+          "adapter": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "base_url": { "type": "string" },
+        "viewports": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "reporting": {
+      "type": "object",
+      "properties": {
+        "directory": { "type": "string" },
+        "formats": {
+          "type": "array",
+          "items": { "enum": ["json", "html"] }
+        },
+        "include_environment_variables": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "notes": { "type": "string" },
+        "requires": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

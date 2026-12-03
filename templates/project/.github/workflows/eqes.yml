@@ -1,0 +1,73 @@
+name: EQES
+
+# Non-blocking observation gate during calibration.
+# Do not add as a required branch-protection check until gate_mode=enforce is approved.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "EQES scope"
+        required: false
+        default: quick
+        type: choice
+        options: [quick, feature, regression, release]
+
+jobs:
+  eqes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Resolve EQES (workspace path or pinned checkout)
+        id: eqes
+        shell: bash
+        run: |
+          set -euo pipefail
+          PIN="$(node -e "const fs=require('fs');const y=fs.readFileSync('epilogik-quality.yml','utf8');const m=y.match(/version:\\s*[\\\"']?([0-9.]+)/);console.log(m?m[1]:'0.2.0')")"
+          echo "pin=${PIN}" >> "$GITHUB_OUTPUT"
+          if [ -n "${{ vars.EQES_REPO || '' }}" ]; then
+            echo "Using EQES_REPO var"
+            git clone --depth 1 --branch "v${PIN}" "${{ vars.EQES_REPO }}" "$RUNNER_TEMP/eqes" \
+              || git clone --depth 1 "${{ vars.EQES_REPO }}" "$RUNNER_TEMP/eqes"
+            echo "home=$RUNNER_TEMP/eqes" >> "$GITHUB_OUTPUT"
+          elif [ -d "$GITHUB_WORKSPACE/../../epilogik-quality-engineering" ]; then
+            echo "home=$GITHUB_WORKSPACE/../../epilogik-quality-engineering" >> "$GITHUB_OUTPUT"
+          elif [ -d ".eqes/runner/dist" ]; then
+            echo "home=" >> "$GITHUB_OUTPUT"
+            echo "local=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "EQES source not available. Set repository variable EQES_REPO to the central EQES git URL, or commit an installed .eqes/runner." >&2
+            exit 1
+          fi
+
+      - name: Build EQES runner
+        if: steps.eqes.outputs.local != '1'
+        working-directory: ${{ steps.eqes.outputs.home }}/runner
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Run EQES (observe)
+        env:
+          EQES_HOME: ${{ steps.eqes.outputs.home }}
+        run: |
+          if [ -f scripts/qe.mjs ]; then
+            node scripts/qe.mjs test --scope "${{ inputs.scope || 'quick' }}" --gate-mode observe
+          elif [ -n "$EQES_HOME" ]; then
+            node "$EQES_HOME/runner/dist/index.js" test --config epilogik-quality.yml --scope "${{ inputs.scope || 'quick' }}" --gate-mode observe
+          else
+            node .eqes/runner/dist/index.js test --config epilogik-quality.yml --scope "${{ inputs.scope || 'quick' }}" --gate-mode observe
+          fi
+
+      - name: Upload EQES report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eqes-report
+          path: qe-results/
+          if-no-files-found: warn

@@ -1,0 +1,32 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: contracts
+gate_mode: observe
+application:
+  name: epilogik-contracts
+  type: contracts
+commands:
+  lint: "git ls-files"
+  unit: "git ls-files catalog envelope identity"
+quality:
+  functional: optional
+  contracts: optional
+  security: optional
+  performance: not_applicable
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+  integration: not_applicable
+  build: not_applicable
+  lint: optional
+  unit: optional
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  notes: "Contract catalog repository; prefer schema/catalog validators when added. Placeholder commands only prove EQES wiring."
+  requires: []

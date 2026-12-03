@@ -1,0 +1,37 @@
+profile: api
+required_dimensions:
+  - functional
+  - contracts
+  - security
+  - performance
+default_checks:
+  - id: lint
+    dimension: functional
+    required: true
+    command_key: lint
+    scopes: [quick, feature, regression, release]
+  - id: unit
+    dimension: functional
+    required: true
+    command_key: unit
+    scopes: [quick, feature, regression, release]
+  - id: integration
+    dimension: functional
+    required: true
+    command_key: integration
+    scopes: [feature, regression, release]
+  - id: contract
+    dimension: contracts
+    required: true
+    command_key: contract
+    scopes: [feature, regression, release]
+  - id: security
+    dimension: security
+    required: true
+    command_key: security
+    scopes: [regression, release]
+  - id: performance
+    dimension: performance
+    required: true
+    command_key: performance
+    scopes: [release]

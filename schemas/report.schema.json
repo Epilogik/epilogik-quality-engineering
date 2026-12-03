@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epilogik.local/schemas/report.schema.json",
+  "title": "EQES Run Report",
+  "type": "object",
+  "required": [
+    "standard",
+    "runnerVersion",
+    "runId",
+    "application",
+    "scope",
+    "startedAt",
+    "finishedAt",
+    "checks",
+    "gate",
+    "gateMode",
+    "gateReason"
+  ],
+  "properties": {
+    "standard": { "const": "EQES" },
+    "standardVersion": { "type": "string" },
+    "runnerVersion": { "type": "string" },
+    "runId": { "type": "string" },
+    "application": { "type": "string" },
+    "applicationType": { "type": "string" },
+    "profile": { "type": ["string", "null"] },
+    "scope": { "enum": ["quick", "feature", "regression", "release"] },
+    "target": { "type": ["string", "null"] },
+    "gateMode": { "enum": ["observe", "enforce"] },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "required", "durationMs"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": {
+            "enum": ["PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE", "SKIPPED"]
+          },
+          "required": { "type": "boolean" },
+          "durationMs": { "type": "number" },
+          "adapter": { "type": "string" },
+          "command": { "type": "string" },
+          "exitCode": { "type": ["integer", "null"] },
+          "summary": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "gate": { "enum": ["PASS", "FAIL", "BLOCKED"] },
+    "gateReason": { "type": "string" },
+    "score": { "type": ["number", "null"] },
+    "caveats": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

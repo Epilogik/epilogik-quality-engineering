@@ -1,0 +1,32 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: api
+gate_mode: observe
+application:
+  name: epilogik-crm
+  type: api
+commands:
+  lint: "dotnet build Epilogik.Crm.slnx -c Release --nologo"
+  unit: "dotnet test Epilogik.Crm.slnx -c Release --nologo --filter FullyQualifiedName!~Integration"
+  integration: "dotnet test Epilogik.Crm.slnx -c Release --nologo"
+  contract: "dotnet test tests/Epilogik.Crm.Tests --filter OpenApiContractTests --nologo"
+  build: "dotnet build Epilogik.Crm.slnx -c Release --nologo"
+quality:
+  functional: required
+  contracts: optional
+  security: optional
+  performance: optional
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+  reliability: optional
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  notes: "Integration/full test may require Docker Testcontainers and NuGet feed auth."
+  requires: [dotnet10, docker]

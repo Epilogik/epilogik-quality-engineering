@@ -1,0 +1,37 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: full-stack
+gate_mode: observe
+application:
+  name: epilogik-web
+  type: full-stack
+  description: Unified Experience Platform host
+commands:
+  build: "npm run build"
+  lint: "npm run gate:static"
+  unit: "npm run test:unit"
+  contract: "npm run test:contract"
+  e2e: "npm run test:e2e:local"
+quality:
+  functional: required
+  contracts: required
+  accessibility: optional
+  visual: not_applicable
+  responsive: optional
+  performance: optional
+  security: optional
+  reliability: optional
+  integration: optional
+ui:
+  base_url: "${QE_BASE_URL}"
+  viewports: [mobile, desktop]
+reporting:
+  directory: qe-results
+  formats: [json, html]
+  include_environment_variables: false
+environment:
+  notes: "Local e2e does not require Homelab. Homelab e2e remains separate and opt-in."
+  requires: [node20, playwright-chromium]

@@ -1,0 +1,30 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: api
+gate_mode: observe
+application:
+  name: epilogik-audit
+  type: api
+commands:
+  build: "dotnet build Epilogik.Audit.slnx -c Release --nologo"
+  lint: "dotnet build Epilogik.Audit.slnx -c Release --nologo"
+  unit: "dotnet test Epilogik.Audit.slnx -c Release --nologo"
+  integration: "dotnet test Epilogik.Audit.slnx -c Release --nologo"
+quality:
+  functional: required
+  contracts: optional
+  security: optional
+  performance: optional
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  notes: "dotnet test needs Docker Testcontainers (postgres, rabbitmq)."
+  requires: [dotnet10, docker]

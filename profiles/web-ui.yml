@@ -1,0 +1,43 @@
+profile: web-ui
+required_dimensions:
+  - functional
+  - accessibility
+  - visual
+  - responsive
+  - performance
+default_checks:
+  - id: lint
+    dimension: functional
+    required: true
+    command_key: lint
+    scopes: [quick, feature, regression, release]
+  - id: unit
+    dimension: functional
+    required: true
+    command_key: unit
+    scopes: [quick, feature, regression, release]
+  - id: e2e
+    dimension: functional
+    required: true
+    command_key: e2e
+    scopes: [feature, regression, release]
+  - id: accessibility
+    dimension: accessibility
+    required: true
+    command_key: accessibility
+    scopes: [feature, regression, release]
+  - id: visual
+    dimension: visual
+    required: true
+    command_key: visual
+    scopes: [feature, regression, release]
+  - id: responsive
+    dimension: responsive
+    required: true
+    command_key: responsive
+    scopes: [feature, regression, release]
+  - id: performance
+    dimension: performance
+    required: true
+    command_key: performance
+    scopes: [regression, release]

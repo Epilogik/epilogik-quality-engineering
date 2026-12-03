@@ -1,0 +1,9 @@
+﻿node_modules/
+runner/node_modules/
+runner/dist/
+*.log
+.DS_Store
+qe-results/
+adoption/evidence/
+.eqes/
+*.eqes-backup

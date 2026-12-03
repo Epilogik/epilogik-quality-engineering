@@ -1,0 +1,31 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: backend
+gate_mode: observe
+application:
+  name: epilogik-ai
+  type: backend
+commands:
+  lint: "python -m ruff check ."
+  unit: "python -m pytest -q -m \"not tier2 and not tier3\""
+  integration: "python -m pytest -q -m tier2"
+  security: "python -m pip check"
+quality:
+  functional: required
+  contracts: optional
+  security: optional
+  performance: optional
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+  build: not_applicable
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  notes: "Requires Python deps from pyproject. Tier2/3 may need services."
+  requires: [python3]

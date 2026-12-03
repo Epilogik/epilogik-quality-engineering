@@ -1,0 +1,36 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: library
+gate_mode: observe
+application:
+  name: epilogik-ui
+  type: library
+  description: Shared Epilogik UI design system
+commands:
+  build: "npm run build-storybook"
+  lint: "npm run typecheck"
+  unit: "npm test"
+  accessibility: "npm run test:a11y"
+  visual: "npm run test:visual"
+quality:
+  functional: required
+  accessibility: required
+  visual: optional
+  build: optional
+  integration: not_applicable
+  e2e: not_applicable
+  responsive: not_applicable
+  performance: optional
+  security: optional
+  contracts: not_applicable
+  reliability: not_applicable
+reporting:
+  directory: qe-results
+  formats: [json, html]
+  include_environment_variables: false
+environment:
+  notes: "Storybook build and vitest/axe run locally. Visual is fail-closed stub until screenshot runner exists."
+  requires: [node20]

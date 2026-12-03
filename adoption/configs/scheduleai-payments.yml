@@ -1,0 +1,29 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: api
+gate_mode: observe
+application:
+  name: scheduleai-payments
+  type: api
+commands:
+  build: "dotnet build src/Payments/ScheduleAI.Payments.slnx -c Release --nologo"
+  lint: "dotnet build src/Payments/ScheduleAI.Payments.slnx -c Release --nologo"
+  unit: "dotnet test src/Payments/ScheduleAI.Payments.slnx -c Release --nologo"
+  integration: "dotnet test src/Payments/ScheduleAI.Payments.slnx -c Release --nologo"
+quality:
+  functional: required
+  contracts: optional
+  security: optional
+  performance: optional
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  requires: [dotnet10]

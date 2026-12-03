@@ -1,0 +1,31 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: infra
+gate_mode: observe
+application:
+  name: epilogik-infra
+  type: infra
+commands:
+  lint: "git ls-files"
+quality:
+  functional: optional
+  contracts: optional
+  security: optional
+  performance: not_applicable
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+  integration: not_applicable
+  unit: not_applicable
+  build: not_applicable
+  lint: optional
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  notes: "Infrastructure/deploy workflows. Map concrete validate scripts as they stabilize."
+  requires: []

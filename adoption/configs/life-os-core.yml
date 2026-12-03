@@ -1,0 +1,29 @@
+﻿standard: EQES
+standard_version: "1.0"
+eqes:
+  version: "0.2.0"
+  source: workspace
+profile: api
+gate_mode: observe
+application:
+  name: life-os-core
+  type: api
+commands:
+  build: "dotnet build LifeOS.sln -c Release --nologo"
+  lint: "dotnet build LifeOS.sln -c Release --nologo"
+  unit: "dotnet test LifeOS.sln -c Release --nologo --filter FullyQualifiedName!~Integration"
+  integration: "dotnet test LifeOS.sln -c Release --nologo"
+quality:
+  functional: required
+  contracts: optional
+  security: optional
+  performance: optional
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  e2e: not_applicable
+reporting:
+  directory: qe-results
+  formats: [json, html]
+environment:
+  requires: [dotnet10]
