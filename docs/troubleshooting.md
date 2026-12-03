@@ -11,6 +11,8 @@ export EQES_HOME=…/epilogik-quality-engineering
 
 Optional: `node "$EQES_HOME/runner/dist/index.js" install --project .`
 
+Or clone tag `v0.2.0` from https://github.com/Epilogik/epilogik-quality-engineering.
+
 ## Configuration invalid / exit 2
 
 - YAML must parse (no duplicate keys).
@@ -26,13 +28,9 @@ A required command is missing, still `REPLACE_ME`, or failed to start. Configure
 
 Expected during calibration. Use `--gate-mode enforce` (or set `gate_mode: enforce`) for nonzero exit.
 
-## CI cannot find EQES
-
-Set repository variable `EQES_REPO` to the published central git URL, or run from a checkout that includes `epilogik-quality-engineering`. Creating that remote/tags requires authorization.
-
 ## Sync conflicts
 
-`qe sync` will not overwrite customized managed files. Inspect the listed paths; use `--force` only if you accept `.eqes-backup` copies.
+`qe sync` will not overwrite customized managed files. Inspect the listed paths; use `--force` only if you accept backups under `.eqes/backups/`.
 
 ## Secrets in reports
 

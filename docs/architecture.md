@@ -3,15 +3,16 @@
 ## Principles
 
 1. **Central SoT** — normative standard, schemas, runner, profiles, and templates live in `epilogik-quality-engineering`.
-2. **Thin app integration** — each application keeps config, Cursor rules/skills, launcher, pin, and optional observe-mode workflow.
+2. **Thin app integration** — each application keeps config, Cursor rules/skills, launcher, pin, and local docs.
 3. **Pinned versions** — apps declare `eqes.version`; upgrades are explicit.
 4. **Honest gates** — missing required results are `BLOCKED`, never `PASS`.
-5. **Observe then enforce** — calibration uses non-blocking exit codes; merge blocking requires owner approval.
+5. **Observe then enforce** — calibration uses non-blocking exit codes; enforce is a local/agent gate (not GitHub Actions).
+6. **Local execution** — EQES runs on developer machines and Cursor agents. Suite delivery is Homelab/Hostinger over SSH.
 
 ## Runtime flow
 
 ```text
-Developer / CI / Cursor
+Developer / Cursor agent
         │
         ▼
  scripts/qe.mjs  ──resolve──►  EQES_HOME | workspace sibling | .eqes/runner

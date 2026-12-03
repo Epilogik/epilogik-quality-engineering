@@ -7,12 +7,11 @@
 - Sync/install/pin launcher
 - Real command adapters for discovered stacks
 - Ecosystem adoption across workspace repos
-- Cursor rule/skill + observe CI template
+- Cursor rule/skill
+- Published GitHub source repo + `v0.2.0` tag (source distribution only — **not** GitHub Actions CI)
 
-## Next (requires decisions or auth)
+## Next
 
-1. Publish independent GitHub/Forgejo remote and `v0.2.0` release artifacts.
-2. Wire `EQES_REPO` in CI; keep observe until calibrated.
-3. Per-app baseline debt tickets (starting with CRM unit FAIL).
-4. Optional deeper adapters: TRX/coverage thresholds, OpenAPI diff, embedded Lighthouse — only after project scripts exist.
-5. Owner-approved promotion to `gate_mode: enforce` per repository.
+1. Per-app baseline debt tickets (starting with known FAIL baselines such as CRM unit).
+2. Owner-approved promotion to `gate_mode: enforce` per repository (local/agent gate, not GitHub checks).
+3. Optional deeper adapters: TRX/coverage thresholds, OpenAPI diff, embedded Lighthouse — only after project scripts exist.

@@ -2,13 +2,14 @@
 
 ## Current state (0.2.0)
 
-All discovered Epilogik application repositories in the workspace have been integrated with:
+Application repositories in the workspace are integrated with:
 
 - pinned `epilogik-quality.yml`
 - `scripts/qe.mjs`
 - Cursor rule + skill
-- observe-mode GitHub workflow
 - `docs/eqes.md`
+
+EQES runs **locally**. There is no GitHub Actions quality workflow.
 
 See `adoption/ADOPTION-REPORT.md` and umbrella `docs/adoption/repository-inventory.md`.
 
@@ -22,22 +23,17 @@ See `adoption/ADOPTION-REPORT.md` and umbrella `docs/adoption/repository-invento
 
 ```bash
 export EQES_HOME=/path/to/epilogik-quality-engineering
-node "$EQES_HOME/scripts/adopt-project.mjs" --project /path/to/app --with-ci
+node "$EQES_HOME/scripts/adopt-project.mjs" --project /path/to/app
 node /path/to/app/scripts/qe.mjs doctor
 node /path/to/app/scripts/qe.mjs test --scope quick
 ```
 
 6. Keep `gate_mode: observe` until baselines are reviewed.
-7. Only then consider `enforce` and branch protection (owner approval).
-
-## Pilot order (executed)
-
-1. Frontend/library: `epilogik-ui` — verified.
-2. Backend/API: `epilogik-crm` — verified (unit baseline FAIL recorded).
+7. Only then consider `enforce` (owner approval). Deploy remains Homelab SSH — not GitHub Actions.
 
 ## Rollout governance
 
 - Standard owner: Epilogik Engineering.
 - Project owner: each application tech lead.
 - Gate semantic changes require VERSION bump + migration notes.
-- Do not weaken existing CI gates to make EQES look green.
+- Do not weaken local quality expectations to make EQES look green.

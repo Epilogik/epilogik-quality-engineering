@@ -1,4 +1,4 @@
-﻿standard: EQES
+standard: EQES
 standard_version: "1.0"
 eqes:
   version: "0.2.0"
@@ -27,5 +27,5 @@ reporting:
   directory: qe-results
   formats: [json, html]
 environment:
-  notes: "Reusable GitHub Actions. Add actionlint when available in CI images."
+  notes: "Host/tooling helpers; GitHub Actions removed from the suite."
   requires: []

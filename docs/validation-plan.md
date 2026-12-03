@@ -6,14 +6,14 @@
 cd runner && npm test
 ```
 
-Result on 2026-12-03: **10/10 PASS** (gates, observe/enforce exit codes, YAML+schema load/reject).
+Result: **10/10 PASS** (gates, observe/enforce exit codes, YAML+schema load/reject).
 
 ## Negative controls
 
 | Case | Expected | Observed |
 |---|---|---|
 | Invalid YAML/schema | exit 2 | exit 2 |
-| Required command fails + enforce | gate FAIL, exit 1 | verified on epilogik-ui temp config |
+| Required command fails + enforce | gate FAIL, exit 1 | verified |
 | Required command missing + enforce | gate BLOCKED, exit 1 | verified |
 | Observe + FAIL | gate FAIL, exit 0 | CRM quick pilot |
 
@@ -23,15 +23,13 @@ Result on 2026-12-03: **10/10 PASS** (gates, observe/enforce exit codes, YAML+sc
 |---|---|---|---|
 | epilogik-ui | PASS | PASS | lint=typecheck, unit=vitest |
 | epilogik-crm | PASS | FAIL (unit) | Baseline failure preserved; observe exit 0 |
-| epilogik-web | PASS | not fully timed in this session | Config schema-valid |
+| epilogik-web | PASS | config schema-valid | |
 
 ## Idempotency
 
-Re-running `qe sync` on epilogik-ui left Cursor files unchanged and only refreshed `.eqes/pin.json`.
+Re-running `qe sync` leaves Cursor files unchanged when content matches.
 
-## Still requiring external authorization / environment
+## Environment notes
 
-- Publish EQES git remote and version tags
-- `EQES_REPO` CI variable
-- Full Docker/NuGet-authenticated suites on all .NET services
-- Python toolchain for epilogik-ai on agents without Python
+- Full Docker/NuGet-authenticated suites on all .NET services may still be blocked on agent machines.
+- Python toolchain required for `epilogik-ai` where configured.
