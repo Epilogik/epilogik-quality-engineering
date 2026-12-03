@@ -50,8 +50,13 @@ Without `EQES_REPO`, CI cannot resolve EQES unless a workspace monorepo checkout
 2. Check out / point `EQES_HOME` at that version.
 3. Re-run `install` and `doctor`.
 
-## Authorization blockers
+## Published source (0.2.0)
 
-- Creating `github.com/Epilogik/epilogik-quality-engineering` (or equivalent) remote
-- Publishing release tags / packages
-- Setting org-level `EQES_REPO` variables and branch protection
+- Repo: https://github.com/Epilogik/epilogik-quality-engineering
+- Tag: `v0.2.0`
+- App CI workflows check out that tag into `.eqes-src` (override with `vars.EQES_REPO` if needed)
+
+## Remaining authorization
+
+- Org-wide default `EQES_REPO` variable (optional; workflows already default the GitHub URL)
+- Promoting `gate_mode: enforce` and branch protection per app (tech-owner approval)
