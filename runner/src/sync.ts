@@ -99,7 +99,9 @@ export async function syncProjectFiles(
       continue;
     }
     if (options.force) {
-      const backup = `${dest}.eqes-backup`;
+      const backupDir = join(projectRoot, ".eqes", "backups");
+      await ensureDir(backupDir);
+      const backup = join(backupDir, rel.replace(/[\\/]/g, "__"));
       await copyFile(dest, backup);
       await copyFile(src, dest);
       result.written.push(rel);
