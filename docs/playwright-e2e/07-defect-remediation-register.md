@@ -1,0 +1,19 @@
+# Defect remediation register
+
+Separate **product** defects from **EQES platform** defects. Platform changes to the certified candidate require explicit approval.
+
+| ID | Class | Surface | Summary | Status | Evidence |
+|---|---|---|---|---|---|
+| PW-EQES-001 | integration | epilogik-web | Playwright reporter did not emit `qe-results/playwright.json` for native adapter | corrected (config/scripts) | this initiative |
+| PW-EQES-002 | integration | epilogik-web | EQES Linux image has no browsers; probe showed chromium missing | mitigated via `eqes-ensure-playwright.mjs` | docker probe |
+| PW-EQES-003 | coverage | epilogik-web | Hermetic a11y/responsive/reliability gaps for signed-out surfaces | corrected (new specs) | `eqes-local-*.spec.ts` |
+| PW-EQES-004 | platform-constraint | EQES 0.4.0 | `checks.reliability` hard-requires adapter=`dotnet-test`; browser reliability cannot use native Playwright adapter without candidate change | documented workaround: fold into `commands.e2e`; quality.reliability=not_applicable | `runner/src/runner.ts` |
+| PW-RUN-* | product | (fill on failure) | Application defects found during EQES Playwright runs | open/fixed/verified | `qe-results/` |
+
+## Platform defects (approval required before candidate change)
+
+| ID | Summary | Proposed change | Approval |
+|---|---|---|---|
+| EQES-PLAT-REL-001 | Allow `reliability` check to use `playwright` (or structured generic) evidence for web-ui/full-stack | Relax adapter lock in `runner.ts` for non-.NET profiles | **requested — do not implement until approved** |
+
+Adapter behavior (BLOCKED on missing JSON / FAIL on zero tests) is treated as correct.

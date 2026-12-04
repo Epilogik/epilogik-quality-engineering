@@ -17,7 +17,10 @@ commands:
   boundaries: "node ./node_modules/dependency-cruiser/bin/dependency-cruise.mjs --config .dependency-cruiser.cjs --output-type json --output-to qe-results/depcruise.json --validate apps packages"
   unit: "npm run test:unit"
   contract: "npm run test:contract"
-  e2e: "npm run test:e2e:local"
+  e2e: "npm run test:e2e:eqes"
+  accessibility: "npm run test:e2e:eqes:a11y"
+  visual: "npm run test:e2e:eqes:visual"
+  responsive: "npm run test:e2e:eqes:responsive"
   security: "npm audit --json > qe-results/npm-audit.json"
 checks:
   # Turbo-wrapped lint/unit do not yet emit single structured reports — use generic until reporters are wired.
@@ -31,6 +34,16 @@ checks:
     adapter: npm-audit
   e2e:
     adapter: playwright
+    timeout_ms: 1800000
+  accessibility:
+    adapter: playwright
+    timeout_ms: 900000
+  visual:
+    adapter: playwright
+    timeout_ms: 900000
+  responsive:
+    adapter: playwright
+    timeout_ms: 900000
   typecheck:
     adapter: typescript
 quality:
@@ -39,19 +52,21 @@ quality:
   boundaries: required
   contracts: required
   accessibility: optional
-  visual: not_applicable
+  visual: optional
   responsive: optional
   performance: optional
   security: optional
-  reliability: optional
+  reliability: not_applicable
   integration: optional
 ui:
   base_url: "${QE_BASE_URL}"
-  viewports: [mobile, desktop]
+  viewports: [mobile, tablet, desktop]
 reporting:
   directory: qe-results
   formats: [json, html]
   include_environment_variables: false
 environment:
-  notes: "Local e2e does not require Homelab. Structured ESLint/Vitest JSON reporters are a follow-up for full native evidence on turbo tasks."
+  notes: >
+    Hermetic Playwright via native adapter (qe-results/playwright.json). Homelab journeys
+    require EPILOGIK_E2E_HOMELAB=1. Browsers installed by scripts/eqes-ensure-playwright.mjs.
   requires: ["node>=20", "playwright-chromium"]
