@@ -1,4 +1,4 @@
-import type { CheckResult, CheckSpec, ProjectConfig } from "../types.js";
+import type { CheckResult, CheckSpec, ProjectConfig, Scope } from "../types.js";
 
 export type AdapterContext = {
   config: ProjectConfig;
@@ -7,6 +7,12 @@ export type AdapterContext = {
   required: boolean;
   command?: string;
   timeoutMs: number;
+  artifactDir: string;
+  runId: string;
+  scope: Scope;
+  evidenceDir?: string;
+  excerptChars: number;
+  maxLogBytes: number;
 };
 
 export type Adapter = {

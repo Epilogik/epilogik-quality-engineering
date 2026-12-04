@@ -1,0 +1,5 @@
+# The receipt binds the exact driver bytes as well as the captured evidence.
+*/* -text
+*/** -text
+/replay.mjs -text
+/README.md text eol=lf

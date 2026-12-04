@@ -1,15 +1,18 @@
-﻿standard: EQES
+standard: EQES
 standard_version: "1.0"
 eqes:
-  version: "0.2.0"
-  source: workspace
+  version: "0.4.0"
+  source: "https://github.com/Epilogik/epilogik-quality-engineering"
 profile: infra
 gate_mode: observe
 application:
   name: epilogik-infra
   type: infra
 commands:
-  lint: "git ls-files"
+  lint: >-
+    bash -n deploy/homelab/host/epilogik-deploy
+    && node "${EQES_HOME:-.eqes}/runner/dist/semantic-files.js" compose-services deploy/homelab/compose
+  unit: "bash deploy/homelab/host/test-install-env.sh"
 quality:
   functional: optional
   contracts: optional
@@ -19,13 +22,22 @@ quality:
   visual: not_applicable
   responsive: not_applicable
   e2e: not_applicable
-  integration: not_applicable
-  unit: not_applicable
+  integration: optional
+  unit: required
   build: not_applicable
-  lint: optional
+  lint: required
 reporting:
   directory: qe-results
   formats: [json, html]
 environment:
-  notes: "Infrastructure/deploy workflows. Map concrete validate scripts as they stabilize."
+  notes: "Homelab host deployer Bash syntax and Compose service structure; existing install-env/rollback-env regression uses temporary files, no deployment."
+  not_applicable_reasons:
+    build: "Infrastructure manifests and host scripts are interpreted; there is no compiled product."
+    typecheck: "These Bash scripts and Compose manifests have no compiler typecheck."
+    architecture: "No application module dependency graph is owned here."
+    performance: "Load tests target running deployments, not the static manifest repository."
+    accessibility: &no_ui "The infrastructure repository has no rendered product UI."
+    visual: *no_ui
+    responsive: *no_ui
+    e2e: "No end-user browser flow is shipped by the infrastructure repository."
   requires: []

@@ -1,0 +1,10 @@
+{
+  "previous": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+  "current": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "previousCommit": "1ef2f8bb27cd907c7f557017134dace640c4f52e",
+  "currentCommit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+  "changedExecutableMembers": [
+    "runner/dist/adapters/run-evidence.js",
+    "runner/dist/gates.js"
+  ]
+}

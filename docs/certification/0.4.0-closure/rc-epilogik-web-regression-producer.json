@@ -1,0 +1,102 @@
+{
+  "target": "epilogik-web",
+  "sources": {
+    "ui": {
+      "gitHead": "34e9b30da0994557f1df6a21a3d54dbf7126d381",
+      "archiveSha256": "8c7991c67d94a3caa114541203d20f5d6ced3e7eb1e29f64df69a63d0651435f",
+      "files": 274,
+      "configSha256": "a9a0d6bc1da2170847ff52beae2c1de3b54b73b35bcfd06de7bc73eebe24953f",
+      "lockSha256": "8e375aea55a644df819dadaeac3c17526fffb1ce7f0d03f3d2549c47c442865b"
+    },
+    "web": {
+      "gitHead": "22d014780cada66ff602fbe910d6b780939a9070",
+      "archiveSha256": "79289e27b3cd1e48d790d934ca53977e2257bfe32846725b68ce5d94a9b2ea67",
+      "files": 2127,
+      "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+      "lockSha256": "f10e997650e4319e6d06eba2bade6e0eed56940287fc8d09b1e018296b14e8e2"
+    }
+  },
+  "imageId": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+  "toolchainImageId": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+  "producerBaseCommit": "eac1f0f29ea7dd97366cf042866d7fd20aa42cad",
+  "producerCommit": null,
+  "sourceBasis": "Frozen working compiled dist; the source commit is a base only. The edited gates.ts and its emitted gates.js were not represented by the base commit alone.",
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "producerReceipt": "rc-epilogik-web-regression.json",
+  "receiptSha256": "8a658872e9b726995f15052ed83d19f802e63d092a3f8e6ae7549cb2be847c05",
+  "results": "products/web/epilogik-web/qe-results",
+  "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+  "scope": "regression",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "processExit": 1,
+  "doctorExit": 0,
+  "statusCounts": {
+    "PASS": 5,
+    "FAIL": 3,
+    "BLOCKED": 0,
+    "SKIPPED": 7,
+    "NOT_APPLICABLE": 1
+  },
+  "requiredCounts": {
+    "PASS": 5,
+    "FAIL": 2,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "requiredFailed": [
+    "contract",
+    "e2e"
+  ],
+  "requiredBlocked": [],
+  "optionalFailed": [
+    "security"
+  ],
+  "previousRunId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "previousGate": "FAIL",
+  "previousArtifacts": {
+    "report.json": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+    "report.html": "19bab5e52890e93083b72f1992936719ebd4f8f594c91c85588104e6561814e3",
+    "current.json": "d40f3dcc66e8505d09c4b1c9b4e07f1b0325cb07f2f52a79fb8861a52881f00e",
+    "gate.env": "22e23336755448a03cbf6f0d79dd873937e79a8d7d5c643cd4669cbf21376747"
+  },
+  "previousHistory": "products/web/epilogik-web/qe-results/history/343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "previousProducerEvidence": "web-regression-history/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/retained.json",
+  "preparationLog": "rc-epilogik-web-regression-prepare.log",
+  "preparationSha256": "7d9fd4a4cfe23a7e9d549d11b2a8642d4297c7e3ebc3ac9efff574e15b63f2d6",
+  "executionEgress": "Independent internal Docker network; fixed-target TLS only to fonts.googleapis.com, fonts.gstatic.com and registry.npmjs.org. No DB, Homelab, host port, Docker socket, publication, or remote Git.",
+  "sourceProof": "rc-epilogik-web-regression-6daf9ca1-2ac4-48d2-be82-549143bb90d7-source.json",
+  "sourceProofSha256": "829318c96ab5fa01aa67c76a5dc03d8efeefa17b26a3f2770c7f31da967dc067",
+  "inputProof": "rc-epilogik-web-regression-6daf9ca1-2ac4-48d2-be82-549143bb90d7-inputs.json",
+  "inputProofSha256": "760c4fedbcee79f5fa88b9e82f0210d5338f90a799e55d2b8ec30b290520275a",
+  "causeProof": "rc-epilogik-web-regression-6daf9ca1-2ac4-48d2-be82-549143bb90d7-causes.json",
+  "causeProofSha256": "0a76e8c52f2fc1048a052e55e52cac3b4a2b7507834d79055973d499c16059aa",
+  "files": {
+    "report.json": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+    "report.html": "0bbe849c60f65a3c65f31eaa6bfd60bbe765a7b8cb3180a8193f0140d8049541",
+    "current.json": "51df4bf44ffd6ac662aacf846cdd707d33a59ca7d0c270f9efee09bbf5db109a",
+    "gate.env": "df0b5355c57299efb669dab35bcd1e62e0d8b84938f255d8f78f6558ca9ac96a"
+  },
+  "relativeLogs": {
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/build.log": "60ff50f350b464f26e40d57bd1b8bb1af241c3427b6462e423e70b6300068c60",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/lint.log": "e176a49081def29495772be63cf29fa417b3d24ff0c8e7cb01cb463d3b84297d",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/typecheck.log": "8d914ea761bd738b75eca73a07ada50b841ce48785ac99f782341dc04d290415",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/contract.log": "b0737dc088f3c697177541509bcd0d9e1637e9b444566828f3d54e857de39ab3",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/security.log": "3d759e899800992f9a6d5b8902395d4d556bce07ae9987ccaaab3d90a3fef120",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/boundaries.log": "06b0d2fdb6d93c572377397d0db00c8ec2233d4b475f675d85cadb458764ef9f",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/unit.log": "9057a3250200e6ab9f03e8e088cc1f6ed6ad3ea9ea833573870bbd14a73e2422",
+    "logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/e2e.log": "c57d90dfef9be823fc16c9b2674c31b9536c80c9946120ab18dc7a681d998bbe"
+  },
+  "currentRunAuxiliaryArtifacts": {
+    "depcruise.json": "9a80c8468f8b6e5480489acd360c087a608f21e258c3a81d16b9e41702b1e797",
+    "npm-audit.json": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3"
+  },
+  "preExistingUnattributed": {
+    "location": "products/web/epilogik-web/qe-results/history/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/pre-existing-unattributed",
+    "files": {
+      "depcruise.json": "9ed750cf208b2a2d1c297e26222ffd2027f1a090cecf26a597cf4277c4582c7f"
+    },
+    "note": "These loose files predated promotion but are not claimed as outputs of the previous run. Their prior bytes were saved before replacement."
+  }
+}

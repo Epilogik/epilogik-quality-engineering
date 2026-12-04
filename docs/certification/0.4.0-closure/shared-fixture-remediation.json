@@ -1,0 +1,174 @@
+{
+  "mandate": "FINAL-PATCH-27",
+  "category": 5,
+  "classification": "Consumer test infrastructure",
+  "project": "platform/shared-dotnet",
+  "historical": {
+    "runId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+    "gate": "PASS",
+    "optionalIntegration": "FAIL",
+    "selectedOutcome": "FAIL",
+    "message": "Timed out after 60s waiting for: consumer topology",
+    "evidence": {
+      "workspacePath": "platform/shared-dotnet/qe-results/logs/04d013d3-ada5-47cd-bf9c-c0f228a79774/integration.log",
+      "sha256": "5626909e264933129e27a2bf405aac9df994cdb5b96d83bbbfe7f5c49d1fa6db"
+    },
+    "messagingE2E": {
+      "passed": 11,
+      "skipped": 3
+    },
+    "unit": "PASS",
+    "canonicalResultHashesRechecked": {
+      "report.json": "a037103a6759bb97de8560d2ddb1f4733618694d3934894fec66efdda96e2b69",
+      "report.html": "ada5441b7384b94f812c19e903ed0a43f0a076faeb22fd556f014faf495956c9",
+      "current.json": "ebf94590f6c153804253e58dbb47612fa670639f4508b6e1d7c5e4b00c9dde0e",
+      "gate.env": "b1f7cd8777e182bc45b743e3b974901bc544a08d8f0bc151552bbcc214c5117e"
+    }
+  },
+  "correction": {
+    "branch": "fix/outbox-recovery-testcontainers-endpoint",
+    "baseCommit": "2f8fa278de5a7a09eb9a7f3709a77180099b452d",
+    "fixtureCommit": "5f7f3c1a61d501d91b767c03660414c1a9ad0427",
+    "file": "tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs",
+    "patch": {
+      "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/fixture.patch",
+      "sha256": "4c4abd2c2a4d8112df0412ba263d8f3cff7ea620f97349b346128e772fae9dcb"
+    },
+    "change": "Use Rabbit.Hostname and Rabbit.GetMappedPublicPort(AmqpPort) to connect to the private broker; WithPortBinding still binds the same preselected host port across restarts.",
+    "unchanged": "All test methods, waits and assertions, synthetic broker credentials, queue topology and restart behavior were left intact. The original source archive's fixture and selected test were checked against the Git base (LF-normalized).",
+    "localCheckout": "Fast-forwarded from baseCommit to fixtureCommit; the complete porcelain status of tracked and untracked changes was identical before and after the fast-forward."
+  },
+  "source": {
+    "stageRunId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+    "sourceArchiveSha256": "15e6a2ffb37fe594c2c110017a4f7a21849faa692dda331170251c4ae401d494",
+    "stagedTestProjectAssetsSha256": "52d0d365e6cc82f6ca96acbb399408414664bb40a93c7c6d9b9d56076fce1a2d",
+    "offlinePackageCount": 55,
+    "base": "2f8fa278de5a7a09eb9a7f3709a77180099b452d",
+    "commit": "5f7f3c1a61d501d91b767c03660414c1a9ad0427",
+    "branch": "fix/outbox-recovery-testcontainers-endpoint",
+    "path": "tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs",
+    "fixtureBeforeSha256": "83f459572721cbe1d1326f7f01535c4d8b48416c72bd50be356efd0bb467a9c4",
+    "fixtureAfterSha256": "59f753dc84f69f82ebf44159bb478597579826c854873870dd9b29c6aa8eaa35",
+    "testFile": "tests/Epilogik.Shared.Tests/Messaging/OutboxPublisherRecoveryTests.cs",
+    "testFileSha256": "0b4814b9b1a9f13a18a5b70a8a268fba7d3143e31376347ec30efd128d571f21",
+    "consumerConfigSha256": "de336ec977a999b86d2d15bc02ca6d2e6a839479d4cdd7014149d0a8f866ad39",
+    "launcherSha256": "6ca4cf6f6d48c146dde4200f95de133483522064f2f338775be88697835b692d",
+    "engineArchiveSha256": "49ad2fb203da0f8e413ca9cc5e8f23e747dba503f19a8219f20b315dd5a263f3",
+    "linuxImage": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+    "test": "Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect",
+    "manifest": {
+      "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/source.json",
+      "sha256": "d67f8890063d3d6171df8d9938bbf65032608a5d2ccfb1c513a7b99130eccf0f"
+    },
+    "scope": "Copy of the original staged working-tree archive (including its prior application edits), with exactly the committed fixture substituted. This is not a clean-tree build of the commit. No live product directory or canonical qe-results was mounted into the selected runner."
+  },
+  "preliminaryAttempt": {
+    "runId": "9510a6f0-b3fa-4143-a541-7197bd2353de",
+    "gate": "FAIL",
+    "build": "FAIL",
+    "integration": "BLOCKED",
+    "reason": "The original package-source mapping excluded the temporary offline feed (NU1100); no test ran and no broker was created. Retried in a new directory with an explicit local NuGet mapping.",
+    "report": {
+      "path": "docs/certification/0.4.0-closure/shared-fixture-runs/44228b71-a7c6-4f15-90a9-3ac43fd9f4aa/report.json",
+      "sha256": "2bc77a205d89902d3558204501c33bc43430d8485d6cafe62594c1a8402d77c0"
+    }
+  },
+  "execution": {
+    "runId": "ab56af28-7ee0-4167-a4de-051df0553b7c",
+    "runnerVersion": "0.4.0",
+    "scope": "feature",
+    "target": "Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect",
+    "startedAt": "2026-12-04T02:34:44.650Z",
+    "finishedAt": "2026-12-04T02:39:39.865Z",
+    "procedure": "The project-local launcher ran doctor, then test --scope feature --target <fully qualified case> --require-gate-pass, inside a single Linux container with a frozen copy of the central runner. The scoped consumer config builds only the test project plus dependencies, runs only the named integration test, and makes that test and the Docker API required. Restore used a read-only local NuGet source and a fresh package directory; audit disabled for this selected build.",
+    "exactConsumerConfiguration": false,
+    "consumerConfig": {
+      "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/consumer.yml",
+      "sha256": "de336ec977a999b86d2d15bc02ca6d2e6a839479d4cdd7014149d0a8f866ad39"
+    },
+    "selectedConfig": {
+      "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/selected.yml",
+      "sha256": "d0c4d29209ab174aff569d58ef6062a130ee7c29942d595f88db2108362a9bef"
+    },
+    "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+    "host": "Local Docker Desktop Linux daemon only",
+    "socket": "EQES_DOCKER_SOCK=1; DOCKER_HOST=unix:///var/run/docker.sock; explicit /var/run/docker.sock bind",
+    "endpoint": "TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal; host-gateway mapping; no RABBITMQ_URL or Homelab credentials supplied",
+    "isolatedBroker": {
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "testcontainersSession": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20",
+      "amqpPort": 5672,
+      "mappedHostPort": 37003,
+      "destroyed": true,
+      "proof": "Creation ID matches the selected native TRX; the matching daemon events record queue inspection and destruction."
+    },
+    "doctor": {
+      "exit": 0,
+      "log": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/doctor.log",
+        "sha256": "22dc795bf08d9e261589639dd677e567f106abbf8ccb1a99ca205edb2cf1e9bd"
+      }
+    },
+    "processExit": 0,
+    "gate": "PASS",
+    "gatePassed": true,
+    "build": "PASS",
+    "integration": "PASS",
+    "prerequisites": [
+      {
+        "id": "dotnet",
+        "status": "PASS"
+      },
+      {
+        "id": "docker-api",
+        "status": "PASS"
+      }
+    ],
+    "nativeTrx": {
+      "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/trx/integration/selected.trx",
+      "sha256": "f3f6dd853f064985f50b205d06f8f0dc13f302b88fbcba0a93ca88129846f162",
+      "runId": "20da145c-4d1a-48df-9501-a5a8b605b87b",
+      "testId": "19b0de49-95ab-564a-23f3-27cb0b2ec366",
+      "test": "Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect",
+      "outcome": "Passed",
+      "startedAt": "2026-12-04T02:38:15.6323397+00:00",
+      "finishedAt": "2026-12-04T02:39:39.0845111+00:00",
+      "durationMs": 14939.889000000001,
+      "total": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "artifacts": {
+      "directory": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1",
+      "report": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/report.json",
+        "sha256": "9cb20bbaa3ef3ff1e252c9bb86194565ab7d50e2925c98c44829a5cda6e24de6"
+      },
+      "current": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/current.json",
+        "sha256": "d0e909d2fe38d94e0daa6071a23b101c4341bf14ec7e2788e73c1f3519bc21c5"
+      },
+      "gate": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/gate.env",
+        "sha256": "0ec0465fbb8e1a40ce077c09ad61d7b859866913c18c8a9f0c707d232828af94"
+      },
+      "testLog": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/test.log",
+        "sha256": "f31b112593c6857fab231f88d51008f38df89187c5c2859d7c0b9bcaffae0010"
+      },
+      "execution": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/execution.json",
+        "sha256": "960f9c2ea1688aec71dc5a714218083bec52c60d2415f4b9aa10294f79a8390d"
+      },
+      "verifiedStagedPackageContent": {
+        "path": "docs/certification/0.4.0-closure/shared-fixture-runs/7fd35f60-1d55-453f-84bf-4ced9949f3c1/package-content.json",
+        "sha256": "22ae3c07144d7f45bb67d401c80a16a634845520daff44328f6006c338c61a89"
+      }
+    }
+  },
+  "interpretation": "The previously failing duplicate-publish case now reached the consumer topology, observed at least three deliveries and asserted exactly one business effect for the message ID.",
+  "limitations": "Only the selected integration case is evidenced. Broker restart scenarios, full Shared integration, regression and product certification were not rerun or claimed. No remote Git operation, tag, deployment, Homelab connection, central-runner change or canonical result-pointer update by this run."
+}

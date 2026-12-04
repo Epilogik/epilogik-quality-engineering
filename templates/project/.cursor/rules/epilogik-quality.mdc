@@ -8,8 +8,11 @@ alwaysApply: true
 When the user asks to test, validate, audit, regress, certify, or "Run EQES":
 
 1. Use the **target application repo's** `epilogik-quality.yml` and `node scripts/qe.mjs` (not ad-hoc parallel commands; not GitHub Actions).
-2. Pin is `eqes.version` (currently **0.2.0**). Central repo: `epilogik-quality-engineering` / https://github.com/Epilogik/epilogik-quality-engineering
-3. Flow: `doctor` → scoped `test` → read `qe-results/report.json`.
-4. Never invent PASS. Distinguish PASS / FAIL / BLOCKED / NOT_APPLICABLE / SKIPPED.
-5. Observe mode can exit 0 with a failing gate — say so. Do not hide baselines.
-6. Delivery is Homelab/Hostinger over SSH — do not wait on GitHub checks.
+2. Pin is `eqes.version` (currently **0.4.0**). Central repo: `epilogik-quality-engineering` / https://github.com/Epilogik/epilogik-quality-engineering
+3. **Execution OS is Linux only.** From Windows/macOS hosts use `scripts/host-qe.mjs` (Docker) or WSL2 — never treat native Windows/macOS Node as the EQES runtime.
+4. Flow: `doctor` → scoped `test` → read `qe-results/report.json` and `qe-results/gate.env`.
+5. Never invent PASS. Distinguish PASS / FAIL / BLOCKED / NOT_APPLICABLE / SKIPPED.
+6. Observe mode can exit 0 with a failing gate — say so. Completion requires `gatePassed=true`, not process exit 0.
+7. A quick/feature PASS is not full application certification; use regression/release for broader claims.
+8. For ordinary application work, understand and implement the requested change, run the affected tests and the appropriate EQES scope, fix introduced defects, rerun affected checks and report the resulting gate. Do not run every product for an isolated change. Expand scope for shared runner, library, contract, infrastructure or multi-product changes.
+9. A gate result does not authorize deployment. When authorized, delivery is Homelab/Hostinger over SSH; do not wait on GitHub checks.

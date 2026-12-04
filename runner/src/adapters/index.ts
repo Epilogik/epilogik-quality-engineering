@@ -1,13 +1,26 @@
 import { genericCommandAdapter } from "./generic.js";
+import { dotnetTestAdapter } from "./dotnet-test.js";
+import { dotnetBuildAdapter } from "./dotnet-build.js";
+import { typescriptAdapter } from "./typescript.js";
+import { eslintAdapter } from "./eslint.js";
+import { vitestAdapter } from "./vitest.js";
+import { playwrightStructuredAdapter } from "./playwright-structured.js";
+import { depcruiseAdapter } from "./depcruise.js";
+import { npmAuditAdapter } from "./npm-audit.js";
+import { openApiAdapter } from "./openapi.js";
+import { warningBaselineAdapter } from "./warning-baseline.js";
+import { performanceAdapter } from "./performance.js";
+import { coverageAdapter } from "./coverage.js";
+import { pythonEvidenceAdapter } from "./python.js";
 import type { Adapter, AdapterContext } from "./types.js";
 import type { CheckResult } from "../types.js";
 import { isPlaceholderCommand } from "../process.js";
 
-/**
- * Named adapters document prerequisites and map to the same generic executor
- * when the project supplies a real command. They never invent PASS without execution.
- */
-async function namedWrapper(adapterId: string, prerequisiteHint: string, ctx: AdapterContext): Promise<CheckResult> {
+async function namedWrapper(
+  adapterId: string,
+  prerequisiteHint: string,
+  ctx: AdapterContext
+): Promise<CheckResult> {
   if (isPlaceholderCommand(ctx.command)) {
     return {
       id: ctx.spec.id,
@@ -22,25 +35,31 @@ async function namedWrapper(adapterId: string, prerequisiteHint: string, ctx: Ad
         : `Optional ${adapterId} check is not configured.`,
       exitCode: null,
       durationMs: 0,
-      reason: "missing_command"
+      reason: "missing_command",
+      failureCategory: "missing_command"
     };
   }
-  const result = await genericCommandAdapter.run({ ...ctx });
+  const result = await genericCommandAdapter.run(ctx);
   return { ...result, adapter: adapterId };
 }
 
 export const adapters: Record<string, Adapter> = {
   "generic-command": genericCommandAdapter,
-  playwright: {
-    id: "playwright",
-    description: "Playwright E2E / browser checks via project command",
-    run: (ctx) =>
-      namedWrapper(
-        "playwright",
-        "Provide commands.e2e that runs your Playwright suite (browsers must be installed).",
-        ctx
-      )
-  },
+  "dotnet-test": dotnetTestAdapter,
+  "dotnet-build": dotnetBuildAdapter,
+  typescript: typescriptAdapter,
+  eslint: eslintAdapter,
+  vitest: vitestAdapter,
+  playwright: playwrightStructuredAdapter,
+  "dependency-cruiser": depcruiseAdapter,
+  "npm-audit": npmAuditAdapter,
+  openapi: openApiAdapter,
+  "warning-baseline": warningBaselineAdapter,
+  performance: performanceAdapter,
+  coverage: coverageAdapter,
+  pytest: pythonEvidenceAdapter("pytest"),
+  ruff: pythonEvidenceAdapter("ruff"),
+  pyright: pythonEvidenceAdapter("pyright"),
   "axe-core": {
     id: "axe-core",
     description: "axe-core accessibility checks via project command",
@@ -53,11 +72,11 @@ export const adapters: Record<string, Adapter> = {
   },
   lighthouse: {
     id: "lighthouse",
-    description: "Lighthouse / performance via project command",
+    description: "Lighthouse / frontend performance via project command (not API load)",
     run: (ctx) =>
       namedWrapper(
         "lighthouse",
-        "Provide commands.performance that runs Lighthouse or an equivalent lab measurement against a non-production URL.",
+        "Provide commands.performance against a non-production URL. Use adapter performance for API load (k6/NBomber JSON).",
         ctx
       )
   },
@@ -72,4 +91,8 @@ export const adapters: Record<string, Adapter> = {
 export function resolveAdapter(id?: string): Adapter {
   if (id && adapters[id]) return adapters[id]!;
   return genericCommandAdapter;
+}
+
+export function knownAdapterIds(): Set<string> {
+  return new Set(Object.keys(adapters));
 }

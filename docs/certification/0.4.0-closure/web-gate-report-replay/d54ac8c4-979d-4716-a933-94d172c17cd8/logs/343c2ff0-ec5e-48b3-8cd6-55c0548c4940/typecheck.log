@@ -1,0 +1,27 @@
+# EQES check log
+# command: npm run typecheck
+# cwd: /suite/products/web/epilogik-web
+# started: 2026-12-04T03:34:09.096Z
+
+[stdout] 
+> epilogik-web@0.1.0 typecheck
+> turbo run typecheck --filter=@epilogik/web-app
+
+[stderr] • turbo 2.10.11
+[stdout] 
+   • Packages in scope: @epilogik/web-app
+   • Running typecheck in 1 packages
+   • Remote caching disabled
+
+[stdout] @epilogik/web-app:typecheck: cache miss, executing 1ce63bc93dca1a5e
+[stdout] @epilogik/web-app:typecheck: 
+@epilogik/web-app:typecheck: > @epilogik/web-app@0.1.0 typecheck
+@epilogik/web-app:typecheck: > tsc --noEmit
+@epilogik/web-app:typecheck: 
+[stdout] 
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    1m54.638s 
+
+
+# finished: 2026-12-04T03:36:04.159Z

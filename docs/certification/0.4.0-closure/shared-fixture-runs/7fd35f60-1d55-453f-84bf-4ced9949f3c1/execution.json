@@ -1,0 +1,73 @@
+{
+  "startedAt": "2026-12-04T02:34:30.864Z",
+  "endedAt": "2026-12-04T02:39:56.638Z",
+  "status": 0,
+  "localContext": "desktop-linux",
+  "network": "fp27-7fd35f60-1d55-453f-84bf-4ced9949f3c1",
+  "events": [
+    {
+      "time": 1796351913,
+      "action": "create",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351916,
+      "action": "start",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351957,
+      "action": "exec_create: rabbitmqctl -q list_queues name",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351958,
+      "action": "exec_start: rabbitmqctl -q list_queues name",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351970,
+      "action": "exec_die",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351972,
+      "action": "kill",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351977,
+      "action": "die",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    },
+    {
+      "time": 1796351978,
+      "action": "destroy",
+      "id": "89aea5935fbeb35b87aeab4f0121568211046f7f38dc165b67454c74bada4bfa",
+      "image": "rabbitmq:4-alpine",
+      "name": "eager_dijkstra",
+      "session": "e39ef599-68b3-4db6-b51c-b67dc4ea6f20"
+    }
+  ]
+}

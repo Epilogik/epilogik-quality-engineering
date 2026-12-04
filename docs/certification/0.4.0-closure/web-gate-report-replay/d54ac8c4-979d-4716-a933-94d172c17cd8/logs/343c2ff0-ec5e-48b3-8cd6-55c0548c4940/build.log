@@ -1,0 +1,42 @@
+# EQES check log
+# command: npm run build
+# cwd: /suite/products/web/epilogik-web
+# started: 2026-12-04T03:17:58.815Z
+
+[stdout] 
+> epilogik-web@0.1.0 build
+> turbo run build --filter=@epilogik/web-app
+
+[stderr] • turbo 2.10.11
+[stdout] 
+   • Packages in scope: @epilogik/web-app
+   • Running build in 1 packages
+   • Remote caching disabled
+
+[stdout] @epilogik/web-app:build: cache miss, executing e8db69754d84fcde
+[stdout] @epilogik/web-app:build: 
+@epilogik/web-app:build: > @epilogik/web-app@0.1.0 build
+@epilogik/web-app:build: > next build --webpack
+@epilogik/web-app:build: 
+[stdout] @epilogik/web-app:build: ▲ Next.js 16.2.11 (webpack)
+[stdout] @epilogik/web-app:build: - Experiments (use with caution):
+[stdout] @epilogik/web-app:build:   · optimizePackageImports
+[stdout] @epilogik/web-app:build: 
+[stdout] @epilogik/web-app:build:   Creating an optimized production build ...
+[stdout] @epilogik/web-app:build: ○ (serwist) The service worker will not be automatically registered, please call 'window.serwist.register()' in 'componentDidMount' or 'useEffect'.
+[stdout] @epilogik/web-app:build: ✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...
+[stdout] @epilogik/web-app:build: ✓ Compiled successfully in 8.6min
+@epilogik/web-app:build:   Running TypeScript ...
+[stdout] @epilogik/web-app:build:   Finished TypeScript in 4.5min ...
+[stdout] @epilogik/web-app:build:   Collecting page data using 11 workers ...
+[stdout] @epilogik/web-app:build:   Generating static pages using 11 workers (0/428) ...
+[stdout] @epilogik/web-app:build:   Generating static pages using 11 workers (107/428) 
+[stdout] Shutting down Turborepo tasks...
+[stdout] Force killed Turborepo tasks: @epilogik/web-app#build
+[stdout] 
+[stdout]  Tasks:    0 successful, 1 total
+[stdout] Cached:    0 cached, 1 total
+  Time:    14m55.056s 
+
+
+# finished: 2026-12-04T03:33:00.892Z

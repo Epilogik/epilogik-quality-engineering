@@ -1,0 +1,439 @@
+{
+  "version": "0.4.0",
+  "generatedAt": "2026-12-04T04:22:57.475Z",
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "requirements": {
+    "historical": 55,
+    "aspect": 1,
+    "finalPatch": 37,
+    "applicable": 92,
+    "VERIFIED": 91,
+    "IMPLEMENTED_UNVERIFIED": 0,
+    "NOT_STARTED": 0,
+    "IN_PROGRESS": 0,
+    "BLOCKED": 1,
+    "NOT_APPLICABLE": 0,
+    "SUPERSEDED_BY_APPROVED_DECISION": 1
+  },
+  "repositories": {
+    "repositories": 19,
+    "consumers": 17,
+    "nonConsumers": 2,
+    "evaluated": 17,
+    "regression": 6,
+    "quick": 0,
+    "feature": 0,
+    "release": 0,
+    "failed": 10,
+    "blocked": 1,
+    "unexecuted": 0,
+    "invalid": 0,
+    "matchingCandidate": 6
+  },
+  "operatingSystems": [
+    "linux"
+  ],
+  "runnerRegression": {
+    "startedAt": "2026-12-04T03:48:03.250Z",
+    "finishedAt": "2026-12-04T03:49:21.723Z",
+    "os": "linux",
+    "node": "v22.23.5",
+    "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+    "files": [
+      "advanced-evidence.test.mjs",
+      "central-distribution.test.mjs",
+      "certification.test.mjs",
+      "closure-accounting.test.mjs",
+      "closure-evidence-map.test.mjs",
+      "config.test.mjs",
+      "diagnostics.test.mjs",
+      "fault-hardening.test.mjs",
+      "fault-regression.test.mjs",
+      "frontend-evidence.test.mjs",
+      "gate.test.mjs",
+      "performance-evidence.test.mjs",
+      "prerequisites.test.mjs",
+      "python-evidence.test.mjs",
+      "runtime.test.mjs",
+      "semantic-gates.test.mjs",
+      "semantic-integrity.test.mjs"
+    ],
+    "tests": 134,
+    "passed": 134,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0,
+    "complete": true,
+    "log": "runner-linux-regression-rc.tap",
+    "logSha256": "6c95189b44d4fbf8a7ed30990e2923aa467f87baf70aa2b1bb7c89ed8aaf2f05",
+    "adapterEvidence": [
+      "typescript",
+      "eslint",
+      "vitest",
+      "playwright-structured",
+      "depcruise",
+      "npm-audit",
+      "openapi",
+      "dotnet-build",
+      "dotnet-test",
+      "warning-baseline",
+      "performance",
+      "coverage",
+      "pytest",
+      "ruff",
+      "pyright"
+    ],
+    "limitation": "Adapter entries name positive parser/adapter test coverage; they do not imply an application exercised every adapter.",
+    "sourceCommit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+    "sourceTree": "bf0dd90f87744a82acde505af03aa87b15546385",
+    "source": "git archive; independent Linux npm ci and TypeScript build"
+  },
+  "faultRegression": {
+    "total": 22,
+    "originalVerified": 22,
+    "additionalVerified": 9,
+    "additionalTotal": 9,
+    "complete": true
+  },
+  "controlledEnforcement": true,
+  "candidate": {
+    "version": "0.4.0",
+    "commit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+    "gitTree": "bf0dd90f87744a82acde505af03aa87b15546385",
+    "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+    "artifacts": [
+      {
+        "path": "local-dist/0.4.0-ab07db95d0d3/eqes-0.4.0-source.tar.gz",
+        "sha256": "ddccff958694be123dfc967fac093fb826d2757e2177dfd1c9f2a83374964eed"
+      },
+      {
+        "path": "local-dist/0.4.0-ab07db95d0d3/eqes-0.4.0-runtime.tar.gz",
+        "sha256": "4e407c2becf66eabbdf24819fe2ee841d7eb13062ab09eeb53ac267b0f69c9d8"
+      }
+    ],
+    "images": [
+      {
+        "name": "epilogik/eqes-linux:0.4.0",
+        "capability": "standard",
+        "id": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+        "architecture": "amd64",
+        "os": "linux",
+        "uid": "10001",
+        "tools": {
+          "node": "v22.23.5",
+          "npm": "10.9.9",
+          "dotnet": "10.0.404"
+        },
+        "bases": [
+          "node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e",
+          "mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff"
+        ]
+      },
+      {
+        "name": "epilogik/eqes-linux-python:0.4.0",
+        "capability": "python",
+        "id": "sha256:d435837d1381890385b24f93e1526cecf75b2be6c31752917a05921a320e79a0",
+        "architecture": "amd64",
+        "os": "linux",
+        "uid": "10001",
+        "tools": {
+          "node": "v22.23.5",
+          "npm": "10.9.9",
+          "python": "Python 3.12.14"
+        },
+        "bases": [
+          "node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e",
+          "python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569"
+        ]
+      }
+    ],
+    "smoke": {
+      "ok": true,
+      "sourceCommit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+      "sourceTree": "bf0dd90f87744a82acde505af03aa87b15546385",
+      "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+      "os": "linux",
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "runnerVersion": "0.4.0",
+      "reportSchemaVersion": "1.2.0",
+      "onboardingPins": [
+        "epilogik-ai.yml",
+        "epilogik-audit.yml",
+        "epilogik-commerce.yml",
+        "epilogik-contracts.yml",
+        "epilogik-crm.yml",
+        "epilogik-finance.yml",
+        "epilogik-health.yml",
+        "epilogik-identity.yml",
+        "epilogik-infra.yml",
+        "epilogik-integrations.yml",
+        "epilogik-shared-workflows.yml",
+        "epilogik-ui.yml",
+        "epilogik-web.yml",
+        "life-os-core.yml",
+        "scheduleai-payments.yml",
+        "scheduleai-platform.yml",
+        "shared-dotnet.yml"
+      ],
+      "consumerRunnerCopied": false,
+      "productionDependencyInstall": "npm ci --omit=dev; empty cache",
+      "commands": [
+        "adopt-project",
+        "version",
+        "verify-pin",
+        "doctor",
+        "test --scope quick --require-gate-pass"
+      ],
+      "scope": "quick",
+      "gate": "PASS",
+      "gatePassed": true,
+      "runId": "48705ad0-5b7f-4652-97f3-c397dcda43f1",
+      "reportSha256": "b5e911464736c26aca6d1cf4f76d587356f4884313f740f74d49ca619ec39d51",
+      "gateEnvSha256": "43a991c16a1caf35ccf19913d1c083c2bb75dd3af94e88bf0a8b3f7bec2f16bb",
+      "evidenceDirectory": "local-dist/0.4.0-ab07db95d0d3/smoke/48705ad0-5b7f-4652-97f3-c397dcda43f1"
+    },
+    "publication": "NOT_AUTHORIZED",
+    "globalEnforcement": "NOT_AUTHORIZED"
+  },
+  "candidateIntegrity": {
+    "verified": true,
+    "artifacts": 2
+  },
+  "readerTransition": {
+    "previous": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+    "current": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+    "previousCommit": "1ef2f8bb27cd907c7f557017134dace640c4f52e",
+    "currentCommit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+    "changedExecutableMembers": [
+      "runner/dist/adapters/run-evidence.js",
+      "runner/dist/gates.js"
+    ]
+  },
+  "reportedDuplicateCommands": 0,
+  "lifeosUnintendedOverlap": 0,
+  "webMandatoryEvidenceFailures": 0,
+  "applications": {
+    "life-os-core": {
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    "epilogik-ui": {
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": false,
+      "unchangedPath": true
+    },
+    "epilogik-web": {
+      "scope": "regression",
+      "gate": "FAIL",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    "shared-dotnet": {
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": false,
+      "unchangedPath": true
+    },
+    "epilogik-ai": {
+      "scope": "regression",
+      "gate": "FAIL",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    "epilogik-contracts": {
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    "epilogik-infra": {
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    "epilogik-shared-workflows": {
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    "epilogik-audit": {
+      "scope": "regression",
+      "gate": "BLOCKED",
+      "candidateMatch": false,
+      "unchangedPath": true
+    }
+  },
+  "publication": "NOT_AUTHORIZED",
+  "globalEnforcement": "NOT_AUTHORIZED",
+  "releaseReadiness": "TECHNICALLY_READY_WITH_EXPLICIT_LIMITATIONS",
+  "globalEnforcementTechnicalReadiness": "CONTROLLED_PILOT_PASSED",
+  "nativeAdapters": [
+    "typescript",
+    "eslint",
+    "vitest",
+    "playwright-structured",
+    "depcruise",
+    "npm-audit",
+    "openapi",
+    "dotnet-build",
+    "dotnet-test",
+    "warning-baseline",
+    "performance",
+    "coverage",
+    "pytest",
+    "ruff",
+    "pyright"
+  ],
+  "verdicts": {
+    "Central runner": "CERTIFIED",
+    "Linux execution runtime": "CERTIFIED",
+    "Standard capability environment": "CERTIFIED",
+    "Python capability environment": "CERTIFIED",
+    "Native adapters": "CERTIFIED",
+    "Coverage evidence": "CERTIFIED",
+    "Reliability evidence": "CERTIFIED",
+    "Semantic gate integrity": "CERTIFIED",
+    "Artifact security": "CERTIFIED",
+    "Docker capability integration": "CERTIFIED",
+    "Dependency restoration": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "Report consistency": "CERTIFIED",
+    "Controlled enforcement": "CERTIFIED",
+    "LifeOS regression": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "life-os-core": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "epilogik-ui": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "epilogik-web": "NOT CERTIFIED",
+    "shared-dotnet": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "epilogik-ai": "NOT CERTIFIED",
+    "epilogik-contracts": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "epilogik-infra": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "epilogik-shared-workflows": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "epilogik-audit": "BLOCKED",
+    "Release technical readiness": "CERTIFIED WITH EXPLICIT LIMITATIONS",
+    "Ecosystem-wide product readiness": "NOT CERTIFIED"
+  },
+  "finalMetrics": {
+    "EQES version": "0.4.0",
+    "Official execution runtime": "Linux",
+    "Candidate source identity": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+    "Candidate working-tree state": "Frozen source commit; unrelated working files excluded",
+    "Standard image identity": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+    "Python image identity": "sha256:d435837d1381890385b24f93e1526cecf75b2be6c31752917a05921a320e79a0",
+    "Individual historical requirements": 55,
+    "Superseded requirements / aspects": "0 whole; 1 native aspect",
+    "Applicable technical requirements": 92,
+    "Verified technical requirements": 91,
+    "Implemented but unverified": 0,
+    "Pending technical requirements": 0,
+    "Blocked technical requirements": 1,
+    "Distinct clean-restore blockers": 1,
+    "Genuine technical blockers": "Audit private-feed package read credential (HTTP 401 after TLS trust was supplied); see blocker register",
+    "Runner tests passed": 134,
+    "Runner tests failed": 0,
+    "Original fault scenarios verified": 22,
+    "Additional negative cases verified": 9,
+    "Coverage certification": "CERTIFIED",
+    "Reliability certification": "CERTIFIED",
+    "Python toolchain certification": "CERTIFIED",
+    "Docker capability certification": "CERTIFIED",
+    "Clean restore certification": "clean-dotnet-audit-trusted.json: BLOCKED; clean-dotnet-audit.json: BLOCKED; clean-dotnet-shared.json: PASS; clean-npm-ui.json: PASS; clean-python-ai.json: PASS; python-consumer-run.json: PASS",
+    "Discovered repositories": 19,
+    "Applicable consumers": 17,
+    "Consumers with completed execution": 15,
+    "Completed diagnostic reports (includes BLOCKED)": 17,
+    "Consumers with regression PASS": 6,
+    "Exact candidate runtime and config": 6,
+    "Prior runtime with verified unchanged path": 3,
+    "Consumers with quick PASS": 0,
+    "Consumers with product FAIL": 7,
+    "Other FAIL gates (fixture-only or not yet attributed)": 3,
+    "Consumers blocked by toolchain": 0,
+    "Unexecuted applicable consumers": 0,
+    "Placeholder or missing mandatory commands": 0,
+    "LifeOS regression gate": "PASS (this runtime)",
+    "LifeOS unique tests executed": 509,
+    "LifeOS tests passed": 509,
+    "LifeOS tests failed": 0,
+    "LifeOS tests skipped": 0,
+    "LifeOS coverage": "1156/2676 lines; targeted domain-idempotency-and-redelivery, 5311b20d-2f3a-464c-a8fe-4313450e696a; not whole-solution coverage",
+    "LifeOS execution duration (ms)": 959105,
+    "Shared .NET regression gate": "PASS",
+    "epilogik-web gate and scope": "FAIL (regression; this runtime)",
+    "epilogik-ui gate and scope": "PASS (regression; prior runtime; unchanged path)",
+    "epilogik-ai gate and scope": "FAIL (regression; this runtime)",
+    "Controlled enforcement pilot": "PASS",
+    "EQES technical readiness": "TECHNICALLY_READY_WITH_EXPLICIT_LIMITATIONS",
+    "Release publication authorization": "NOT_AUTHORIZED",
+    "Global enforcement activation": "NOT_AUTHORIZED"
+  },
+  "capabilityControls": [
+    {
+      "id": "undeclared-socket-denied",
+      "exit": 2,
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "unsupported-capability",
+      "exit": 2,
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "wrong-image-capability",
+      "exit": 2,
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "wrong-runner-pin",
+      "exit": 2,
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "default-standard",
+      "exit": 0,
+      "gate": "PASS",
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "missing-python",
+      "exit": 1,
+      "gate": "BLOCKED",
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "missing-daemon",
+      "exit": 1,
+      "gate": "BLOCKED",
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "api-without-cli",
+      "exit": 0,
+      "gate": "PASS",
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "cli-absent-even-with-daemon",
+      "exit": 1,
+      "gate": "BLOCKED",
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "python",
+      "exit": 0,
+      "gate": "PASS",
+      "receipt": "capability-rc-mixed.json"
+    },
+    {
+      "id": "failed-mandatory-restore",
+      "exit": 1,
+      "gate": "BLOCKED",
+      "receipt": "capability-rc-mixed.json"
+    }
+  ]
+}

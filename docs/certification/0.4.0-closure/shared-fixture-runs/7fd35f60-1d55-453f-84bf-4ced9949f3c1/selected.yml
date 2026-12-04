@@ -1,0 +1,56 @@
+standard: EQES
+standard_version: "1.0"
+eqes:
+  version: 0.4.0
+  source: https://github.com/Epilogik/epilogik-quality-engineering
+profile: library
+gate_mode: observe
+application:
+  name: shared-dotnet
+  type: library
+commands:
+  build: dotnet build tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj -c
+    Release --nologo -p:RestoreConfigFile=/inputs/nuget-offline.config
+    -p:NuGetAudit=false -m:2
+  integration: dotnet test
+    tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj -c Release
+    --no-build --no-restore --nologo --filter
+    FullyQualifiedName=Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect
+    --logger "trx;LogFileName=selected.trx" --logger
+    "console;verbosity=detailed" --results-directory qe-results/trx/integration
+checks:
+  build:
+    adapter: dotnet-build
+  unit:
+    adapter: dotnet-test
+  integration:
+    adapter: dotnet-test
+    required: true
+quality:
+  functional: required
+  lint: not_applicable
+  architecture: not_applicable
+  boundaries: not_applicable
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  performance: optional
+  security: optional
+  contracts: optional
+  integration: optional
+  e2e: not_applicable
+  reliability: optional
+  unit: not_applicable
+reporting:
+  directory: qe-results
+  formats:
+    - json
+    - html
+environment:
+  requires:
+    - dotnet10
+    - tool: docker-api
+      required: true
+  notes: The optional Docker integration suite needs an explicitly authorized test
+    daemon. Its E2E broker must be supplied separately; local release
+    certification uses only a disposable broker.

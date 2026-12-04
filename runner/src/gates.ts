@@ -1,16 +1,23 @@
-import type { CheckResult, GateMode } from "./types.js";
+import { EXIT, type CheckResult, type GateEvaluation, type GateMode } from "./types.js";
 
-export function decideGate(checks: CheckResult[]): {
-  gate: "PASS" | "FAIL" | "BLOCKED";
-  reason: string;
-} {
+/**
+ * Authoritative gate evaluation. All exit-code and report gate fields must derive from this.
+ */
+export function decideGate(checks: CheckResult[]): GateEvaluation {
   const required = checks.filter((c) => c.required);
+  const optionalFailed = checks.filter((c) => !c.required && c.status === "FAIL").map((c) => c.id);
 
   const failed = required.filter((c) => c.status === "FAIL");
+  const incomplete = required.filter(c => !["PASS", "NOT_APPLICABLE", "FAIL"].includes(c.status));
+  const requiredBlocked = incomplete.map(c => c.id);
   if (failed.length) {
     return {
       gate: "FAIL",
-      reason: `Required check(s) failed: ${failed.map((c) => c.id).join(", ")}`
+      gatePassed: false,
+      reason: `Required check(s) failed: ${failed.map((c) => c.id).join(", ")}`,
+      requiredFailed: failed.map((c) => c.id),
+      requiredBlocked,
+      optionalFailed
     };
   }
 
@@ -18,35 +25,75 @@ export function decideGate(checks: CheckResult[]): {
   if (blocked.length) {
     return {
       gate: "BLOCKED",
-      reason: `Required check(s) blocked (missing dependency/result): ${blocked.map((c) => c.id).join(", ")}`
+      gatePassed: false,
+      reason: `Required check(s) blocked (missing dependency/result): ${blocked.map((c) => c.id).join(", ")}`,
+      requiredFailed: [],
+      requiredBlocked,
+      optionalFailed
     };
   }
 
-  const incomplete = required.filter(
-    (c) => c.status !== "PASS" && c.status !== "NOT_APPLICABLE"
-  );
+  // Required SKIPPED / unknown → BLOCKED (never PASS)
   if (incomplete.length) {
     return {
       gate: "BLOCKED",
-      reason: `Required check(s) incomplete: ${incomplete.map((c) => `${c.id}=${c.status}`).join(", ")}`
+      gatePassed: false,
+      reason: `Required check(s) incomplete: ${incomplete.map((c) => `${c.id}=${c.status}`).join(", ")}`,
+      requiredFailed: [],
+      requiredBlocked,
+      optionalFailed
+    };
+  }
+
+  if (!checks.some((c) => c.status === "PASS")) {
+    return {
+      gate: "BLOCKED",
+      gatePassed: false,
+      reason: "No successful applicable validation in this scope; N/A, skipped and failed optional checks are not passing evidence.",
+      requiredFailed: [], requiredBlocked: [], optionalFailed
     };
   }
 
   return {
     gate: "PASS",
-    reason: "All required applicable checks passed."
+    gatePassed: true,
+    reason: "All required applicable checks passed.",
+    requiredFailed: [],
+    requiredBlocked: [],
+    optionalFailed
   };
 }
 
-/** Observe mode never fails the process for gate status; enforce uses gate outcome. */
-export function exitCodeForGate(gate: "PASS" | "FAIL" | "BLOCKED", mode: GateMode): number {
-  if (mode === "observe") return 0;
-  return gate === "PASS" ? 0 : 1;
+/**
+ * Process exit-code contract:
+ * - observe_compat: always 0 for a completed diagnostic run (gatePassed may still be false).
+ * - enforce: 0 iff gatePassed; otherwise GATE_NOT_PASSED (1).
+ *
+ * Runner/config errors use EXIT.RUNNER_ERROR (2) outside this function.
+ */
+export function exitCodeForGate(gatePassed: boolean, mode: GateMode): number {
+  if (mode === "observe") return EXIT.OK;
+  return gatePassed ? EXIT.OK : EXIT.GATE_NOT_PASSED;
 }
 
+/** @deprecated Prefer exitCodeForGate(gatePassed, mode). Kept for transitional call sites. */
+export function exitCodeForGateStatus(
+  gate: "PASS" | "FAIL" | "BLOCKED",
+  mode: GateMode
+): number {
+  return exitCodeForGate(gate === "PASS", mode);
+}
+
+/**
+ * Informational score: percentage of PASS among checks that executed as PASS or FAIL.
+ * Explicitly NOT a quality percentage for the product — only a check outcome ratio.
+ */
 export function informationalScore(checks: CheckResult[]): number | null {
   const scored = checks.filter((c) => c.status === "PASS" || c.status === "FAIL");
   if (!scored.length) return null;
   const pass = scored.filter((c) => c.status === "PASS").length;
   return Math.round((pass / scored.length) * 100);
 }
+
+export const SCORE_MEANING =
+  "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.";

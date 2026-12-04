@@ -1,0 +1,125 @@
+# EQES check log
+# command: npm run test:contract
+# cwd: /suite/products/web/epilogik-web
+# started: 2026-12-04T03:36:04.214Z
+
+[stdout] 
+> epilogik-web@0.1.0 test:contract
+> turbo run test --concurrency=1 --filter=@epilogik/ai-client --filter=@epilogik/commerce-client --filter=@epilogik/finance-client --filter=@epilogik/crm-client
+
+[stderr] • turbo 2.10.11
+[stdout] 
+   • Packages in scope: @epilogik/ai-client, @epilogik/commerce-client, @epilogik/crm-client, @epilogik/finance-client
+   • Running test in 4 packages
+   • Remote caching disabled
+
+[stdout] @epilogik/finance-client:test: cache miss, executing d9e5c83219cf96ae
+[stdout] @epilogik/finance-client:test: 
+@epilogik/finance-client:test: > @epilogik/finance-client@0.1.0 test
+@epilogik/finance-client:test: > vitest run
+@epilogik/finance-client:test: 
+[stdout] @epilogik/finance-client:test: 
+[stdout] @epilogik/finance-client:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/suite/products/web/epilogik-web/packages/finance-client[39m
+@epilogik/finance-client:test: 
+[stdout] @epilogik/finance-client:test:  [32m✓[39m src/contract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+[stdout] @epilogik/finance-client:test: 
+[stdout] @epilogik/finance-client:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@epilogik/finance-client:test: [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[stdout] @epilogik/finance-client:test: [2m   Start at [22m 00:36:06
+[stdout] @epilogik/finance-client:test: [2m   Duration [22m 426ms[2m (transform 93ms, setup 0ms, import 133ms, tests 18ms, environment 0ms)[22m
+[stdout] @epilogik/finance-client:test: 
+[stdout] @epilogik/crm-client:test: cache miss, executing 8060efe4ea643bd4
+[stdout] @epilogik/crm-client:test: 
+@epilogik/crm-client:test: > @epilogik/crm-client@0.1.0 test
+@epilogik/crm-client:test: > vitest run
+@epilogik/crm-client:test: 
+[stdout] @epilogik/crm-client:test: 
+[stdout] @epilogik/crm-client:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/suite/products/web/epilogik-web/packages/crm-client[39m
+@epilogik/crm-client:test: 
+[stdout] @epilogik/crm-client:test:  [32m✓[39m src/contract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+[stdout] @epilogik/crm-client:test: 
+[stdout] @epilogik/crm-client:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[stdout] @epilogik/crm-client:test: [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[stdout] @epilogik/crm-client:test: [2m   Start at [22m 00:36:07
+@epilogik/crm-client:test: [2m   Duration [22m 368ms[2m (transform 51ms, setup 0ms, import 84ms, tests 16ms, environment 0ms)[22m
+@epilogik/crm-client:test: 
+[stdout] @epilogik/ai-client:test: cache miss, executing 633292e88a4ca521
+[stdout] @epilogik/ai-client:test: 
+@epilogik/ai-client:test: > @epilogik/ai-client@0.1.0 test
+@epilogik/ai-client:test: > vitest run
+@epilogik/ai-client:test: 
+[stdout] @epilogik/ai-client:test: 
+[stdout] @epilogik/ai-client:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/suite/products/web/epilogik-web/packages/ai-client[39m
+@epilogik/ai-client:test: 
+[stdout] @epilogik/ai-client:test:  [32m✓[39m src/contract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+[stdout] @epilogik/ai-client:test: 
+[stdout] @epilogik/ai-client:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@epilogik/ai-client:test: [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+@epilogik/ai-client:test: [2m   Start at [22m 00:36:08
+[stdout] @epilogik/ai-client:test: [2m   Duration [22m 456ms[2m (transform 47ms, setup 0ms, import 103ms, tests 86ms, environment 0ms)[22m
+[stdout] @epilogik/ai-client:test: 
+[stdout] @epilogik/commerce-client:test: cache miss, executing e240ee023473eafa
+[stdout] @epilogik/commerce-client:test: 
+@epilogik/commerce-client:test: > @epilogik/commerce-client@0.1.0 test
+@epilogik/commerce-client:test: > vitest run
+@epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/suite/products/web/epilogik-web/packages/commerce-client[39m
+@epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test:  [32m✓[39m src/waitForWorkspaceEntitlement.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+[stdout] @epilogik/commerce-client:test:  [31m❯[39m src/contract.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 97[2mms[22m[39m
+@epilogik/commerce-client:test: [31m     [31m×[31m matches the committed sha256, so a re-pin is deliberate[39m[32m 23[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m publishes the customer surface and the operator identity read[32m 2[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m publishes the operator read surface the commerce administration screens use[32m 1[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m publishes the catalog administration surface the plan screens use[32m 1[2mms[22m[39m
+[stdout] @epilogik/commerce-client:test:      [32m✓[39m publishes the subscription lifecycle surface the operator journeys use[32m 1[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m publishes the discount and promotion code surface the operator journeys use[32m 0[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m publishes the workspace access and bundle reapply surface the operator journeys use[32m 1[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m does not publish service-only routes a browser client must never call[32m 1[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m cover every contract operation exactly once, so a re-pin was regenerated[32m 3[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m keep operator routes out of the customer client[32m 0[2mms[22m[39m
+[stdout] @epilogik/commerce-client:test:      [32m✓[39m put only operator routes in the operator client[32m 0[2mms[22m[39m
+@epilogik/commerce-client:test:      [32m✓[39m finds the web sources to scan[32m 0[2mms[22m[39m
+[stdout] @epilogik/commerce-client:test:      [32m✓[39m every operation the web imports comes from the client for its surface[32m 61[2mms[22m[39m
+[stdout] @epilogik/commerce-client:test: 
+@epilogik/commerce-client:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test: [41m[1m FAIL [22m[49m src/contract.test.ts[2m > [22mpinned epilogik-commerce contract[2m > [22mmatches the committed sha256, so a re-pin is deliberate
+[stdout] @epilogik/commerce-client:test: [31m[1mAssertionError[22m: expected 'e74612dfe2dfc6f7593e58c292401aa357ff8…' to be 'b407f8ded749acaaf21b19c7bba7d9fcf491e…' // Object.is equality[39m
+@epilogik/commerce-client:test: 
+@epilogik/commerce-client:test: Expected: [32m"b407f8ded749acaaf21b19c7bba7d9fcf491e4ddb2a90e372d44943b536cad5b"[39m
+@epilogik/commerce-client:test: Received: [31m"e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503"[39m
+@epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test: [36m [2m❯[22m src/contract.test.ts:[2m86:20[22m[39m
+[stdout] @epilogik/commerce-client:test:     [90m 84|[39m     const expected = readFileSync(`${CONTRACT_PATH}.sha256`, "utf8").t…
+@epilogik/commerce-client:test:     [90m 85|[39m     const actual = createHash("sha256").update(readFileSync(CONTRACT_P…
+@epilogik/commerce-client:test:     [90m 86|[39m     [34mexpect[39m(actual)[33m.[39m[34mtoBe[39m(expected)[33m;[39m
+@epilogik/commerce-client:test:     [90m   |[39m                    [31m^[39m
+@epilogik/commerce-client:test:     [90m 87|[39m   })[33m;[39m
+@epilogik/commerce-client:test:     [90m 88|[39m
+@epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@epilogik/commerce-client:test: 
+@epilogik/commerce-client:test: 
+@epilogik/commerce-client:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+@epilogik/commerce-client:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (16)[39m
+@epilogik/commerce-client:test: [2m   Start at [22m 00:36:10
+@epilogik/commerce-client:test: [2m   Duration [22m 521ms[2m (transform 171ms, setup 0ms, import 283ms, tests 110ms, environment 0ms)[22m
+@epilogik/commerce-client:test: 
+[stdout] @epilogik/commerce-client:test: npm error Lifecycle script `test` failed with error:
+@epilogik/commerce-client:test: npm error code 1
+[stdout] @epilogik/commerce-client:test: npm error path /suite/products/web/epilogik-web/packages/commerce-client
+@epilogik/commerce-client:test: npm error workspace @epilogik/commerce-client@0.1.0
+@epilogik/commerce-client:test: npm error location /suite/products/web/epilogik-web/packages/commerce-client
+@epilogik/commerce-client:test: npm error command failed
+@epilogik/commerce-client:test: npm error command sh -c vitest run
+[stderr] @epilogik/commerce-client#test:  ERROR  command (/suite/products/web/epilogik-web/packages/commerce-client) /suite/toolchain/bin/npm run test exited (1)
+[stdout] 
+ Tasks:    3 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    6.21s 
+Failed:    @epilogik/commerce-client#test
+[stdout] 
+[stderr]  ERROR  run failed: command  exited (1)
+
+# finished: 2026-12-04T03:36:14.425Z

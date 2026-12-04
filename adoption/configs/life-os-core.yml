@@ -1,29 +1,60 @@
-﻿standard: EQES
+standard: EQES
 standard_version: "1.0"
 eqes:
-  version: "0.2.0"
-  source: workspace
+  version: "0.4.0"
+  source: "https://github.com/Epilogik/epilogik-quality-engineering"
 profile: api
 gate_mode: observe
 application:
   name: life-os-core
   type: api
+  description: LifeOS core API (modular monolith)
 commands:
+  # Semantic separation: build ≠ lint ≠ unit ≠ integration ≠ architecture
   build: "dotnet build LifeOS.sln -c Release --nologo"
-  lint: "dotnet build LifeOS.sln -c Release --nologo"
-  unit: "dotnet test LifeOS.sln -c Release --nologo --filter FullyQualifiedName!~Integration"
-  integration: "dotnet test LifeOS.sln -c Release --nologo"
+  # Whitespace/style formatting only. Analyzer diagnostics (e.g. EF1003) are tracked separately — not aliased as format success.
+  lint: "dotnet format whitespace LifeOS.sln --verify-no-changes"
+  # Project-scoped selections (not FQN substring heuristics). Use && so a failure fails the check.
+  unit: "dotnet test tests/LifeOS.Domain.Tests/LifeOS.Domain.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/unit && dotnet test tests/LifeOS.Application.Tests/LifeOS.Application.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/unit && dotnet test tests/LifeOS.Entitlements.Tests/LifeOS.Entitlements.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/unit && dotnet test tests/LifeOS.Workers.Tests/LifeOS.Workers.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/unit"
+  integration: "dotnet test tests/LifeOS.Api.Tests/LifeOS.Api.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/integration && dotnet test tests/LifeOS.Messaging.Tests/LifeOS.Messaging.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/integration"
+  architecture: "dotnet test tests/LifeOS.Architecture.Tests/LifeOS.Architecture.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/architecture"
+  # boundaries reuses architecture suite intentionally; shared_evidence declares the relationship.
+  boundaries: "dotnet test tests/LifeOS.Architecture.Tests/LifeOS.Architecture.Tests.csproj -c Release --nologo --logger trx --results-directory qe-results/trx/boundaries"
+checks:
+  build:
+    adapter: dotnet-build
+  unit:
+    adapter: dotnet-test
+  integration:
+    adapter: dotnet-test
+  architecture:
+    adapter: dotnet-test
+    shared_evidence_with: [boundaries]
+  boundaries:
+    adapter: dotnet-test
+    shared_evidence_with: [architecture]
+  lint:
+    adapter: generic-command
 quality:
   functional: required
+  architecture: required
+  boundaries: required
   contracts: optional
   security: optional
   performance: optional
+  reliability: optional
   accessibility: not_applicable
   visual: not_applicable
   responsive: not_applicable
   e2e: not_applicable
+  typecheck: not_applicable
 reporting:
   directory: qe-results
   formats: [json, html]
+  excerpt_chars: 12000
+  max_log_bytes: 8000000
 environment:
-  requires: [dotnet10]
+  requires:
+    - "dotnet>=10"
+    - "docker-api"
+  notes: "Unit and integration tests use isolated Testcontainers databases; explicitly opt in with EQES_DOCKER_SOCK=1 on the trusted test host."

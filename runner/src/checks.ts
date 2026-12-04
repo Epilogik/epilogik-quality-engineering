@@ -1,5 +1,10 @@
 import type { ApplicationType, CheckSpec, Scope } from "./types.js";
 
+/**
+ * Default check matrix. Individual static checks (lint / typecheck / boundaries)
+ * are separate so aggregated wrappers like `npm run gate:static` are not required.
+ * Projects may still point `lint` at an aggregate command for compatibility.
+ */
 export const DEFAULT_CHECKS: CheckSpec[] = [
   {
     id: "build",
@@ -7,7 +12,7 @@ export const DEFAULT_CHECKS: CheckSpec[] = [
     commandKey: "build",
     scopes: ["feature", "regression", "release"],
     adapter: "generic-command",
-    description: "Compile / production build"
+    description: "Compile / production build (use checks.build.adapter=dotnet-build for structured MSBuild evidence)"
   },
   {
     id: "lint",
@@ -15,7 +20,31 @@ export const DEFAULT_CHECKS: CheckSpec[] = [
     commandKey: "lint",
     scopes: ["quick", "feature", "regression", "release"],
     adapter: "generic-command",
-    description: "Lint / static analysis"
+    description: "Lint / formatting / static analysis (must not be a duplicate build)"
+  },
+  {
+    id: "typecheck",
+    dimension: "functional",
+    commandKey: "typecheck",
+    scopes: ["quick", "feature", "regression", "release"],
+    adapter: "generic-command",
+    description: "TypeScript / compiler typecheck (independent of lint)"
+  },
+  {
+    id: "boundaries",
+    dimension: "architecture",
+    commandKey: "boundaries",
+    scopes: ["quick", "feature", "regression", "release"],
+    adapter: "generic-command",
+    description: "Architecture / dependency-boundary validation"
+  },
+  {
+    id: "architecture",
+    dimension: "architecture",
+    commandKey: "architecture",
+    scopes: ["feature", "regression", "release"],
+    adapter: "generic-command",
+    description: "Architecture tests (NetArchTest / equivalent; prefer adapter=dotnet-test)"
   },
   {
     id: "unit",
@@ -23,7 +52,7 @@ export const DEFAULT_CHECKS: CheckSpec[] = [
     commandKey: "unit",
     scopes: ["quick", "feature", "regression", "release"],
     adapter: "generic-command",
-    description: "Unit tests"
+    description: "Unit tests (prefer adapter=dotnet-test or vitest for structured evidence)"
   },
   {
     id: "integration",
@@ -31,7 +60,7 @@ export const DEFAULT_CHECKS: CheckSpec[] = [
     commandKey: "integration",
     scopes: ["feature", "regression", "release"],
     adapter: "generic-command",
-    description: "Integration tests"
+    description: "Integration tests (prefer adapter=dotnet-test for TRX evidence)"
   },
   {
     id: "e2e",
@@ -39,6 +68,7 @@ export const DEFAULT_CHECKS: CheckSpec[] = [
     commandKey: "e2e",
     scopes: ["feature", "regression", "release"],
     adapter: "playwright",
+    requiresTools: ["playwright-chromium"],
     description: "End-to-end / browser tests"
   },
   {
@@ -90,126 +120,170 @@ export const DEFAULT_CHECKS: CheckSpec[] = [
     description: "Dependency / security scan"
   },
   {
+    id: "coverage",
+    dimension: "coverage",
+    commandKey: "coverage",
+    scopes: ["quick", "feature", "regression", "release"],
+    adapter: "coverage",
+    description: "Current, declared coverage artifacts and project-approved policies"
+  },
+  {
     id: "reliability",
     dimension: "reliability",
     commandKey: "reliability",
     scopes: ["feature", "regression", "release"],
-    adapter: "generic-command",
+    adapter: "dotnet-test",
     description: "Reliability / resilience checks"
   }
 ];
 
-/** Profile-informed defaults for which dimensions start as required. */
-export const PROFILE_QUALITY: Record<string, Record<string, "required" | "optional" | "not_applicable">> = {
+export const PROFILE_QUALITY: Record<
+  string,
+  Record<string, "required" | "optional" | "not_applicable">
+> = {
   "web-ui": {
     functional: "required",
+    architecture: "not_applicable",
     accessibility: "required",
     visual: "optional",
     responsive: "optional",
     performance: "optional",
     security: "optional",
     contracts: "optional",
-    reliability: "optional"
+    reliability: "optional",
+    // Decomposed static checks default optional unless configured
+    typecheck: "optional",
+    boundaries: "optional"
   },
   "full-stack": {
     functional: "required",
-    accessibility: "required",
+    architecture: "optional",
+    accessibility: "optional",
     visual: "optional",
     responsive: "optional",
     performance: "optional",
     security: "optional",
-    contracts: "required",
-    reliability: "optional"
+    contracts: "optional",
+    reliability: "optional",
+    typecheck: "optional",
+    boundaries: "optional"
   },
   api: {
     functional: "required",
-    contracts: "required",
+    architecture: "optional",
+    contracts: "optional",
     security: "optional",
     performance: "optional",
     accessibility: "not_applicable",
     visual: "not_applicable",
     responsive: "not_applicable",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "not_applicable",
+    boundaries: "optional"
   },
   backend: {
     functional: "required",
+    architecture: "optional",
     contracts: "optional",
     security: "optional",
     performance: "optional",
     accessibility: "not_applicable",
     visual: "not_applicable",
     responsive: "not_applicable",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "not_applicable",
+    boundaries: "optional"
   },
   worker: {
     functional: "required",
+    architecture: "optional",
     contracts: "optional",
     security: "optional",
     performance: "optional",
     accessibility: "not_applicable",
     visual: "not_applicable",
     responsive: "not_applicable",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "not_applicable",
+    boundaries: "optional"
   },
   library: {
     functional: "required",
+    architecture: "not_applicable",
     accessibility: "optional",
     visual: "optional",
     responsive: "not_applicable",
     performance: "optional",
     security: "optional",
     contracts: "optional",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "optional",
+    boundaries: "optional"
   },
   contracts: {
-    functional: "required",
-    contracts: "required",
+    functional: "optional",
+    architecture: "not_applicable",
+    contracts: "optional",
     security: "optional",
     performance: "not_applicable",
     accessibility: "not_applicable",
     visual: "not_applicable",
     responsive: "not_applicable",
-    reliability: "not_applicable"
+    reliability: "not_applicable",
+    typecheck: "not_applicable",
+    boundaries: "not_applicable"
   },
   infra: {
-    functional: "required",
+    functional: "optional",
+    architecture: "not_applicable",
     contracts: "optional",
     security: "optional",
     performance: "not_applicable",
     accessibility: "not_applicable",
     visual: "not_applicable",
     responsive: "not_applicable",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "not_applicable",
+    boundaries: "not_applicable"
   },
   workflows: {
-    functional: "required",
+    functional: "optional",
+    architecture: "not_applicable",
     contracts: "optional",
     security: "optional",
     performance: "not_applicable",
     accessibility: "not_applicable",
     visual: "not_applicable",
     responsive: "not_applicable",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "not_applicable",
+    boundaries: "not_applicable"
   },
   "mobile-web": {
     functional: "required",
+    architecture: "not_applicable",
     accessibility: "required",
     visual: "optional",
     responsive: "required",
     performance: "optional",
     security: "optional",
     contracts: "optional",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "optional",
+    boundaries: "optional"
   },
   desktop: {
     functional: "required",
+    architecture: "not_applicable",
     accessibility: "optional",
     visual: "optional",
     responsive: "not_applicable",
     performance: "optional",
     security: "optional",
     contracts: "optional",
-    reliability: "optional"
+    reliability: "optional",
+    typecheck: "optional",
+    boundaries: "optional"
   }
 };
 

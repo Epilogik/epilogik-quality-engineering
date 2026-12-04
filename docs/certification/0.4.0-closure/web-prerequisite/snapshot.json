@@ -1,0 +1,24 @@
+{
+  "fresh": "eqes-web-prereq-fac1ef5c-8f24-4d48-8248-e87d4e2de80e",
+  "original": "eqes-d070-web-de163467-93df-45d5-bfa7-2cf680b62391",
+  "start": "2026-12-04T02:46:25.623Z",
+  "sources": {
+    "ui": {
+      "gitHead": "34e9b30da0994557f1df6a21a3d54dbf7126d381",
+      "archiveSha256": "8c7991c67d94a3caa114541203d20f5d6ced3e7eb1e29f64df69a63d0651435f",
+      "files": 274,
+      "configSha256": "a9a0d6bc1da2170847ff52beae2c1de3b54b73b35bcfd06de7bc73eebe24953f",
+      "lockSha256": "8e375aea55a644df819dadaeac3c17526fffb1ce7f0d03f3d2549c47c442865b"
+    },
+    "web": {
+      "gitHead": "22d014780cada66ff602fbe910d6b780939a9070",
+      "archiveSha256": "79289e27b3cd1e48d790d934ca53977e2257bfe32846725b68ce5d94a9b2ea67",
+      "files": 2127,
+      "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+      "lockSha256": "f10e997650e4319e6d06eba2bade6e0eed56940287fc8d09b1e018296b14e8e2"
+    }
+  },
+  "preparedAt": "2026-12-04T02:53:51.711Z",
+  "log": "8e375aea55a644df819dadaeac3c17526fffb1ce7f0d03f3d2549c47c442865b  /src/platform/epilogik-ui/package-lock.json\n8e375aea55a644df819dadaeac3c17526fffb1ce7f0d03f3d2549c47c442865b  platform/epilogik-ui/package-lock.json\nf10e997650e4319e6d06eba2bade6e0eed56940287fc8d09b1e018296b14e8e2  /src/products/web/epilogik-web/package-lock.json\nf10e997650e4319e6d06eba2bade6e0eed56940287fc8d09b1e018296b14e8e2  products/web/epilogik-web/package-lock.json\nv22.23.5\n10.9.9\n/suite/platform/epilogik-ui/src/index.ts /suite/products/web/epilogik-web/node_modules/next/dist/server/next.js /suite/products/web/epilogik-web/node_modules/playwright/index.js\nChromium 151.0.7922.34",
+  "method": "Read-only live volume: toolchain and node_modules only. Sources from hash-verified original UI and Web archives. No .next, .turbo, dependency .cache, tsbuildinfo or old results imported."
+}

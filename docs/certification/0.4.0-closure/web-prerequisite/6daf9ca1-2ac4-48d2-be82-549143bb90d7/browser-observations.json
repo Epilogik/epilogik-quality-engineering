@@ -1,0 +1,223 @@
+{
+  "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+  "source": "22d014780cada66ff602fbe910d6b780939a9070",
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "reportSha256": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+  "logSha256": "c57d90dfef9be823fc16c9b2674c31b9536c80c9946120ab18dc7a681d998bbe",
+  "nativeReporter": "Playwright list + per-test error-context.md (not structured reporter JSON)",
+  "discovered": 177,
+  "passed": 28,
+  "failed": 19,
+  "skipped": 130,
+  "cases": [
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login hosts the one-time-code form",
+      "testLocation": "e2e/account-smoke.spec.ts:34:7",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "1bf30ffad4469ab6ac0b38b12e9dd8822f3f839e3762cdd5e2927098cbffa39e",
+      "contextPath": "test-results/account-smoke-Account-Cent-0d82e-osts-the-one-time-code-form-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (//evil.example)",
+      "testLocation": "e2e/account-smoke.spec.ts:57:9",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "8c3e44f99691470401ab50fe929a695fc64ed30c417c0d22c582d99600b88656",
+      "contextPath": "test-results/account-smoke-Account-Cent-19d6f-ile-returnUrl-evil-example--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (https%3A%2F%2Fevil.example)",
+      "testLocation": "e2e/account-smoke.spec.ts:57:9",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "745d0ad11adba86ec767d4c9a90d7121a8e47b99b2cb7c93d368cab879cb4b5e",
+      "contextPath": "test-results/account-smoke-Account-Cent-49af0-https-3A-2F-2Fevil-example--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> locale-prefixed signed-out page offers a direct sign-in action",
+      "testLocation": "e2e/account-smoke.spec.ts:9:7",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "663279173344b96dc67af7d48167b38104153d7c108b2b12dee5e71b0a0cad61",
+      "contextPath": "test-results/account-smoke-Account-Cent-59216-ers-a-direct-sign-in-action-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (javascript%3Aalert(1))",
+      "testLocation": "e2e/account-smoke.spec.ts:57:9",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "26cb1c071efaf8b0d8d8f7e0b932e1a9a04f9385e039be5c21a6d1be4710bb44",
+      "contextPath": "test-results/account-smoke-Account-Cent-59a50-rnUrl-javascript-3Aalert-1--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> signed-out no longer requires opening another product",
+      "testLocation": "e2e/account-smoke.spec.ts:19:7",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "ed31a0b26e494ea47d1f3de54cabb9b178c8ec306ccb57ba4209241344ccb063",
+      "contextPath": "test-results/account-smoke-Account-Cent-5d798-res-opening-another-product-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (%2F%5Cevil.example)",
+      "testLocation": "e2e/account-smoke.spec.ts:57:9",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "0969d657941340fc0cc7e0ed829aa3a419d3101a7837863c633c13d20e9912b2",
+      "contextPath": "test-results/account-smoke-Account-Cent-6d87e-eturnUrl-2F-5Cevil-example--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> public pricing renders signed-out (pt-BR)",
+      "testLocation": "e2e/account-smoke.spec.ts:76:9",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Timeout 30000ms exceeded.",
+      "sessionCheckVisible": false,
+      "contextSha256": "c505e5b582a1c4ca87d44747dd66de3077c765426d1f5af462b3e5b943c86568",
+      "contextPath": "test-results/account-smoke-Account-Cent-92a2c-g-renders-signed-out-pt-BR--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> public pricing renders signed-out (en)",
+      "testLocation": "e2e/account-smoke.spec.ts:76:9",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Timeout 30000ms exceeded.",
+      "sessionCheckVisible": false,
+      "contextSha256": "db5f284ecba08971bce51285bf7bc9a0f99fa3758b8450e00878b08939d6a6e1",
+      "contextPath": "test-results/account-smoke-Account-Cent-9889f-cing-renders-signed-out-en--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (%252F%252Fevil.example)",
+      "testLocation": "e2e/account-smoke.spec.ts:57:9",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "1d70bd4ef589bea2073a683922dbc0bd7fa02f2e03d204c7345e065a9182a30f",
+      "contextPath": "test-results/account-smoke-Account-Cent-9d445-nUrl-252F-252Fevil-example--chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> signed-out keeps a trusted returnUrl on its sign-in action",
+      "testLocation": "e2e/account-smoke.spec.ts:88:7",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "74c21637d1694cac8578a5307dfb33499c24a7d0e868a68c76013162e80fc9c0",
+      "contextPath": "test-results/account-smoke-Account-Cent-cb30a-rnUrl-on-its-sign-in-action-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> signed-out drops a hostile returnUrl from its sign-in action",
+      "testLocation": "e2e/account-smoke.spec.ts:95:7",
+      "status": "FAIL",
+      "group": "visibility",
+      "observation": "The expected control or heading did not appear before the assertion deadline.",
+      "firstError": "expect(locator).toBeVisible() failed",
+      "sessionCheckVisible": true,
+      "contextSha256": "989319eacf0dd44734084f183c43f12c3f280775e7defd6d60ce4739c08eaf22",
+      "contextPath": "test-results/account-smoke-Account-Cent-da4dc-Url-from-its-sign-in-action-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "activation-readiness-d01.spec.ts >> activation readiness chrome (public gates) >> login remains reachable without operational product chrome",
+      "testLocation": "e2e/activation-readiness-d01.spec.ts:9:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Test timeout of 30000ms exceeded.",
+      "sessionCheckVisible": true,
+      "contextSha256": "1674b461101de85a08f5342bd225c681102439b0cda68bdf6ba1ad6838a48800",
+      "contextPath": "test-results/activation-readiness-d01-a-dd2cf--operational-product-chrome-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "pilot-evidence.spec.ts >> Pilot Evidence layer >> ACTION_DID_NOTHING reports sanitized chronological breadcrumbs",
+      "testLocation": "e2e/pilot-evidence.spec.ts:6:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Timeout 30000ms exceeded.",
+      "sessionCheckVisible": false,
+      "contextSha256": "c9fc8f5103075991000da4b3cab03ecf4ed7c3dcd1e4030b507f681736486ea5",
+      "contextPath": "test-results/pilot-evidence-Pilot-Evide-ddbd8-d-chronological-breadcrumbs-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "schedule-smoke.spec.ts >> Schedule smoke (no Homelab Platform required) >> legacy settings/profile redirects toward Account profile after auth gate",
+      "testLocation": "e2e/schedule-smoke.spec.ts:19:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Test timeout of 30000ms exceeded.",
+      "sessionCheckVisible": true,
+      "contextSha256": "1c92f76a3ab12044e6dbd92aa70792081c55d063fd37838442b9a284dcd99993",
+      "contextPath": "test-results/schedule-smoke-Schedule-sm-855cd-unt-profile-after-auth-gate-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "schedule-smoke.spec.ts >> Schedule smoke (no Homelab Platform required) >> public booking route mounts without operator shell",
+      "testLocation": "e2e/schedule-smoke.spec.ts:27:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: net::ERR_ABORTED; maybe frame was detached?",
+      "sessionCheckVisible": false,
+      "contextSha256": "9415bcb095e0a39d3ac781e013956d44aa236b16782b79e1e1cf63adb5eb5582",
+      "contextPath": "test-results/schedule-smoke-Schedule-sm-ea0c3-unts-without-operator-shell-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "shell-p01-visual-smoke.spec.ts >> P01 shell visual smoke >> public booking remains shell-less",
+      "testLocation": "e2e/shell-p01-visual-smoke.spec.ts:42:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Timeout 30000ms exceeded.",
+      "sessionCheckVisible": false,
+      "contextSha256": "aa38e0b3529e7e9655313ef634793096561ca6c653a8ccc4156f3c712185d816",
+      "contextPath": "test-results/shell-p01-visual-smoke-P01-075af--booking-remains-shell-less-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "shell-p01-visual-smoke.spec.ts >> P01 shell visual smoke >> mobile 390×844 — home redirects unauthenticated users to login",
+      "testLocation": "e2e/shell-p01-visual-smoke.spec.ts:28:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Timeout 30000ms exceeded.",
+      "sessionCheckVisible": false,
+      "contextSha256": "4ac6ad55ec92212d65f452c931a52a680f950c3948b09381fd97850d31ca76b4",
+      "contextPath": "test-results/shell-p01-visual-smoke-P01-b2173-uthenticated-users-to-login-chromium-smoke/error-context.md"
+    },
+    {
+      "name": "shell-p01-visual-smoke.spec.ts >> P01 shell visual smoke >> desktop 1440×1024 — home redirects unauthenticated users to login",
+      "testLocation": "e2e/shell-p01-visual-smoke.spec.ts:15:7",
+      "status": "FAIL",
+      "group": "navigation",
+      "observation": "The browser navigation failed or timed out before the requested page was ready.",
+      "firstError": "page.goto: Timeout 30000ms exceeded.",
+      "sessionCheckVisible": false,
+      "contextSha256": "6418f8935234b9c732bc77c5bb51e442e7477d666b450431e061bc292a6013d0",
+      "contextPath": "test-results/shell-p01-visual-smoke-P01-ee9fd-uthenticated-users-to-login-chromium-smoke/error-context.md"
+    }
+  ]
+}

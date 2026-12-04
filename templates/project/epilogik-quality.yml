@@ -1,7 +1,7 @@
 standard: EQES
 standard_version: "1.0"
 eqes:
-  version: "0.2.0"
+  version: "0.4.0"
   # Prefer workspace EQES_HOME / sibling epilogik-quality-engineering until a published remote exists.
   source: "workspace"
 profile: full-stack

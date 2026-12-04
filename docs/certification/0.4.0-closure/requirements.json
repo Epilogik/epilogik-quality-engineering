@@ -1,0 +1,1025 @@
+[
+  {
+    "id": "BE-01",
+    "description": "Audit .NET build and test adapters",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "BE-02",
+    "description": "Classify LifeOS test suites",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "lifeos-test-inventory.json",
+      "../../../../products/lifeos/life-os-core/qe-results/report.json"
+    ]
+  },
+  {
+    "id": "BE-03",
+    "description": "Inventory selected and overlapping test identities",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "lifeos-test-inventory.json",
+      "../../../../products/lifeos/life-os-core/qe-results/report.json"
+    ]
+  },
+  {
+    "id": "BE-04",
+    "description": "Run LifeOS Linux regression",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../../products/lifeos/life-os-core/qe-results/report.json"
+    ],
+    "detail": "Regression scope ran; application gate PASS. Earlier failing projects can prevent later chained projects from executing."
+  },
+  {
+    "id": "BE-05",
+    "description": "Revalidate localization suite",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "lifeos-test-inventory.json",
+      "../../../../products/lifeos/life-os-core/qe-results/report.json"
+    ]
+  },
+  {
+    "id": "BE-06",
+    "description": "Run shared-dotnet and evaluate its consumers",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../../platform/shared-dotnet/qe-results/report.json",
+      "02-workspace-inventory.json"
+    ],
+    "detail": "Shared-library regression and downstream build in the current cohort."
+  },
+  {
+    "id": "FE-01",
+    "description": "Parse TypeScript diagnostics",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FE-02",
+    "description": "Parse ESLint evidence",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FE-03",
+    "description": "Parse Vitest test results",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FE-04",
+    "description": "Parse Playwright test results",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FE-05",
+    "description": "Parse dependency-cruiser results",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FE-06",
+    "description": "Collect build and policy-based coverage evidence",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/ui/0aafd79f-f946-4db7-8656-76926a2e8b04.json",
+      "advanced-evidence/ui/0aafd79f-f946-4db7-8656-76926a2e8b04.tar.gz",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ],
+    "detail": "Current frontend measurement and configured-policy controls, not a universal threshold."
+  },
+  {
+    "id": "FE-07",
+    "description": "Certify frontend adapter behavior",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ],
+    "detail": "Native frontend adapter tests, not whole-product execution."
+  },
+  {
+    "id": "FE-08",
+    "description": "Evaluate epilogik-web in its stated scope",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../../products/web/epilogik-web/qe-results/report.json"
+    ],
+    "detail": "Only the reported regression scope."
+  },
+  {
+    "id": "FE-09",
+    "description": "Evaluate epilogik-ui in its stated scope",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../../platform/epilogik-ui/qe-results/report.json"
+    ],
+    "detail": "Only the reported regression scope."
+  },
+  {
+    "id": "SEC-01",
+    "description": "Inventory supported security checks",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "SEC-02",
+    "description": "Parse native audit evidence",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "SEC-03",
+    "description": "Apply configured security policy",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CON-01",
+    "description": "Validate OpenAPI structure",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CON-02",
+    "description": "Detect incompatible API changes",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "PERF-01",
+    "description": "Normalize performance evidence",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "PERF-02",
+    "description": "Apply performance budgets",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "REL-01",
+    "description": "Classify real reliability scenarios",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.json",
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.tar.gz"
+    ],
+    "detail": "Only the named executed scenarios."
+  },
+  {
+    "id": "REL-02",
+    "description": "Verify scenario execution and evidence integrity",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.json",
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.tar.gz",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "WARN-01",
+    "description": "Classify compiler diagnostics",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "WARN-02",
+    "description": "Detect warning-baseline regressions",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "OPT-01",
+    "description": "Baseline execution measurement",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "opt-benchmark.json",
+      "opt-linux-probe.mjs"
+    ],
+    "detail": "Bounded measured build slice; not a whole-application speedup."
+  },
+  {
+    "id": "OPT-02",
+    "description": "Dependency-aware orchestration",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "OPT-03",
+    "description": "Safe .NET build reuse",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "opt-benchmark.json",
+      "opt-linux-probe.mjs"
+    ],
+    "detail": "Bounded measured build slice; not a whole-application speedup."
+  },
+  {
+    "id": "OPT-04",
+    "description": "Frontend execution reuse",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "opt-benchmark.json",
+      "opt-linux-probe.mjs"
+    ],
+    "detail": "Bounded measured build slice; not a whole-application speedup."
+  },
+  {
+    "id": "OPT-05",
+    "description": "Controlled parallel execution",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "opt-benchmark.json",
+      "opt-linux-probe.mjs"
+    ],
+    "detail": "Bounded measured build slice; not a whole-application speedup."
+  },
+  {
+    "id": "OPT-06",
+    "description": "Cancellation and cleanup",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "enforce-pilot-result.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ],
+    "detail": "Interrupted container and invalidated current evidence."
+  },
+  {
+    "id": "OPT-07",
+    "description": "Benchmark optimized execution",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "opt-benchmark.json",
+      "opt-linux-probe.mjs"
+    ],
+    "detail": "Bounded measured build slice; not a whole-application speedup."
+  },
+  {
+    "id": "CORE-01",
+    "description": "Strict config schema",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-02",
+    "description": "Mandatory prerequisite constraints",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-03",
+    "description": "Authoritative gate semantics",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-04",
+    "description": "CLI exit code contract",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "enforce-pilot-result.json",
+      "fault-pilot-runs/38c0eff3-5adf-461b-b91a-fdeb00056b22/enforce-pilot-result.json"
+    ]
+  },
+  {
+    "id": "CORE-05",
+    "description": "Safe artifact paths and rendering",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-06",
+    "description": "Reject stale or interrupted evidence",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-07",
+    "description": "Keep JSON and HTML outcomes consistent",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-08",
+    "description": "Portable artifact references",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.json",
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.tar.gz",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "CORE-09",
+    "description": "Execute historical fault scenarios",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "fault-regression.json",
+      "fault-pilot-runs/38c0eff3-5adf-461b-b91a-fdeb00056b22/fault-artifacts.tar.gz"
+    ]
+  },
+  {
+    "id": "CORE-10",
+    "description": "Support Linux execution on approved hosts",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "MIG-01",
+    "description": "Discover canonical repositories",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "MIG-02",
+    "description": "Map applicable checks to profiles",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "MIG-03",
+    "description": "Keep scope semantics explicit",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "MIG-04",
+    "description": "Migrate consumer pins and configs",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "MIG-05",
+    "description": "Ship lightweight Cursor workflow",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../templates/project/.cursor/skills/epilogik-quality-engineering/SKILL.md",
+      "../../../templates/project/.cursor/rules/epilogik-quality.mdc",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap",
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "MIG-06",
+    "description": "Record scope-specific consumer executions",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json"
+    ],
+    "detail": "Each consumer has a validated Linux result for its stated scope. Runtime matches and historical executions are reported separately."
+  },
+  {
+    "id": "MIG-07",
+    "description": "Separate product and EQES defects",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "product-defects.json",
+      "candidate-findings.json"
+    ],
+    "detail": "Sources classified by run and digest; historical findings remain historical."
+  },
+  {
+    "id": "FINAL-01",
+    "description": "Execute full Linux runner suite",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-02",
+    "description": "Repeat representative application regression",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json",
+      "reader-impact.json",
+      "../../../../products/lifeos/life-os-core/qe-results/report.json",
+      "../../../../platform/shared-dotnet/qe-results/report.json",
+      "../../../../products/web/epilogik-web/qe-results/report.json",
+      "../../../../platform/epilogik-ui/qe-results/report.json",
+      "../../../../products/ai/epilogik-ai/qe-results/report.json",
+      "../../../../platform/epilogik-contracts/qe-results/report.json",
+      "../../../../platform/epilogik-infra/qe-results/report.json",
+      "../../../../platform/epilogik-shared-workflows/qe-results/report.json",
+      "../../../../platform/epilogik-audit/qe-results/report.json"
+    ],
+    "detail": "Regression scopes exercised; a blocked Audit testhost proves refusal, not passing PostgreSQL tests. Prior executable results count only for digest-checked unchanged execution paths."
+  },
+  {
+    "id": "FINAL-03",
+    "description": "Audit evidence integrity",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "fault-regression.json",
+      "enforce-pilot-result.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ],
+    "detail": "Independent executable fault controls and mutation assertions."
+  },
+  {
+    "id": "FINAL-04",
+    "description": "Challenge claimed controls independently",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "fault-regression.json",
+      "enforce-pilot-result.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ],
+    "detail": "Independent executable fault controls and mutation assertions."
+  },
+  {
+    "id": "FINAL-05",
+    "description": "Run a controlled enforcement pilot",
+    "group": "historical",
+    "status": "VERIFIED",
+    "evidence": [
+      "enforce-pilot-result.json",
+      "fault-pilot-runs/38c0eff3-5adf-461b-b91a-fdeb00056b22/enforce-pilot-result.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-01",
+    "description": "Rediscover canonical repositories",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-02",
+    "description": "Generate and reconcile certification metrics",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-03",
+    "description": "Expand grouped requirements and separate governance",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../scripts/closure-requirements.mjs",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-04",
+    "description": "Inspect Python consumer toolchain",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "python-consumer-run.json"
+    ],
+    "detail": "Consumer toolchain inventory and locked restore; not a claim about a new AI gate."
+  },
+  {
+    "id": "FINAL-PATCH-05",
+    "description": "Build specialized Python Linux capability",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-images.json",
+      "capability-rc-mixed.json",
+      "python-consumer-run.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ],
+    "detail": "Local Python image; same central Linux executable."
+  },
+  {
+    "id": "FINAL-PATCH-06",
+    "description": "Select capability without duplicating runner",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-images.json",
+      "capability-rc-complete.json",
+      "capability-rc-current.json",
+      "capability-rc-denials.json",
+      "capability-rc-mixed.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-07",
+    "description": "Execute AI and classify absent tooling",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "../../../../products/ai/epilogik-ai/qe-results/report.json"
+    ],
+    "detail": "Python regression FAIL; execution proof is not an application PASS."
+  },
+  {
+    "id": "FINAL-PATCH-08",
+    "description": "Audit placeholder commands",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "semantic/consumer-command-audit.json",
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-09",
+    "description": "Validate contracts semantically",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "rc-epilogik-contracts-regression.json",
+      "../../../../platform/epilogik-contracts/qe-results/report.json"
+    ],
+    "detail": "Current semantic regression; this does not assert that historical mutation controls were rerun."
+  },
+  {
+    "id": "FINAL-PATCH-10",
+    "description": "Validate infrastructure files semantically",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "rc-epilogik-infra-regression.json",
+      "../../../../platform/epilogik-infra/qe-results/report.json"
+    ],
+    "detail": "Current semantic regression; this does not assert that historical mutation controls were rerun."
+  },
+  {
+    "id": "FINAL-PATCH-11",
+    "description": "Validate reusable workflows semantically",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "rc-epilogik-shared-workflows-regression.json",
+      "../../../../platform/epilogik-shared-workflows/qe-results/report.json"
+    ],
+    "detail": "Current semantic regression; this does not assert that historical mutation controls were rerun."
+  },
+  {
+    "id": "FINAL-PATCH-12",
+    "description": "Refuse meaningless checks; explain non-applicability",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-13",
+    "description": "Inventory coverage producers",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos-domain.yml",
+      "advanced-evidence/ui-target.yml",
+      "../../../../products/ai/epilogik-ai/epilogik-quality.yml"
+    ],
+    "detail": "Source inventory: Coverlet, Vitest/V8 and coverage.py; execution is assessed separately."
+  },
+  {
+    "id": "FINAL-PATCH-14",
+    "description": "Normalize coverage evidence",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-15",
+    "description": "Apply only configured coverage policies",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-16",
+    "description": "Reject invalid or stale coverage",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-17",
+    "description": "Demonstrate .NET and TypeScript coverage",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.json",
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.tar.gz",
+      "advanced-evidence/ui/0aafd79f-f946-4db7-8656-76926a2e8b04.json",
+      "advanced-evidence/ui/0aafd79f-f946-4db7-8656-76926a2e8b04.tar.gz",
+      "../../../../products/ai/epilogik-ai/qe-results/report.json"
+    ],
+    "detail": "Scoped .NET, TypeScript and Python native coverage; not whole-product thresholds."
+  },
+  {
+    "id": "FINAL-PATCH-18",
+    "description": "Classify reliability scenarios",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos-domain.yml",
+      "../../../runner/src/evidence/reliability.ts"
+    ],
+    "detail": "Declared faults and native producer inspected; not a current execution claim."
+  },
+  {
+    "id": "FINAL-PATCH-19",
+    "description": "Reuse existing test adapters",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-20",
+    "description": "Check reliability evidence integrity",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-21",
+    "description": "Execute isolated reliability scenarios",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.json",
+      "advanced-evidence/lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.tar.gz"
+    ],
+    "detail": "Only the named executed scenarios."
+  },
+  {
+    "id": "FINAL-PATCH-22",
+    "description": "Separate Docker CLI, daemon and API",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "capability-rc-mixed.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-23",
+    "description": "Require explicit socket opt-in",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "capability-rc-mixed.json",
+      "capability-rc-complete.json",
+      "capability-rc-current.json",
+      "capability-rc-denials.json",
+      "../../linux-execution.md"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-24",
+    "description": "Exercise clean isolated dependency restore",
+    "group": "finalPatch",
+    "status": "BLOCKED",
+    "evidence": [
+      "clean-npm-ui.json",
+      "clean-dotnet-shared.json",
+      "clean-dotnet-audit-trusted.json"
+    ],
+    "detail": "Private-feed restore received HTTP 401 with TLS trust; cached builds do not close this requirement."
+  },
+  {
+    "id": "FINAL-PATCH-25",
+    "description": "Identify local-only image builds",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-images.json",
+      "capability-rc-mixed.json",
+      "python-consumer-run.json",
+      "clean-npm-ui.json",
+      "clean-dotnet-shared.json",
+      "enforce-pilot-result.json"
+    ],
+    "detail": "Local standard and Python capability images; no private-feed success or publication claimed."
+  },
+  {
+    "id": "FINAL-PATCH-26",
+    "description": "Classify failed consumer runs",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "product-defects.json",
+      "candidate-findings.json"
+    ],
+    "detail": "Sources classified by run and digest; historical findings remain historical."
+  },
+  {
+    "id": "FINAL-PATCH-27",
+    "description": "Remediate platform and wiring defects",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "product-defects.json",
+      "product-fixture-remediation.json",
+      "capability-controls.json",
+      "python-consumer-run.json",
+      "../../../../products/ai/epilogik-ai/qe-results/report.json"
+    ],
+    "detail": "EQES causes were repaired and exercised; product fixture results and owner-dependent work retain their individual dispositions. Not all fixtures are certified."
+  },
+  {
+    "id": "FINAL-PATCH-28",
+    "description": "Assign genuine product failures without suppressing gates",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "product-defects.json",
+      "candidate-findings.json",
+      "02-workspace-inventory.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-29",
+    "description": "Execute full final Linux regression",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap",
+      "local-candidate.json"
+    ],
+    "detail": "Full suite rebuilt from the attested source tree."
+  },
+  {
+    "id": "FINAL-PATCH-30",
+    "description": "Revalidate fault matrix and new negatives",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "fault-regression.json",
+      "fault-pilot-runs/38c0eff3-5adf-461b-b91a-fdeb00056b22/fault-artifacts.tar.gz"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-31",
+    "description": "Preserve final LifeOS regression and artifacts",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "lifeos-test-inventory.json",
+      "../../../../products/lifeos/life-os-core/qe-results/report.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-32",
+    "description": "Rerun representative consumers",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "02-workspace-inventory.json",
+      "reader-impact.json",
+      "../../../../products/lifeos/life-os-core/qe-results/report.json",
+      "../../../../platform/shared-dotnet/qe-results/report.json",
+      "../../../../products/web/epilogik-web/qe-results/report.json",
+      "../../../../platform/epilogik-ui/qe-results/report.json",
+      "../../../../products/ai/epilogik-ai/qe-results/report.json",
+      "../../../../platform/epilogik-contracts/qe-results/report.json",
+      "../../../../platform/epilogik-infra/qe-results/report.json",
+      "../../../../platform/epilogik-shared-workflows/qe-results/report.json",
+      "../../../../platform/epilogik-audit/qe-results/report.json"
+    ],
+    "detail": "Regression scopes exercised; a blocked Audit testhost proves refusal, not passing PostgreSQL tests. Prior executable results count only for digest-checked unchanged execution paths."
+  },
+  {
+    "id": "FINAL-PATCH-33",
+    "description": "Demonstrate actual CLI/container enforcement",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "enforce-pilot-result.json",
+      "fault-pilot-runs/38c0eff3-5adf-461b-b91a-fdeb00056b22/enforce-pilot-result.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-34",
+    "description": "Review dirty inputs and establish immutable candidate identity",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-candidate.json",
+      "final-runner-regression.json"
+    ],
+    "detail": "Validated immutable Git tree and local source/runtime archives; independently rebuilt and exercised."
+  },
+  {
+    "id": "FINAL-PATCH-35",
+    "description": "Verify distribution version consistency",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-candidate.json",
+      "local-images.json",
+      "02-workspace-inventory.json",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap",
+      "../../../local-dist/0.4.0-ab07db95d0d3/smoke/48705ad0-5b7f-4652-97f3-c397dcda43f1/report.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-36",
+    "description": "Prepare and smoke-test local distribution artifacts",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-candidate.json",
+      "local-images.json",
+      "../../../local-dist/0.4.0-ab07db95d0d3/smoke/48705ad0-5b7f-4652-97f3-c397dcda43f1/report.json"
+    ]
+  },
+  {
+    "id": "FINAL-PATCH-37",
+    "description": "Verify lightweight targeted Cursor workflow",
+    "group": "finalPatch",
+    "status": "VERIFIED",
+    "evidence": [
+      "local-candidate.json",
+      "../../../templates/project/.cursor/skills/epilogik-quality-engineering/SKILL.md",
+      "../../../templates/project/.cursor/rules/epilogik-quality.mdc",
+      "final-runner-regression.json",
+      "runner-linux-regression-rc.tap",
+      "02-workspace-inventory.json"
+    ]
+  },
+  {
+    "id": "CORE-10-NATIVE",
+    "description": "Execute natively on Windows and macOS (host support is unchanged)",
+    "group": "aspect",
+    "status": "SUPERSEDED_BY_APPROVED_DECISION",
+    "evidence": [
+      "adr-linux-only-runtime.md"
+    ]
+  }
+]

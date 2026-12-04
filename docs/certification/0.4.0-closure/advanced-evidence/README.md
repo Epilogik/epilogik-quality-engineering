@@ -1,0 +1,30 @@
+# FE-06, REL-01 and REL-02
+
+These are **targeted** Linux measurements. Neither an isolated evidence gate nor a successful native test run is a full consumer regression.
+
+## What changed
+* **FE-06 / FINAL-PATCH-13–17:** The original central runner had no coverage check or coverage parser. LifeOS already referenced `coverlet.collector`; Epilogik UI already used Vitest; Epilogik AI declared coverage.py as a dev dependency and its Python integration now configures a core-package measurement. The central adapter consumes Coverlet/coverage.py Cobertura or Istanbul per-source JSON summaries. No universal threshold was found or introduced. See the [config and metric contract](../../../coverage-and-reliability.md).
+* **REL-01 / FINAL-PATCH-18–19:** Reliability formerly ran a generic command. The existing native .NET test adapter now consumes its native TRX result rows with an explicit project-owned scenario mapping. Neither a test class name nor an unrelated green unit suite is sufficient.
+* **REL-02 / FINAL-PATCH-20–21:** A classified result must have a unique native identifier, exact test name, a current TRX run identifier and timestamps, consistent counters and an executed outcome. The [LifeOS overlay](lifeos-target.yml) selects two existing tests of the production worker's heartbeat behavior against isolated probe failure and lost readiness. The resulting evidence does not claim database/broker or distributed fault tolerance.
+
+## Real measurements
+On `f93bc9f2…`, the [LifeOS feature gate](lifeos/5311b20d-2f3a-464c-a8fe-4313450e696a.json) measured **1,156/2,676 domain lines**, and both explicitly classified scenarios passed. The [UI feature gate](ui/0aafd79f-f946-4db7-8656-76926a2e8b04.json) measured **874/1,570 lines**. The receipts link the archived JSON/HTML and native evidence. Neither configured a threshold or represents full-application coverage.
+
+The intermediate executable `d070086f…` independently ran both frozen-source overlays: [LifeOS](lifeos/30be3c7f-e176-4393-bc9c-58bd3f0a6a7a.json) measured **1,156/2,676** domain lines and passed **2/2** named reliability scenarios; [UI](ui/ffed4d0e-901f-4e0d-aad2-9af442562aea.json) measured **874/1,570** lines. Each receipt points to its run-specific archive containing JSON/HTML, the gate, logs and native artifacts. No threshold was configured. The [live RTM](../01-requirements-traceability-matrix.md) links only matching-runtime measurements for the final FE-06 and REL-02 claims.
+
+The [Epilogik UI measurement](ui/f11f460c-c9f2-4690-aa2b-d2f48b504c48.json) passed its targeted gate. The existing suite executed **458 tests in 33 files**. Across 148 instrumented source files, coverage was **874/1,570 lines (55.67%)**, 880/1,867 branches, 314/679 functions and 915/1,711 statements. No threshold was configured; this is not threshold certification.
+
+The [first LifeOS execution](lifeos/1565169e-7177-4170-85da-de9cca77125b.json) measured **1,156/2,676 lines (43.20%)** and **350/896 branches (39.06%)** over 90 domain source files. Its 75 domain tests passed. The separate worker check hit its 900-second timeout during compilation; it emitted no TRX and the combined gate correctly reported **FAIL**, not a worker-scenario result.
+
+The [isolated LifeOS domain execution](lifeos/33eebec2-e9be-4b84-8066-936432e963e4.json) passed **both required checks**. It reproduced the same coverage and used a separate TRX run for two existing [explicitly classified scenarios](lifeos-domain.yml). Duplicate financial message delivery with conflicting values left the original projection and version unchanged; repeating a task start left the task in progress. The report retains the two native test IDs and outcomes, run IDs and artifact hash. This certifies the two domain behaviors, not persistence or broker redelivery. The two tests belong to the 75-test domain suite and are not 77 unique tests.
+
+The [Epilogik AI core-package measurement](ai-core-coverage.json) came from the Python-capability Linux regression, run `9af7492e-f8d8-4962-9acf-2692886dbf05`. Seven existing platform tests passed under coverage.py 7.18.0. The central parser independently reconciled the [native XML](ai-core-coverage.xml) to **81/166 lines (48.80%)** and **2/38 branches (5.26%)** across five measured sources. No threshold applied; this result does not imply the complete AI regression passed.
+
+The [final AI regression](../python-consumer-run.json), `ea24ebbe-5388-41a5-b0db-6fe0bae358b4`, independently measured **81/166 lines** and **2/38 branches**. Its [coverage XML](../../../../../products/ai/epilogik-ai/qe-results/logs/ea24ebbe-5388-41a5-b0db-6fe0bae358b4/coverage-qgyHAv/coverage.xml) is a scoped core-package measurement, not an application gate verdict.
+
+## Reproduction and integrity
+The overlays are for isolated consumer checkouts. Run `host-qe.mjs --project <isolated-checkout> doctor`, then `test --scope feature --target <descriptive-name> --require-gate-pass`. For the TypeScript sample install the version of `@vitest/coverage-v8` matching the consumer's locked Vitest. The [Linux UI reproduction helper](run-ui.mjs) performs that installation in a disposable filesystem.
+
+`capture.mjs` verifies the producing report, `gate.env`, pointer and native artifact SHA-256 values before packaging that run's JSON, HTML, native results and logs. A missing `.eqes/pin.json` in an isolated Git checkout is a doctor warning; the overlays still pin the central version and the run reports record the actual runtime identity.
+
+[Linux integrity tests](integrity-final.tap) cover missing/stale/cached/empty/zero/partial/inconsistent results; overlapping source paths, incompatible formats, unsupported metrics and threshold violations; skipped, unrelated and duplicated scenario evidence; a failing producer/test and native-adapter bypass attempts. Input totals, rather than percentages, produce aggregate measurements. Unsupported measurements stay unavailable. These controls are fixture-backed, separately from the real consumer executions.

@@ -1,0 +1,20 @@
+EQES launcher → /tmp/eqes/runner/dist/index.js (pin 0.4.0)
+EQES gate: FAIL (gatePassed=false, mode=observe, exitPolicy=enforce)
+Reason: Required check(s) failed: build
+Informational score: 0 — Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.
+Report JSON: /tmp/shared/qe-results/report.json
+Report HTML: /tmp/shared/qe-results/report.html
+FAIL             build [required] (dotnet-build)
+NOT_APPLICABLE   lint [optional] (generic-command)
+SKIPPED          typecheck [optional] (generic-command)
+SKIPPED          contract [optional] (generic-command)
+NOT_APPLICABLE   accessibility [optional] (axe-core)
+NOT_APPLICABLE   visual [optional] (generic-command)
+NOT_APPLICABLE   responsive [optional] (generic-command)
+SKIPPED          coverage [optional] (coverage)
+SKIPPED          reliability [optional] (dotnet-test)
+NOT_APPLICABLE   boundaries [optional] (generic-command)
+NOT_APPLICABLE   architecture [optional] (generic-command)
+NOT_APPLICABLE   unit [optional] (dotnet-test)
+BLOCKED          integration [required] (dotnet-test)
+NOT_APPLICABLE   e2e [optional] (playwright)

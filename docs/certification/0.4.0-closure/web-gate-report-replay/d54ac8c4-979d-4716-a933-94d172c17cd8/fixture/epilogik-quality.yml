@@ -1,0 +1,34 @@
+{
+  "standard": "EQES",
+  "standard_version": "1.0",
+  "eqes": {
+    "version": "0.4.0"
+  },
+  "gate_mode": "enforce",
+  "application": {
+    "name": "mixed-gate-fixture",
+    "type": "library"
+  },
+  "commands": {
+    "build": "node --check input.mjs",
+    "unit": "node --test unit.test.mjs"
+  },
+  "quality": {
+    "build": "required",
+    "lint": "not_applicable",
+    "typecheck": "not_applicable",
+    "boundaries": "not_applicable",
+    "architecture": "not_applicable",
+    "unit": "required",
+    "integration": "not_applicable",
+    "e2e": "not_applicable",
+    "contract": "not_applicable",
+    "accessibility": "not_applicable",
+    "visual": "not_applicable",
+    "responsive": "not_applicable",
+    "performance": "not_applicable",
+    "security": "not_applicable",
+    "coverage": "not_applicable",
+    "reliability": "not_applicable"
+  }
+}

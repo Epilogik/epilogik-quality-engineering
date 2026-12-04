@@ -1,0 +1,20 @@
+{
+  "doctor": {
+    "args": [
+      "doctor"
+    ],
+    "exit": 0,
+    "stdout": "EQES doctor — mixed-gate-fixture (library)\nProfile: library · gate_mode: enforce\nPinned EQES: 0.4.0\nWarnings (1):\n- No .eqes/pin.json — run `qe sync` or `qe install`.\nConfiguration readiness checks passed for required release-scope commands.\n",
+    "stderr": ""
+  },
+  "test": {
+    "args": [
+      "test",
+      "--scope",
+      "feature"
+    ],
+    "exit": 1,
+    "stdout": "EQES gate: FAIL (gatePassed=false, mode=enforce, exitPolicy=enforce)\nReason: Required check(s) failed: build\nInformational score: 0 — Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.\nReport JSON: /tmp/mixed-gate-control/qe-results/report.json\nReport HTML: /tmp/mixed-gate-control/qe-results/report.html\nFAIL             build [required] (generic-command)\nNOT_APPLICABLE   lint [optional] (generic-command)\nNOT_APPLICABLE   typecheck [optional] (generic-command)\nNOT_APPLICABLE   contract [optional] (generic-command)\nNOT_APPLICABLE   accessibility [optional] (axe-core)\nNOT_APPLICABLE   visual [optional] (generic-command)\nNOT_APPLICABLE   responsive [optional] (generic-command)\nNOT_APPLICABLE   coverage [optional] (coverage)\nNOT_APPLICABLE   reliability [optional] (dotnet-test)\nNOT_APPLICABLE   boundaries [optional] (generic-command)\nNOT_APPLICABLE   architecture [optional] (generic-command)\nBLOCKED          unit [required] (generic-command)\nNOT_APPLICABLE   integration [optional] (generic-command)\nNOT_APPLICABLE   e2e [optional] (playwright)\n",
+    "stderr": "EQES pin warning: No .eqes/pin.json — run `qe sync` or `qe install`.\n"
+  }
+}

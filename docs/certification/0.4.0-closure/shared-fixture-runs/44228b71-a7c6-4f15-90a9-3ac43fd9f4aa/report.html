@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>EQES Report — shared-dotnet</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;max-width:1280px;margin:2rem auto;padding:0 1rem;color:#111}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border:1px solid #ddd;padding:.55rem;text-align:left;vertical-align:top}
+pre{white-space:pre-wrap;margin:0;font-size:13px;max-width:640px}
+.excerpt{margin-top:.4rem;background:#f6f6f6;padding:.4rem;border:1px solid #eee}
+.gate{font-size:1.35rem;font-weight:700}
+.meta{color:#444}
+.warn{background:#fff8e6;border:1px solid #e6d9a8;padding:.75rem 1rem;margin:1rem 0}
+.pass{color:#0a7a2f}.fail{color:#a11}.blocked{color:#8a5a00}
+</style>
+<h1>Epilogik Quality Engineering Report</h1>
+<p class="meta">Application: <strong>shared-dotnet</strong> (library) · Profile: library · Scope: feature · Gate mode: observe</p>
+<p class="meta">Run: 9510a6f0-b3fa-4143-a541-7197bd2353de · Schema 1.2.0 · EQES 1.0 · Runner 0.4.0</p>
+<p class="gate fail">Gate: FAIL · gatePassed=false</p>
+<p>Required check(s) failed: build</p>
+<div class="warn">
+<strong>Process exit policy:</strong> enforce → processExitCode=1.
+ Enforce mode: nonzero exit means the quality gate did not pass.
+</div>
+<p class="meta">Duration: 67411 ms · Started: 2026-12-04T02:32:41.479Z · Finished: 2026-12-04T02:33:48.922Z</p>
+<p class="meta">Repo: n/a · n/a @ </p>
+<p class="meta">Tools: node:v22.23.5, npm:10.9.9, dotnet:10.0.404</p>
+<p class="meta">Informational score: 0 — Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.</p>
+<h2>Required outcomes</h2>
+<ul>
+<li>Required failed: build</li>
+<li>Required blocked: <em>none</em></li>
+<li>Executed / skipped / blocked / N/A: 1 / 4 / 1 / 8</li>
+</ul>
+<h2>Prerequisites</h2><ul><li><strong>PASS</strong> dotnet10 — Effective .NET SDK 10.0.404 satisfies &quot;dotnet10&quot;. no global.json pin; installed SDKs: 10.0.404; dotnet --version (cwd) = 10.0.404</li><li><strong>PASS</strong> docker-api — Detected docker-api: 29.5.2.</li></ul>
+<table>
+<thead><tr><th>Check</th><th>Dimension</th><th>Requiredness</th><th>Adapter</th><th>Status</th><th>Duration (ms)</th><th>Exit</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td>build</td>
+<td>functional</td>
+<td>Required</td>
+<td>dotnet-build</td>
+<td>FAIL</td>
+<td>61401</td>
+<td>1</td>
+<td>
+<pre class="summary">Build diagnostics: 110 error(s), 0 warning(s). Command failed with exit code 1. Full log: /tmp/shared/qe-results/logs/9510a6f0-b3fa-4143-a541-7197bd2353de/build.log. Excerpt:
+Determining projects to restore...
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Exporter.OpenTelemetryProtocol (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Extensions.Hosting (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.AspNetCore (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Http (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Runtime (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+  Restored /tmp/shared/src/Epilogik.Payments.Contracts/Epilogik.Payments.Contracts.csproj (in 1.38 sec).
+/tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.AspNetCore.Authentication.JwtBearer (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+  Restored /tmp/shared/src/Epilogik.Messaging.Contracts/Epilogik.Messaging.Contracts.csproj (in 1.38 sec).
+  Failed to restore /tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj (in 1.38 sec).
+  Failed to restore /tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj (in 46 ms).
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Configuration.Abstractions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.DependencyInjection.Abstractions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Http (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Logging.Abstractions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options.ConfigurationExtensions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Configuration.Abstractions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.DependencyInjection.Abstractions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Http (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Logging.Abstractions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options.ConfigurationExtensions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Exporter.OpenTelemetryProtocol (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Extensions.Hosting (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.AspNetCore (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Http (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Runtime (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following sourc</pre>
+<div class="diag"></div><div class="log"><a href="./logs/9510a6f0-b3fa-4143-a541-7197bd2353de/build.log">logs/9510a6f0-b3fa-4143-a541-7197bd2353de/build.log</a></div><pre class="excerpt">Determining projects to restore...
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Exporter.OpenTelemetryProtocol (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Extensions.Hosting (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.AspNetCore (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Http (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Runtime (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+  Restored /tmp/shared/src/Epilogik.Payments.Contracts/Epilogik.Payments.Contracts.csproj (in 1.38 sec).
+/tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.AspNetCore.Authentication.JwtBearer (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+  Restored /tmp/shared/src/Epilogik.Messaging.Contracts/Epilogik.Messaging.Contracts.csproj (in 1.38 sec).
+  Failed to restore /tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj (in 1.38 sec).
+  Failed to restore /tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj (in 46 ms).
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Configuration.Abstractions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.DependencyInjection.Abstractions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Http (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Logging.Abstractions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options.ConfigurationExtensions (&gt;= 10.0.9)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Configuration.Abstractions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.DependencyInjection.Abstractions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Http (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Logging.Abstractions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;Microsoft.Extensions.Options.ConfigurationExtensions (&gt;= 10.0.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Exporter.OpenTelemetryProtocol (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Extensions.Hosting (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.AspNetCore (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Http (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following source(s) were not considered: /offline. [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj : error NU1100: Unable to resolve &#39;OpenTelemetry.Instrumentation.Runtime (&gt;= 1.17.0)&#39; for &#39;net10.0&#39;. PackageSourceMapping is enabled, the following sourc</pre>
+</td>
+</tr><tr>
+<td>lint</td>
+<td>functional</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;lint&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>typecheck</td>
+<td>functional</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>SKIPPED</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Optional typecheck: missing or placeholder command.</pre>
+
+</td>
+</tr><tr>
+<td>contract</td>
+<td>contracts</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>SKIPPED</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Optional contract: missing or placeholder command.</pre>
+
+</td>
+</tr><tr>
+<td>accessibility</td>
+<td>accessibility</td>
+<td>Optional</td>
+<td>axe-core</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;accessibility&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>visual</td>
+<td>visual</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;visual&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>responsive</td>
+<td>responsive</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;responsive&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>coverage</td>
+<td>coverage</td>
+<td>Optional</td>
+<td>coverage</td>
+<td>SKIPPED</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Optional coverage: missing or placeholder command.</pre>
+
+</td>
+</tr><tr>
+<td>reliability</td>
+<td>reliability</td>
+<td>Optional</td>
+<td>dotnet-test</td>
+<td>SKIPPED</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Optional reliability: missing or placeholder command.</pre>
+
+</td>
+</tr><tr>
+<td>boundaries</td>
+<td>architecture</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;boundaries&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>architecture</td>
+<td>architecture</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;architecture&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>unit</td>
+<td>functional</td>
+<td>Optional</td>
+<td>dotnet-test</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;unit&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>integration</td>
+<td>functional</td>
+<td>Required</td>
+<td>dotnet-test</td>
+<td>BLOCKED</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Not executed because dependency &quot;build&quot; failed or was blocked.</pre>
+
+</td>
+</tr><tr>
+<td>e2e</td>
+<td>functional</td>
+<td>Optional</td>
+<td>playwright</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;e2e&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr></tbody>
+</table>
+<h2>Limitations</h2>
+<ul><li>Scope &quot;feature&quot; is not full certification. Only listed checks ran; omitted profile checks are not implied PASS.</li></ul>
+<h2>Caveats</h2>
+<ul><li>Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.</li><li>A PASS is meaningful only for checks that were actually executed with valid evidence.</li><li>observe_compat exit 0 means the diagnostic process completed — not that the gate passed.</li></ul>
+<p><strong>Note:</strong> PASS means the configured command ran and exited 0 with captured evidence. Missing required results are BLOCKED, never PASS. The informational score never overrides the gate. Scope <code>feature</code> is not full certification.</p>
+</html>

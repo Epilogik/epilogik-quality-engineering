@@ -1,0 +1,119 @@
+{
+  "kind": "reporting-layer replay; not a new Web product execution",
+  "replayId": "d54ac8c4-979d-4716-a933-94d172c17cd8",
+  "productRunId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "replayStartedAt": "2026-12-04T03:47:22.070Z",
+  "replayFinishedAt": "2026-12-04T03:49:09.508Z",
+  "replayPlatform": "linux",
+  "replayArch": "x64",
+  "replayNode": "v24.18.1",
+  "replayImageId": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+  "webProductCommandsExecutedDuringReplay": 0,
+  "originalSource": "products/web/epilogik-web/qe-results",
+  "originalProductCommit": "22d014780cada66ff602fbe910d6b780939a9070",
+  "originalProductRuntimeSha256": "0e9ce0598066b97354194b05d56c50633a120a0e00cd039f01760e4099825191",
+  "reportingRuntimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "reportingComponents": {
+    "gates.js": "f8fad4401b3d321d2767fc034d6ae7b908864e6005d8d58a8f5ee5b452652ca9",
+    "report.js": "c735e3968209f307f73269756897d320aa5cab913ad7250aa093fa1fd36a545e",
+    "runtime-identity.js": "f762c6cf88f61b5e7b85225310efc2a1acb39598197769ae906a4065d45ccb0c"
+  },
+  "reportingCalls": [
+    "decideGate(original.checks)",
+    "htmlReport (production renderer)",
+    "writeReports(corrected, isolated original absolute output path)"
+  ],
+  "provenance": "The corrected report intentionally retains the historical Web run ID, timestamps, product commit and execution runtime. Only this receipt identifies the later reporting runtime.",
+  "driverSha256": "1bf2ea176145d0e4c3c0dc35677a7b70d6f99524d27d764b960a43ff02587296",
+  "nativeChecksums": "native-checksums.json",
+  "producerReceipt": "rc-epilogik-web-regression-producer.json",
+  "producerReceiptSha256": "81775c06417565f9b687b303dd9097fe9f4aa6123f9fc19bf7828e6ad5e78dce",
+  "originalFiles": {
+    "report.json": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+    "report.html": "19bab5e52890e93083b72f1992936719ebd4f8f594c91c85588104e6561814e3",
+    "current.json": "d40f3dcc66e8505d09c4b1c9b4e07f1b0325cb07f2f52a79fb8861a52881f00e",
+    "gate.env": "22e23336755448a03cbf6f0d79dd873937e79a8d7d5c643cd4669cbf21376747"
+  },
+  "correctedFiles": {
+    "report.json": "7ef728b410a3a4b137a9454af30193b991679aaad15b16dbd0ce0f55e722c59c",
+    "report.html": "58873e19dc1be04f0bb012fc80a5406f71e21e86ceca4400a78fda508594513c"
+  },
+  "original": {
+    "gate": "FAIL",
+    "gatePassed": false,
+    "gateReason": "Required check(s) failed: build, contract",
+    "processExitCode": 1,
+    "processExitPolicy": "enforce",
+    "summary": {
+      "requiredFailed": [
+        "build",
+        "contract"
+      ],
+      "requiredBlocked": [],
+      "optionalFailed": [
+        "security"
+      ],
+      "executed": 5,
+      "skipped": 7,
+      "blocked": 3,
+      "notApplicable": 1
+    }
+  },
+  "corrected": {
+    "gate": "FAIL",
+    "gatePassed": false,
+    "gateReason": "Required check(s) failed: build, contract",
+    "processExitCode": 1,
+    "processExitPolicy": "enforce",
+    "summary": {
+      "requiredFailed": [
+        "build",
+        "contract"
+      ],
+      "requiredBlocked": [
+        "boundaries",
+        "unit",
+        "e2e"
+      ],
+      "optionalFailed": [
+        "security"
+      ],
+      "executed": 5,
+      "skipped": 7,
+      "blocked": 3,
+      "notApplicable": 1
+    }
+  },
+  "exactCheckRows": {
+    "count": 16,
+    "serialization": "UTF-8 JSON.stringify(checks), preserved order",
+    "originalSha256": "58191d356fabffbbda05f212fb01468021fb5f15c0f914c0357d363e267f9711",
+    "correctedSha256": "58191d356fabffbbda05f212fb01468021fb5f15c0f914c0357d363e267f9711"
+  },
+  "differences": {
+    "json": [
+      "/summary/requiredBlocked"
+    ],
+    "html": {
+      "before": "<li>Required blocked: <em>none</em></li>",
+      "after": "<li>Required blocked: boundaries, unit, e2e</li>"
+    }
+  },
+  "originalAndCorrectedSchemaIssues": [],
+  "unchangedNativeFiles": 6,
+  "independentFixture": {
+    "application": "mixed-gate-fixture",
+    "runId": "45eb17ba-fc5f-4b5c-9a12-366c78fd940d",
+    "scope": "feature",
+    "doctorExit": 0,
+    "testExit": 1,
+    "gate": "FAIL",
+    "requiredFailed": [
+      "build"
+    ],
+    "requiredBlocked": [
+      "unit"
+    ],
+    "evidence": "fixture/"
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "standard": "EQES",
+  "schemaVersion": "1.2.0",
+  "standardVersion": "1.0",
+  "runnerVersion": "0.4.0",
+  "runId": "45eb17ba-fc5f-4b5c-9a12-366c78fd940d",
+  "application": "mixed-gate-fixture",
+  "applicationType": "library",
+  "profile": "library",
+  "scope": "feature",
+  "target": null,
+  "gateMode": "enforce",
+  "gatePassed": false,
+  "processExitPolicy": "enforce",
+  "processExitCode": 1,
+  "startedAt": "2026-12-04T03:49:00.394Z",
+  "finishedAt": "2026-12-04T03:49:04.768Z",
+  "durationMs": 4362,
+  "repository": {
+    "remote": null,
+    "branch": null,
+    "commit": null
+  },
+  "environment": {
+    "platform": "linux",
+    "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+    "configSha256": "0f32eb2142e10b53eeb198aa65c2bc37e44b20737ae795353f8e1f98e0bec656",
+    "effectiveConfigSha256": "7ac3451f1f944bc42c94d206d58ef0b01bb8f762655577f6ef003513dade9edb",
+    "node": "v24.18.1",
+    "cwd": "/tmp/mixed-gate-control",
+    "detectedTools": [
+      "node:v24.18.1",
+      "npm:11.16.0"
+    ],
+    "prerequisites": []
+  },
+  "checks": [
+    {
+      "id": "build",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "build",
+      "command": "node --check input.mjs",
+      "adapter": "generic-command",
+      "status": "FAIL",
+      "summary": "Command failed with exit code 1. Assertion: token ';'. Full log: /tmp/mixed-gate-control/qe-results/logs/45eb17ba-fc5f-4b5c-9a12-366c78fd940d/build.log. Excerpt:\n/tmp/mixed-gate-control/input.mjs:1\nconst missing = ;\n                ^\n\nSyntaxError: Unexpected token ';'\n    at checkSyntax (node:internal/main/check_syntax:72:5)\n\nNode.js v24.18.1",
+      "exitCode": 1,
+      "durationMs": 329,
+      "startedAt": "2026-12-04T03:49:04.432Z",
+      "finishedAt": "2026-12-04T03:49:04.765Z",
+      "reason": "nonzero_exit",
+      "failureCategory": "nonzero_exit",
+      "logPath": "/tmp/mixed-gate-control/qe-results/logs/45eb17ba-fc5f-4b5c-9a12-366c78fd940d/build.log",
+      "excerpt": "/tmp/mixed-gate-control/input.mjs:1\nconst missing = ;\n                ^\n\nSyntaxError: Unexpected token ';'\n    at checkSyntax (node:internal/main/check_syntax:72:5)\n\nNode.js v24.18.1",
+      "truncated": false,
+      "evidence": [
+        "/tmp/mixed-gate-control/qe-results/logs/45eb17ba-fc5f-4b5c-9a12-366c78fd940d/build.log"
+      ],
+      "diagnostics": {
+        "assertion": "token ';'",
+        "signal": null
+      }
+    },
+    {
+      "id": "lint",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "lint",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"lint\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "typecheck",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "typecheck",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"typecheck\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "contract",
+      "dimension": "contracts",
+      "required": false,
+      "commandKey": "contract",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"contract\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "accessibility",
+      "dimension": "accessibility",
+      "required": false,
+      "commandKey": "accessibility",
+      "adapter": "axe-core",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"accessibility\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "visual",
+      "dimension": "visual",
+      "required": false,
+      "commandKey": "visual",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"visual\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "responsive",
+      "dimension": "responsive",
+      "required": false,
+      "commandKey": "responsive",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"responsive\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "coverage",
+      "dimension": "coverage",
+      "required": false,
+      "commandKey": "coverage",
+      "adapter": "coverage",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"coverage\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "reliability",
+      "dimension": "reliability",
+      "required": false,
+      "commandKey": "reliability",
+      "adapter": "dotnet-test",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"reliability\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "boundaries",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "boundaries",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"boundaries\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "architecture",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "architecture",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"architecture\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "unit",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "unit",
+      "command": "node --test unit.test.mjs",
+      "adapter": "generic-command",
+      "status": "BLOCKED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    },
+    {
+      "id": "integration",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "integration",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"integration\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "e2e",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "e2e",
+      "adapter": "playwright",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"e2e\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    }
+  ],
+  "gate": "FAIL",
+  "gateReason": "Required check(s) failed: build",
+  "summary": {
+    "requiredFailed": [
+      "build"
+    ],
+    "requiredBlocked": [
+      "unit"
+    ],
+    "optionalFailed": [],
+    "executed": 1,
+    "skipped": 0,
+    "blocked": 1,
+    "notApplicable": 12
+  },
+  "score": 0,
+  "scoreMeaning": "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+  "caveats": [
+    "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+    "A PASS is meaningful only for checks that were actually executed with valid evidence.",
+    "observe_compat exit 0 means the diagnostic process completed — not that the gate passed."
+  ],
+  "limitations": [
+    "Scope \"feature\" is not full certification. Only listed checks ran; omitted profile checks are not implied PASS."
+  ],
+  "configDiagnostics": [],
+  "correlatedFailures": [],
+  "executionCompleteness": {
+    "scopeIsFullCertification": false,
+    "omittedCheckIds": [
+      "performance",
+      "security"
+    ]
+  }
+}

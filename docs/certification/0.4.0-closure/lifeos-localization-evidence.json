@@ -1,0 +1,449 @@
+{
+  "repository": "life-os-core",
+  "kind": "localization subset of native regression execution; not a separate EQES gate",
+  "runId": "8a69d15f-9b93-4e30-a28a-7c5fe9570ddf",
+  "regressionGate": "PASS",
+  "regressionGatePassed": true,
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "sourceCommit": "4c9c65eb4e002aa3c4f1ac3a4598a93c4e2c367b",
+  "sourceArchiveSha256": "0959bb06abe0b2c87dc67922b945baaa28ced05ea085b7ff0d576811755127ab",
+  "image": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+  "reportSha256": "992061d9a6c1d464579eb95b88be249a20d4f72a4b4df6e12343fff30fa13730",
+  "inventorySha256": "78e00981a153229696f4edbe77ba0ee0e108261d5e44735f28cded184c5a7603",
+  "inventoryTotals": {
+    "rows": 536,
+    "unique": 509,
+    "executed": 509,
+    "passed": 509,
+    "failed": 0,
+    "skipped": 0,
+    "other": 0,
+    "overlaps": 27
+  },
+  "scope": "all native test definitions in the three LifeOS localization test classes",
+  "localizationResult": "PASS",
+  "localizationCounts": {
+    "Passed": 40
+  },
+  "classCounts": {
+    "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests": 15,
+    "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests": 15,
+    "LifeOS.Api.Tests.ProblemDetailsLocalizationTests": 10
+  },
+  "nativeArtifacts": [
+    {
+      "check": "unit",
+      "path": "qe-results/trx/unit/_931d2bf1990d_2026-12-04_00_51_25_net10.0.trx",
+      "sha256": "4e6ed1a093ed020ee35c2ccc0610b6830b386412246e1c505b20fa66dd23b6f8",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45",
+      "counters": {
+        "total": "241",
+        "executed": "241",
+        "passed": "241",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "localizationCases": 30,
+      "acceptedByRegressionInventory": true
+    },
+    {
+      "check": "integration",
+      "path": "qe-results/trx/integration/_931d2bf1990d_2026-12-04_00_55_32_net10.0.trx",
+      "sha256": "3294494169c675038876104f9629b64f2478a9939b32fa4401c0f38beb4a48f0",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb",
+      "counters": {
+        "total": "77",
+        "executed": "77",
+        "passed": "77",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "localizationCases": 10,
+      "acceptedByRegressionInventory": true
+    }
+  ],
+  "tests": [
+    {
+      "testId": "24652ac2-0af6-618d-49ae-5adc5a5f5ba3",
+      "executionId": "b37c8597-d68b-4828-968e-40d533ce35d6",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"de-DE\", expectedDetail: \"Cannot update a closed task.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Domain_exception_detail_is_localized_and_title_stays_the_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "4acc0599-6157-3a0e-941e-e6a914cf51d6",
+      "executionId": "8ad103e9-4f37-4ffb-899e-8291e4024b5f",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"en\", expectedDetail: \"Cannot update a closed task.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Domain_exception_detail_is_localized_and_title_stays_the_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "68e3dc8b-8c75-7cb1-1eec-a75058c7ba40",
+      "executionId": "18aca9ce-ab73-4f4d-b9c6-e7ec066a27f6",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"es-ES\", expectedDetail: \"No se puede modificar una tarea cerrada.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Domain_exception_detail_is_localized_and_title_stays_the_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "edf70792-0ebf-549a-1ad8-a77b12f72498",
+      "executionId": "2e660ec0-204a-48d2-baee-d1af49a6b00f",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"pt-BR\", expectedDetail: \"Não é possível alterar uma tarefa encerrada.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Domain_exception_detail_is_localized_and_title_stays_the_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "3bfeb8a1-96fb-b833-e514-b3c3eb17de62",
+      "executionId": "3854724e-c53b-4ca7-afdb-a3475e596c2e",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"en-US\", expectedTitle: \"Unauthorized\", expectedDetail: \"Sign in to continue.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "fe47b25b-23a5-ffbf-5b53-9546292745c5",
+      "executionId": "ad2ea201-072e-4987-98b5-2fd9b93664b7",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"es\", expectedTitle: \"No autorizado\", expectedDetail: \"Inicia sesión para continuar.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "1caf015f-c16c-13ae-96a3-7643ab5bb174",
+      "executionId": "4a414724-0791-47ab-9526-be3ff5bd1704",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"es-MX\", expectedTitle: \"No autorizado\", expectedDetail: \"Inicia sesión para continuar.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "385b2ad1-0830-8ad0-9438-09251925fcd9",
+      "executionId": "3c3030eb-08a5-4ccd-8757-25bd741f54d9",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"fr-FR\", expectedTitle: \"Unauthorized\", expectedDetail: \"Sign in to continue.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "21dae4ef-4b52-d0ce-7410-82372298c96a",
+      "executionId": "497bd48a-2504-4691-8fbe-55a7a755d2c2",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"pt-BR\", expectedTitle: \"Não autorizado\", expectedDetail: \"Entre na sua conta para continuar.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "5dd053e8-693e-6ff6-0703-05bb4ad8b817",
+      "executionId": "31fe1923-cacf-401c-bfe8-356b1307bbb5",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Query_string_culture_wins_over_accept_language",
+      "outcome": "Passed",
+      "className": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests",
+      "method": "Query_string_culture_wins_over_accept_language",
+      "nativeRunId": "61cadc32-c2d4-4feb-8e94-b168093360bb"
+    },
+    {
+      "testId": "78e9ae75-3ffb-ba2a-7b44-95a86424c438",
+      "executionId": "85bf7fe0-3fd1-415c-a078-9e56736d7791",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_client_facing_message_in_source_is_catalogued",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Every_client_facing_message_in_source_is_catalogued",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "74ef757a-9890-1068-7b46-3e232ad806b7",
+      "executionId": "ed64c62d-4d83-4fb8-98ea-d6e8aa212489",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"DraftMessages\", culture: \"es\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Every_neutral_key_is_translated_with_the_same_placeholders",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "2e6ec013-d2db-530e-bfcf-75cc0509e96a",
+      "executionId": "3350a3fb-5669-4c67-ac9e-ee6caa38fdad",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"DraftMessages\", culture: \"pt-BR\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Every_neutral_key_is_translated_with_the_same_placeholders",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "99f07d4e-74d6-557b-f927-ea1540a24863",
+      "executionId": "257b776d-dfca-43b3-9ba2-6dbd543522ae",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"ErrorMessages\", culture: \"es\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Every_neutral_key_is_translated_with_the_same_placeholders",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "13ba422b-52d5-7e24-87c3-762689a490f9",
+      "executionId": "25a8aed1-7a6e-4628-a1b5-52ccc6eee7c8",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"ErrorMessages\", culture: \"pt-BR\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Every_neutral_key_is_translated_with_the_same_placeholders",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "200cee57-7ecd-61ab-49aa-da1356949fbe",
+      "executionId": "3ed7538f-0f19-4914-a5a3-567d67d437ba",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"en-US\", expected: \"Weekly draft for 2026-09-28 to 2026-10-04. Complet\"···)",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_drafts_render_in_the_request_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "3086af33-89c0-94d4-8ac9-e3df8c44ea8e",
+      "executionId": "920f4ca5-6340-4ee8-bf6a-d536a0af3035",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"es-MX\", expected: \"Borrador semanal del 2026-09-28 al 2026-10-04. Tar\"···)",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_drafts_render_in_the_request_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "8c837a46-c5c1-c269-f1cc-71ababd4c78d",
+      "executionId": "0778bc6c-db3d-4ea4-9e9a-616a233a2665",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"fr-FR\", expected: \"Weekly draft for 2026-09-28 to 2026-10-04. Complet\"···)",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_drafts_render_in_the_request_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "50fff66c-5fc8-852b-9401-c8527b8a63d5",
+      "executionId": "3e264b55-fcf5-4e4f-8f55-15e457107e1a",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"pt-BR\", expected: \"Rascunho semanal de 2026-09-28 a 2026-10-04. Taref\"···)",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_drafts_render_in_the_request_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "afe7fa67-f380-64fe-02b1-64389b4cecb1",
+      "executionId": "ab5c5785-3714-4c13-98b0-946592b47468",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"en-US\", count: 4, expected: \"4 tasks completed.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_win_counts_pick_the_right_form",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "f7c6edbe-4d74-6e0c-edd7-a683f0ac8d1d",
+      "executionId": "f17c44fe-84d4-4510-8b09-1dc2c8824e2b",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"es\", count: 4, expected: \"4 tareas completadas.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_win_counts_pick_the_right_form",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "00e6f108-4794-edb6-499a-0576ab03bbc9",
+      "executionId": "795ea8d8-a86e-402b-a4f5-f77a160e40a6",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"pt-BR\", count: 0, expected: \"Nenhuma tarefa concluída no período.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_win_counts_pick_the_right_form",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "e6fe872e-212b-2b00-6711-3b49d18c074e",
+      "executionId": "ab94f0e3-8bbb-4624-94f5-7848eb50391f",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"pt-BR\", count: 1, expected: \"1 tarefa concluída.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Review_win_counts_pick_the_right_form",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "5e637fd0-5df1-cdc6-51c9-2b92f61eb25f",
+      "executionId": "7ccc9cd1-cfef-4a70-ac33-41764dc1a611",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Spanish_and_portuguese_avoid_regional_forms_outside_the_target_locale(culture: \"es\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Spanish_and_portuguese_avoid_regional_forms_outside_the_target_locale",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "33e4b5b8-510d-2a46-8e4a-e201de524907",
+      "executionId": "8c1a6e6f-ce1a-4b79-9845-6133df478b21",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Spanish_and_portuguese_avoid_regional_forms_outside_the_target_locale(culture: \"pt-BR\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests",
+      "method": "Spanish_and_portuguese_avoid_regional_forms_outside_the_target_locale",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "45bd3d3f-1fcb-e143-c2a6-c0f0885dfad3",
+      "executionId": "af103f39-9f56-4c9d-afa6-b58332c98306",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_fills_templates_and_translates_known_arguments(culture: \"es\", expected: \"Requiere el rol Administrador o uno superior.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "LocalizeMessage_fills_templates_and_translates_known_arguments",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "086720f7-6e5f-b4bb-f661-9999f09cc722",
+      "executionId": "b8ee1476-acdc-4f28-a93d-6febbb913332",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_fills_templates_and_translates_known_arguments(culture: \"pt-BR\", expected: \"Requer a função Administrador ou superior.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "LocalizeMessage_fills_templates_and_translates_known_arguments",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "2236cd31-bb3a-cfd6-9e30-a6067332ab97",
+      "executionId": "82c7581c-6f68-41cd-9634-60198a928a49",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_leaves_uncatalogued_text_unchanged",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "LocalizeMessage_leaves_uncatalogued_text_unchanged",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "ae9bf250-c002-052e-35ea-0d4919caa31f",
+      "executionId": "1fc5b1b1-be15-426f-a529-1406942f371f",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_translates_catalogued_english_messages(culture: \"en-US\", expected: \"Goal is required.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "LocalizeMessage_translates_catalogued_english_messages",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "5f32ff91-b1ea-aa85-4387-5b8a252451a9",
+      "executionId": "d98a92d6-1c80-4b01-b884-34eac88b75ea",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_translates_catalogued_english_messages(culture: \"es\", expected: \"Elige una meta.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "LocalizeMessage_translates_catalogued_english_messages",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "d30db1d9-2a37-2e22-64bd-07bc893d0f89",
+      "executionId": "7a473508-99ef-4109-9b9c-1d576a8b020a",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_translates_catalogued_english_messages(culture: \"pt-BR\", expected: \"Escolha uma meta.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "LocalizeMessage_translates_catalogued_english_messages",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "49b676ac-ecf6-2d55-7004-7dea2b3e0978",
+      "executionId": "137af1ab-1671-474c-9882-428bcae1874d",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_appends_domain_detail_for_habit_schedule",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_appends_domain_detail_for_habit_schedule",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "66b6fc5b-e378-6634-1f0c-ee499f2cab83",
+      "executionId": "1747bc6b-5471-4967-ae4c-af6a1a2f5420",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_falls_back_when_key_missing",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_falls_back_when_key_missing",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "61f1a7eb-e7aa-c572-e28a-5bc959c85dda",
+      "executionId": "9121eb53-e36d-4d58-a997-8c88d569dd89",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"en-US\", code: \"task.not_found\", expected: \"Task not found.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_uses_request_ui_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "d77b0262-1da6-c187-dca6-0ccb82f2078f",
+      "executionId": "641e2ee6-1c2d-44c0-b582-b2cdb0ccae0e",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"es\", code: \"task.not_found\", expected: \"Tarea no encontrada.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_uses_request_ui_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "f7800e64-ce25-cc0f-9e1c-72d039e48781",
+      "executionId": "0ff70106-8c8d-43fc-bc22-61497f641cf8",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"es-ES\", code: \"task.not_found\", expected: \"Tarea no encontrada.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_uses_request_ui_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "5de13dcd-7a99-b81c-2c56-0fa7da37cc7d",
+      "executionId": "4634f5ea-5c94-4498-b621-c6b445a85a27",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"es-MX\", code: \"task.not_found\", expected: \"Tarea no encontrada.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_uses_request_ui_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "e4c15fdb-f6ba-dbe6-266c-472dee804db4",
+      "executionId": "e8f2f43c-0a9a-4b44-9d3f-5b4a996db1f0",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"pt-BR\", code: \"task.not_found\", expected: \"Tarefa não encontrada.\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Localize_uses_request_ui_culture",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "eb3ad2d3-1e77-2087-2a83-4a4420826bde",
+      "executionId": "cd70dd41-888b-4aea-90ed-1eccdd57c94f",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Unsupported_culture_falls_back_to_english(culture: \"de\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Unsupported_culture_falls_back_to_english",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    },
+    {
+      "testId": "de1f00a4-8780-eee4-e9bc-ccc33530ca51",
+      "executionId": "166ce079-1060-47ad-8063-59f0b5c33456",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Unsupported_culture_falls_back_to_english(culture: \"fr-FR\")",
+      "outcome": "Passed",
+      "className": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests",
+      "method": "Unsupported_culture_falls_back_to_english",
+      "nativeRunId": "ea50ce9b-d3d2-469a-91ab-8ec6521c1b45"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "python",
+  "project": "epilogik-ai",
+  "runId": "ea24ebbe-5388-41a5-b0db-6fe0bae358b4",
+  "outcome": "PASS",
+  "manifestSha256": "4a816e849e9a6989a62789d5a23ddc0a80ca686128911f307d10e03e1e652851",
+  "isolated": true,
+  "pipCacheUsed": false,
+  "wheelHashesRequired": true,
+  "lockedWheels": 67,
+  "localProjectsBuilt": 27,
+  "pipCheckExit": 0,
+  "python": "3.12.14 (main, Aug 25 2026, 03:41:05) [GCC 14.2.0]",
+  "completed": "2026-12-04T03:48:12.830434+00:00",
+  "restoreProofSha256": "00a7db53800c52f212cb3c500ec6e7c92bba000b020d3614187a7f3cfe8db4bf",
+  "sourceEvidence": "python-consumer-run.json#restore"
+}

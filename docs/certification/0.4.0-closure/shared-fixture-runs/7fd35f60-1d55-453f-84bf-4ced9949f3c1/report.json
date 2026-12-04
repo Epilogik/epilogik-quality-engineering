@@ -1,0 +1,306 @@
+{
+  "standard": "EQES",
+  "schemaVersion": "1.2.0",
+  "standardVersion": "1.0",
+  "runnerVersion": "0.4.0",
+  "runId": "ab56af28-7ee0-4167-a4de-051df0553b7c",
+  "application": "shared-dotnet",
+  "applicationType": "library",
+  "profile": "library",
+  "scope": "feature",
+  "target": "Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect",
+  "gateMode": "observe",
+  "gatePassed": true,
+  "processExitPolicy": "enforce",
+  "processExitCode": 0,
+  "startedAt": "2026-12-04T02:34:44.650Z",
+  "finishedAt": "2026-12-04T02:39:39.865Z",
+  "durationMs": 295224,
+  "repository": {
+    "remote": null,
+    "branch": null,
+    "commit": null
+  },
+  "environment": {
+    "platform": "linux",
+    "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+    "configSha256": "d0c4d29209ab174aff569d58ef6062a130ee7c29942d595f88db2108362a9bef",
+    "effectiveConfigSha256": "3463db566c3209ddb5af9694e2940ca36681d1883c7ff1d32a7c5e0398ad86d1",
+    "node": "v22.23.5",
+    "cwd": "/tmp/shared",
+    "detectedTools": [
+      "node:v22.23.5",
+      "npm:10.9.9",
+      "dotnet:10.0.404"
+    ],
+    "prerequisites": [
+      {
+        "id": "dotnet",
+        "declared": "dotnet10",
+        "status": "PASS",
+        "expected": ">=10",
+        "detected": "10.0.404",
+        "summary": "Effective .NET SDK 10.0.404 satisfies \"dotnet10\". no global.json pin; installed SDKs: 10.0.404; dotnet --version (cwd) = 10.0.404"
+      },
+      {
+        "id": "docker-api",
+        "declared": "docker-api",
+        "status": "PASS",
+        "expected": "docker-api present",
+        "detected": "29.5.2",
+        "summary": "Detected docker-api: 29.5.2."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "build",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "build",
+      "command": "dotnet build tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj -c Release --nologo -p:RestoreConfigFile=/inputs/nuget-offline.config -p:NuGetAudit=false -m:2",
+      "adapter": "dotnet-build",
+      "status": "PASS",
+      "summary": "Build diagnostics: 0 error(s), 6 warning(s). Command succeeded. Output excerpt: Determining projects to restore...\n  Restored /tmp/shared/src/Epilogik.Shared.Kernel/Epilogik.Shared.Kernel.csproj (in 1.06 sec).\n  Restored /tmp/shared/src/Epilogik.Messaging.Contracts/Epilogik.Messaging.Contracts.csproj (in 1.07 sec).\n  Restored /tmp/shared/src/Epilogik.Security/Epilogik.Security.csproj (in 13.83 sec).\n  Restored /tmp/shared/src/Epilogik.Payments.Contracts/Epilogik.Payments.Contracts.csproj (in 3 ms).\n  Restored /tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj (in 39 ms).\n  Restored /tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj (in 14.58 sec).\n  Restored /tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj (in 24.59 sec).\n  Restored /tmp/shared/src/Epilogik.Shared/Epilogik.Shared.csproj (in 1.11 min).\n  Restored /tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj (in 14.35 sec).\n  Restored /tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj (in 1.93 min).\n  Epilogik.Shared.Kernel -> /tmp/shared/src/Epilogik.Shared.Kernel/bin/Release/net10.0/Epilogik.Shared.Kernel.dll\n  Epilogik.Messaging.Contracts -> /tmp/shared/src/Epilogik.Messaging.Contracts/bin/Release/net10.0/Epilogik.Messaging.Contracts.dll\n  Epilogik.Payments.Contracts -> /tmp/shared/src/Epilogik.Payments.Contracts/bin/Release/net10.0/Epilogik.Payments.Contracts.dll\n  Epilogik.Observability -> /tmp/shared/src/Epilogik.Observability/bin/Release/net10.0/Epilogik.Observability.dll\n  Epilogik.Identity.Client -> /tmp/shared/src/Epilogik.Identity.Client/bin/Release/net10.0/Epilogik.Identity.Client.dll\n  Epilogik.Shared -> /tmp/shared/src/Epilogik.Shared/bin/Release/net10.0/Epilogik.Shared.dll\n  Epilogik.Evolution -> /tmp/shared/src/Epilogik.Evolution/bin/Release/net10.0/Epilogik.Evolution.dll\n  Epilogik.Security -> /tmp/shared/src/Epilogik.Security/bin/Release/net10.0/Epilogik.Security.dll\n  Epilogik.Directory.Client -> /tmp/shared/src/Epilogik.Directory.Client/bin/Release/net10.0/Epilogik.Directory.Client.dll\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs(35,18): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherUserIdTests.cs(14,50): warning CS0618: 'RabbitMqBuilder.RabbitMqBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherReconnectTests.cs(23,43): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n  Epilogik.Shared.Tests -> /tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll\n\nBuild succeeded.\n\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs(35,18): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherUserIdTests.cs(14,50): warning CS0618: 'RabbitMqBuilder.RabbitMqBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherReconnectTests.cs(23,43): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n    3 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:03:20.36",
+      "exitCode": 0,
+      "durationMs": 202202,
+      "startedAt": "2026-12-04T02:34:47.609Z",
+      "finishedAt": "2026-12-04T02:38:09.823Z",
+      "logPath": "/tmp/shared/qe-results/logs/ab56af28-7ee0-4167-a4de-051df0553b7c/build.log",
+      "excerpt": "Determining projects to restore...\n  Restored /tmp/shared/src/Epilogik.Shared.Kernel/Epilogik.Shared.Kernel.csproj (in 1.06 sec).\n  Restored /tmp/shared/src/Epilogik.Messaging.Contracts/Epilogik.Messaging.Contracts.csproj (in 1.07 sec).\n  Restored /tmp/shared/src/Epilogik.Security/Epilogik.Security.csproj (in 13.83 sec).\n  Restored /tmp/shared/src/Epilogik.Payments.Contracts/Epilogik.Payments.Contracts.csproj (in 3 ms).\n  Restored /tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj (in 39 ms).\n  Restored /tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj (in 14.58 sec).\n  Restored /tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj (in 24.59 sec).\n  Restored /tmp/shared/src/Epilogik.Shared/Epilogik.Shared.csproj (in 1.11 min).\n  Restored /tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj (in 14.35 sec).\n  Restored /tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj (in 1.93 min).\n  Epilogik.Shared.Kernel -> /tmp/shared/src/Epilogik.Shared.Kernel/bin/Release/net10.0/Epilogik.Shared.Kernel.dll\n  Epilogik.Messaging.Contracts -> /tmp/shared/src/Epilogik.Messaging.Contracts/bin/Release/net10.0/Epilogik.Messaging.Contracts.dll\n  Epilogik.Payments.Contracts -> /tmp/shared/src/Epilogik.Payments.Contracts/bin/Release/net10.0/Epilogik.Payments.Contracts.dll\n  Epilogik.Observability -> /tmp/shared/src/Epilogik.Observability/bin/Release/net10.0/Epilogik.Observability.dll\n  Epilogik.Identity.Client -> /tmp/shared/src/Epilogik.Identity.Client/bin/Release/net10.0/Epilogik.Identity.Client.dll\n  Epilogik.Shared -> /tmp/shared/src/Epilogik.Shared/bin/Release/net10.0/Epilogik.Shared.dll\n  Epilogik.Evolution -> /tmp/shared/src/Epilogik.Evolution/bin/Release/net10.0/Epilogik.Evolution.dll\n  Epilogik.Security -> /tmp/shared/src/Epilogik.Security/bin/Release/net10.0/Epilogik.Security.dll\n  Epilogik.Directory.Client -> /tmp/shared/src/Epilogik.Directory.Client/bin/Release/net10.0/Epilogik.Directory.Client.dll\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs(35,18): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherUserIdTests.cs(14,50): warning CS0618: 'RabbitMqBuilder.RabbitMqBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherReconnectTests.cs(23,43): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n  Epilogik.Shared.Tests -> /tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll\n\nBuild succeeded.\n\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs(35,18): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherUserIdTests.cs(14,50): warning CS0618: 'RabbitMqBuilder.RabbitMqBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherReconnectTests.cs(23,43): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]\n    3 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:03:20.36",
+      "truncated": false,
+      "evidence": [
+        "/tmp/shared/qe-results/logs/ab56af28-7ee0-4167-a4de-051df0553b7c/build.log"
+      ],
+      "structured": {
+        "capability": "build",
+        "warningCount": 6,
+        "errorCount": 0,
+        "diagnosticCodes": {
+          "CS0618": 6
+        }
+      }
+    },
+    {
+      "id": "lint",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "lint",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"lint\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "typecheck",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "typecheck",
+      "adapter": "generic-command",
+      "status": "SKIPPED",
+      "summary": "Optional typecheck: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T02:38:09.862Z",
+      "finishedAt": "2026-12-04T02:38:09.862Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "contract",
+      "dimension": "contracts",
+      "required": false,
+      "commandKey": "contract",
+      "adapter": "generic-command",
+      "status": "SKIPPED",
+      "summary": "Optional contract: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T02:38:09.862Z",
+      "finishedAt": "2026-12-04T02:38:09.862Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "accessibility",
+      "dimension": "accessibility",
+      "required": false,
+      "commandKey": "accessibility",
+      "adapter": "axe-core",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"accessibility\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "visual",
+      "dimension": "visual",
+      "required": false,
+      "commandKey": "visual",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"visual\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "responsive",
+      "dimension": "responsive",
+      "required": false,
+      "commandKey": "responsive",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"responsive\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "coverage",
+      "dimension": "coverage",
+      "required": false,
+      "commandKey": "coverage",
+      "adapter": "coverage",
+      "status": "SKIPPED",
+      "summary": "Optional coverage: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T02:38:09.864Z",
+      "finishedAt": "2026-12-04T02:38:09.864Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "reliability",
+      "dimension": "reliability",
+      "required": false,
+      "commandKey": "reliability",
+      "adapter": "dotnet-test",
+      "status": "SKIPPED",
+      "summary": "Optional reliability: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T02:38:09.868Z",
+      "finishedAt": "2026-12-04T02:38:09.868Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "boundaries",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "boundaries",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"boundaries\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "architecture",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "architecture",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"architecture\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "unit",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "unit",
+      "adapter": "dotnet-test",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"unit\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "integration",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "integration",
+      "command": "dotnet test tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj -c Release --no-build --no-restore --nologo --filter FullyQualifiedName=Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect --logger \"trx;LogFileName=selected.trx\" --logger \"console;verbosity=detailed\" --results-directory qe-results/trx/integration",
+      "adapter": "dotnet-test",
+      "status": "PASS",
+      "summary": "TRX: 1 executed, 1 passed, 0 skipped, 0 unrecognized / 1 discovered. Command succeeded. Output excerpt: Test run for /tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n/tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll\n[xUnit.net 00:00:00.02] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)\n[xUnit.net 00:00:00.90]   Discovering: Epilogik.Shared.Tests\n[xUnit.net 00:00:02.06]   Discovered:  Epilogik.Shared.Tests\n[xUnit.net 00:00:02.24]   Starting:    Epilogik.Shared.Tests\n[testcontainers.org 00:00:02.39] Connected to Docker:\n  Host: unix:///var/run/docker.sock\n  Server Version: 29.5.2\n  Kernel Version: 6.6.114.1-microsoft-standard-WSL2\n  API Version: 1.54\n  Operating System: Docker Desktop\n  Total Memory: 8.65 GB\n  Labels: \n    com.docker.desktop.address=npipe://\\\\.\\pipe\\docker_cli\n[testcontainers.org 00:00:04.50] Docker container e5b5b23da822 created\n[testcontainers.org 00:00:05.00] Start Docker container e5b5b23da822\n[testcontainers.org 00:00:06.55] Wait for Docker container e5b5b23da822 to complete readiness checks\n[testcontainers.org 00:00:07.94] Docker container e5b5b23da822 ready\n[testcontainers.org 00:00:10.48] Docker container 89aea5935fbe created\n[testcontainers.org 00:00:10.70] Start Docker container 89aea5935fbe\n[testcontainers.org 00:00:12.80] Wait for Docker container 89aea5935fbe to complete readiness checks\n[testcontainers.org 00:00:53.76] Docker container 89aea5935fbe ready\n[testcontainers.org 00:00:54.38] Execute \"rabbitmqctl -q list_queues name\" at Docker container 89aea5935fbe\n[testcontainers.org 00:01:08.78] Delete Docker container 89aea5935fbe\n[xUnit.net 00:01:19.05]   Finished:    Epilogik.Shared.Tests\n  Passed Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect [14 s]\nResults File: /tmp/shared/qe-results/trx/integration/selected.trx\n\nTest Run Successful.\nTotal tests: 1\n     Passed: 1\n Total time: 1.3875 Minutes",
+      "exitCode": 0,
+      "durationMs": 89743,
+      "startedAt": "2026-12-04T02:38:09.879Z",
+      "finishedAt": "2026-12-04T02:39:39.631Z",
+      "logPath": "/tmp/shared/qe-results/logs/ab56af28-7ee0-4167-a4de-051df0553b7c/integration.log",
+      "excerpt": "Test run for /tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n/tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll\n[xUnit.net 00:00:00.02] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)\n[xUnit.net 00:00:00.90]   Discovering: Epilogik.Shared.Tests\n[xUnit.net 00:00:02.06]   Discovered:  Epilogik.Shared.Tests\n[xUnit.net 00:00:02.24]   Starting:    Epilogik.Shared.Tests\n[testcontainers.org 00:00:02.39] Connected to Docker:\n  Host: unix:///var/run/docker.sock\n  Server Version: 29.5.2\n  Kernel Version: 6.6.114.1-microsoft-standard-WSL2\n  API Version: 1.54\n  Operating System: Docker Desktop\n  Total Memory: 8.65 GB\n  Labels: \n    com.docker.desktop.address=npipe://\\\\.\\pipe\\docker_cli\n[testcontainers.org 00:00:04.50] Docker container e5b5b23da822 created\n[testcontainers.org 00:00:05.00] Start Docker container e5b5b23da822\n[testcontainers.org 00:00:06.55] Wait for Docker container e5b5b23da822 to complete readiness checks\n[testcontainers.org 00:00:07.94] Docker container e5b5b23da822 ready\n[testcontainers.org 00:00:10.48] Docker container 89aea5935fbe created\n[testcontainers.org 00:00:10.70] Start Docker container 89aea5935fbe\n[testcontainers.org 00:00:12.80] Wait for Docker container 89aea5935fbe to complete readiness checks\n[testcontainers.org 00:00:53.76] Docker container 89aea5935fbe ready\n[testcontainers.org 00:00:54.38] Execute \"rabbitmqctl -q list_queues name\" at Docker container 89aea5935fbe\n[testcontainers.org 00:01:08.78] Delete Docker container 89aea5935fbe\n[xUnit.net 00:01:19.05]   Finished:    Epilogik.Shared.Tests\n  Passed Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect [14 s]\nResults File: /tmp/shared/qe-results/trx/integration/selected.trx\n\nTest Run Successful.\nTotal tests: 1\n     Passed: 1\n Total time: 1.3875 Minutes",
+      "truncated": false,
+      "evidence": [
+        "/tmp/shared/qe-results/logs/ab56af28-7ee0-4167-a4de-051df0553b7c/integration.log",
+        "/tmp/shared/qe-results/trx/integration/selected.trx"
+      ],
+      "diagnostics": {},
+      "structured": {
+        "capability": "integration",
+        "zeroTests": false,
+        "discoveredTests": 1,
+        "executedTests": 1,
+        "passedTests": 1,
+        "failedTests": [],
+        "skippedTests": 0,
+        "evidenceFiles": [
+          "/tmp/shared/qe-results/trx/integration/selected.trx"
+        ],
+        "staleEvidence": false
+      }
+    },
+    {
+      "id": "e2e",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "e2e",
+      "adapter": "playwright",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"e2e\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    }
+  ],
+  "gate": "PASS",
+  "gateReason": "All required applicable checks passed.",
+  "summary": {
+    "requiredFailed": [],
+    "requiredBlocked": [],
+    "optionalFailed": [],
+    "executed": 2,
+    "skipped": 4,
+    "blocked": 0,
+    "notApplicable": 8
+  },
+  "score": 100,
+  "scoreMeaning": "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+  "caveats": [
+    "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+    "A PASS is meaningful only for checks that were actually executed with valid evidence.",
+    "observe_compat exit 0 means the diagnostic process completed — not that the gate passed."
+  ],
+  "limitations": [
+    "Scope \"feature\" is not full certification. Only listed checks ran; omitted profile checks are not implied PASS."
+  ],
+  "configDiagnostics": [],
+  "correlatedFailures": [],
+  "executionCompleteness": {
+    "scopeIsFullCertification": false,
+    "omittedCheckIds": [
+      "performance",
+      "security"
+    ]
+  }
+}

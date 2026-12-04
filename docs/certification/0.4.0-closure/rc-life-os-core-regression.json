@@ -1,0 +1,109 @@
+{
+  "startedAt": "2026-12-04T03:43:30.348Z",
+  "finishedAt": "2026-12-04T04:00:27.657Z",
+  "project": "life-os-core",
+  "scope": "regression",
+  "doctor": {
+    "exit": 0,
+    "signal": null,
+    "log": "rc-life-os-core-regression-doctor.log"
+  },
+  "run": {
+    "exit": 0,
+    "signal": null,
+    "log": "rc-life-os-core-regression-test.log"
+  },
+  "runId": "8a69d15f-9b93-4e30-a28a-7c5fe9570ddf",
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "configSha256": "b62a9e5e680547390e2469f530b12fdcba1dbbedfcba9f1b4358b6962039c13c",
+  "gate": "PASS",
+  "gatePassed": true,
+  "checks": [
+    {
+      "id": "build",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "lint",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "typecheck",
+      "required": false,
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "contract",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "accessibility",
+      "required": false,
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "visual",
+      "required": false,
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "responsive",
+      "required": false,
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "performance",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "security",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "coverage",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "reliability",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "boundaries",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "architecture",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "unit",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "integration",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "e2e",
+      "required": false,
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "files": {
+    "report.json": "992061d9a6c1d464579eb95b88be249a20d4f72a4b4df6e12343fff30fa13730",
+    "report.html": "a6853c20d48172137e737b4040b9bba98c14691564e3e9cfa5f89762c6f9dcfa",
+    "current.json": "98e4c0ea1b3dc959d5544b92925e0bb218a1566a0cbe39393bc8c3b6b7615a7e",
+    "gate.env": "fe4cef9842da9ca2ae8bede38cb514717e9106517471c0ea392ee170b6a4e5d0"
+  }
+}

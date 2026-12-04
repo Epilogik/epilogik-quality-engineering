@@ -1,0 +1,109 @@
+{
+  "startedAt": "2026-12-04T03:17:52.032Z",
+  "finishedAt": "2026-12-04T03:37:37.198Z",
+  "project": "epilogik-web",
+  "scope": "regression",
+  "doctor": {
+    "exit": 0,
+    "signal": null,
+    "log": "rc-epilogik-web-regression-doctor.log"
+  },
+  "run": {
+    "exit": 1,
+    "signal": null,
+    "log": "rc-epilogik-web-regression-test.log"
+  },
+  "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "runtimeSha256": "0e9ce0598066b97354194b05d56c50633a120a0e00cd039f01760e4099825191",
+  "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "checks": [
+    {
+      "id": "build",
+      "required": true,
+      "status": "FAIL"
+    },
+    {
+      "id": "lint",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "typecheck",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "id": "contract",
+      "required": true,
+      "status": "FAIL"
+    },
+    {
+      "id": "accessibility",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "visual",
+      "required": false,
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "id": "responsive",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "performance",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "security",
+      "required": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "coverage",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "reliability",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "boundaries",
+      "required": true,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "architecture",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "unit",
+      "required": true,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "integration",
+      "required": false,
+      "status": "SKIPPED"
+    },
+    {
+      "id": "e2e",
+      "required": true,
+      "status": "BLOCKED"
+    }
+  ],
+  "files": {
+    "report.json": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+    "report.html": "19bab5e52890e93083b72f1992936719ebd4f8f594c91c85588104e6561814e3",
+    "current.json": "d40f3dcc66e8505d09c4b1c9b4e07f1b0325cb07f2f52a79fb8861a52881f00e",
+    "gate.env": "22e23336755448a03cbf6f0d79dd873937e79a8d7d5c643cd4669cbf21376747"
+  }
+}

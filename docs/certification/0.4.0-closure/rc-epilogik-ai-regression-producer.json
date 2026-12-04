@@ -1,0 +1,19 @@
+{
+  "source": "06ba968219c19405f11ee67df57ca2315c5ca971",
+  "runId": "ea24ebbe-5388-41a5-b0db-6fe0bae358b4",
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "image": "sha256:d435837d1381890385b24f93e1526cecf75b2be6c31752917a05921a320e79a0",
+  "strictExit": 1,
+  "log": "qe-results/producers/python-regression-pRTZIodZ.log",
+  "logSha256": "301c9fa9a74e42fe83ea8e657eaaf72ee46ddfccdbd5123d6fc9ac24e7d1b1d2",
+  "configSha256": "d2abcfea46eb6f652808be12662557879d20397a362b0fa4c89f55a7cca8cd8a",
+  "lockSha256": "4a816e849e9a6989a62789d5a23ddc0a80ca686128911f307d10e03e1e652851",
+  "files": {
+    "report.json": "4b33a7ee78e76672967113b6308151926366ef04977b5332771f7230b7451c04",
+    "report.html": "90555ca382885e2b13af1003ca3171ba1f5fee79dd3f9e6e8ce41d6c97e56d86",
+    "current.json": "80df9916f14e191de18d0b367cefd7e2f5b3ae0893b40509aecd11eb153b893e",
+    "gate.env": "3190271a13521f498c84b705285ec701bb0c03eaf259937c01a09a67b81a206e"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "FAIL",
+  "buildId": null,
+  "fonts": [
+    {
+      "name": "13971731025ec697-s.p.woff2",
+      "size": 36980,
+      "sha256": "468d56b6b25b05b70190b6c233d773f6f1770e8579827ce022a57f03fa8002fb"
+    },
+    {
+      "name": "19b47982e4517ab0-s.p.woff2",
+      "size": 14196,
+      "sha256": "3736ab9f280abac079bb17ea654cf2c66fb4cf100f486c570a02d2bd6f933c96"
+    },
+    {
+      "name": "53f2c61c3e7cb94b-s.woff2",
+      "size": 6628,
+      "sha256": "694130814d05026557487d3825727419e1556d38e1a07b7e9c4790c7faad9541"
+    },
+    {
+      "name": "7ab938503e4547a1-s.woff2",
+      "size": 18192,
+      "sha256": "219b02c7d8884817d3d6ad4c8771f2c000ce4c5669a67ef4e2e5617ffa25c4cc"
+    }
+  ]
+}

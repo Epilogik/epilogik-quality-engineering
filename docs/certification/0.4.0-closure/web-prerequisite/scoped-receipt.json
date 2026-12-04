@@ -1,0 +1,34 @@
+{
+  "runId": "4b3c6e0e-b827-49a7-8824-aa991271490d",
+  "scope": "feature",
+  "target": "web-public-fonts-prerequisite-only",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "processExitCode": 1,
+  "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+  "originalConfigSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+  "scopedConfigSha256": "28b1793d6d68bc6349ad94ab0bfbeda9d7ff6adbcdabca8d9b2da9274178dd88",
+  "selected": [
+    "build",
+    "e2e"
+  ],
+  "checks": [
+    {
+      "id": "build",
+      "command": "npm run build",
+      "status": "FAIL",
+      "exitCode": 1,
+      "summary": "Command timed out after 900000ms. Full log: /suite/products/web/epilogik-web/qe-results/logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log",
+      "durationMs": 904562
+    },
+    {
+      "id": "e2e",
+      "command": "npm run test:e2e:local",
+      "status": "BLOCKED",
+      "exitCode": null,
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "durationMs": 0
+    }
+  ],
+  "note": "Only the selected consumer commands were authorized. This diagnostic gate is independent of the product regression gate."
+}

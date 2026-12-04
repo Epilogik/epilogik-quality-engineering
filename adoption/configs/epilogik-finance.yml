@@ -1,8 +1,8 @@
-﻿standard: EQES
+standard: EQES
 standard_version: "1.0"
 eqes:
-  version: "0.2.0"
-  source: workspace
+  version: "0.4.0"
+  source: "https://github.com/Epilogik/epilogik-quality-engineering"
 profile: api
 gate_mode: observe
 application:
@@ -10,10 +10,10 @@ application:
   type: api
 commands:
   build: "dotnet build Epilogik.Finance.sln -c Release --nologo"
-  lint: "dotnet build Epilogik.Finance.sln -c Release --nologo"
   unit: "dotnet test Epilogik.Finance.sln -c Release --nologo --filter FullyQualifiedName!~Integration"
   integration: "dotnet test Epilogik.Finance.sln -c Release --nologo"
 quality:
+  lint: not_applicable
   functional: required
   contracts: optional
   security: optional
