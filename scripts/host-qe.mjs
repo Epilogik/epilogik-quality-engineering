@@ -217,7 +217,45 @@ async function runLinuxContainer(customImage, project, passthrough) {
   if (dotnetRun && process.env.EPILOGIK_NUGET_TOKEN) {
     mounts.push("-e", "EPILOGIK_NUGET_TOKEN");
   }
+  // Homelab Playwright remediation: forward AuthZ / API / OTP env into the Linux container
+  // when the host already set them (host-qe otherwise drops process.env except a small allowlist).
+  for (const key of [
+    "EPILOGIK_E2E_HOMELAB",
+    "EPILOGIK_E2E_PROD_SERVER",
+    "PLAYWRIGHT_BASE_URL",
+    "PLAYWRIGHT_SKIP_WEBSERVER",
+    "E2E_OTP_HANDOFF_DIR",
+    "IDENTITY_API_BASE_URL",
+    "IDENTITY_INTERNAL_API_KEY",
+    "COMMERCE_API_BASE_URL",
+    "COMMERCE_INTERNAL_API_KEY",
+    "FINANCE_API_BASE_URL",
+    "FINANCE_INTERNAL_API_KEY",
+    "CRM_API_BASE_URL",
+    "CRM_INTERNAL_API_KEY",
+    "LIFEOS_INTERNAL_API_KEY",
+    "SCHEDULE_PLANS_READ_API_KEY",
+    "EQES_PLAYWRIGHT"
+  ]) {
+    if (process.env[key]) mounts.push("-e", key);
+  }
+  const otpDir = process.env.E2E_OTP_HANDOFF_DIR?.trim();
+  if (otpDir) {
+    // Windows host paths contain drive-letter colons; always mount to a fixed Linux path
+    // and rewrite the env var seen inside the container.
+    mounts.push("-v", `${otpDir}:/eqes-otp-handoff`);
+    mounts.push("-e", "E2E_OTP_HANDOFF_DIR=/eqes-otp-handoff");
+  }
+  if (process.env.EPILOGIK_E2E_HOMELAB === "1") {
+    const homelabHost = process.env.EPILOGIK_HOMELAB_HOST?.trim() || "192.168.10.13";
+    mounts.push("--add-host", `app.home.arpa:${homelabHost}`);
+    mounts.push("--add-host", `home.arpa:${homelabHost}`);
+  }
   mounts.push("-e", "RestoreIgnoreFailedSources=false");
+  // Always mark the Linux container and publish the host gateway so consumer
+  // Playwright/BFF can reach Local PC backends (Identity :5205, etc.).
+  mounts.push("-e", "EQES_CONTAINER=1");
+  mounts.push("--add-host", "host.docker.internal:host-gateway");
   // Optional Testcontainers: only when explicitly requested.
   if (passthrough[0] === "test" && process.env.EQES_DOCKER_SOCK === "1") {
     const declared = config.environment?.requires ?? [];
@@ -228,7 +266,6 @@ async function runLinuxContainer(customImage, project, passthrough) {
     mounts.push("-e", "DOCKER_HOST=unix:///var/run/docker.sock");
     // Containers started from DinD-style access need the host gateway for port publishing.
     mounts.push("-e", "TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal");
-    mounts.push("--add-host", "host.docker.internal:host-gateway");
     console.error(
       "EQES host launcher: EQES_DOCKER_SOCK=1 — mounting Docker socket (use only for isolated Testcontainers)."
     );
