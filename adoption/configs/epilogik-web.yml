@@ -69,4 +69,4 @@ environment:
   notes: >
     Hermetic Playwright via native adapter (qe-results/playwright.json). Homelab journeys
     require EPILOGIK_E2E_HOMELAB=1. Browsers installed by scripts/eqes-ensure-playwright.mjs.
-  requires: ["node>=20", "playwright-chromium"]
+  requires: ["node>=20"]
