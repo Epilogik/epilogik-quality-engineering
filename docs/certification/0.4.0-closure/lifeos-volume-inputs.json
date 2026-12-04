@@ -1,0 +1,12 @@
+{
+  "commit": "4c9c65eb4e002aa3c4f1ac3a4598a93c4e2c367b",
+  "workingFiles": 1384,
+  "sourceArchiveSha256": "0959bb06abe0b2c87dc67922b945baaa28ced05ea085b7ff0d576811755127ab",
+  "privatePackageCount": 7,
+  "privatePackageArchiveSha256": "1df9d8cc4457d0e6661edf1499351e38f6c04682db7fd8fa91dc3b8fe1affa25",
+  "image": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+  "cleanRestore": false,
+  "results": "isolated-candidates/eqes-lifeos-c2e57505-bff1-4772-8278-7ae10e384f2d",
+  "runId": "8a69d15f-9b93-4e30-a28a-7c5fe9570ddf",
+  "gate": "PASS"
+}

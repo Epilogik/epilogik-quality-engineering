@@ -1,0 +1,100 @@
+{
+  "version": "0.4.0",
+  "commit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+  "gitTree": "bf0dd90f87744a82acde505af03aa87b15546385",
+  "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "artifacts": [
+    {
+      "path": "local-dist/0.4.0-ab07db95d0d3/eqes-0.4.0-source.tar.gz",
+      "sha256": "ddccff958694be123dfc967fac093fb826d2757e2177dfd1c9f2a83374964eed"
+    },
+    {
+      "path": "local-dist/0.4.0-ab07db95d0d3/eqes-0.4.0-runtime.tar.gz",
+      "sha256": "4e407c2becf66eabbdf24819fe2ee841d7eb13062ab09eeb53ac267b0f69c9d8"
+    }
+  ],
+  "images": [
+    {
+      "name": "epilogik/eqes-linux:0.4.0",
+      "capability": "standard",
+      "id": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+      "architecture": "amd64",
+      "os": "linux",
+      "uid": "10001",
+      "tools": {
+        "node": "v22.23.5",
+        "npm": "10.9.9",
+        "dotnet": "10.0.404"
+      },
+      "bases": [
+        "node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e",
+        "mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff"
+      ]
+    },
+    {
+      "name": "epilogik/eqes-linux-python:0.4.0",
+      "capability": "python",
+      "id": "sha256:d435837d1381890385b24f93e1526cecf75b2be6c31752917a05921a320e79a0",
+      "architecture": "amd64",
+      "os": "linux",
+      "uid": "10001",
+      "tools": {
+        "node": "v22.23.5",
+        "npm": "10.9.9",
+        "python": "Python 3.12.14"
+      },
+      "bases": [
+        "node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e",
+        "python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569"
+      ]
+    }
+  ],
+  "smoke": {
+    "ok": true,
+    "sourceCommit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+    "sourceTree": "bf0dd90f87744a82acde505af03aa87b15546385",
+    "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+    "os": "linux",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "runnerVersion": "0.4.0",
+    "reportSchemaVersion": "1.2.0",
+    "onboardingPins": [
+      "epilogik-ai.yml",
+      "epilogik-audit.yml",
+      "epilogik-commerce.yml",
+      "epilogik-contracts.yml",
+      "epilogik-crm.yml",
+      "epilogik-finance.yml",
+      "epilogik-health.yml",
+      "epilogik-identity.yml",
+      "epilogik-infra.yml",
+      "epilogik-integrations.yml",
+      "epilogik-shared-workflows.yml",
+      "epilogik-ui.yml",
+      "epilogik-web.yml",
+      "life-os-core.yml",
+      "scheduleai-payments.yml",
+      "scheduleai-platform.yml",
+      "shared-dotnet.yml"
+    ],
+    "consumerRunnerCopied": false,
+    "productionDependencyInstall": "npm ci --omit=dev; empty cache",
+    "commands": [
+      "adopt-project",
+      "version",
+      "verify-pin",
+      "doctor",
+      "test --scope quick --require-gate-pass"
+    ],
+    "scope": "quick",
+    "gate": "PASS",
+    "gatePassed": true,
+    "runId": "48705ad0-5b7f-4652-97f3-c397dcda43f1",
+    "reportSha256": "b5e911464736c26aca6d1cf4f76d587356f4884313f740f74d49ca619ec39d51",
+    "gateEnvSha256": "43a991c16a1caf35ccf19913d1c083c2bb75dd3af94e88bf0a8b3f7bec2f16bb",
+    "evidenceDirectory": "local-dist/0.4.0-ab07db95d0d3/smoke/48705ad0-5b7f-4652-97f3-c397dcda43f1"
+  },
+  "publication": "NOT_AUTHORIZED",
+  "globalEnforcement": "NOT_AUTHORIZED"
+}

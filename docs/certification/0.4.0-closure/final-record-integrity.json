@@ -1,0 +1,155 @@
+{
+  "verifiedAt": "2026-12-04T04:23:25.057Z",
+  "commit": "ab07db95d0d32e59424485f2db23667c7e2f5133",
+  "runtime": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+  "recordsConsistent": true,
+  "releaseReadiness": "TECHNICALLY_READY_WITH_EXPLICIT_LIMITATIONS",
+  "verified": [
+    {
+      "consumer": "epilogik-audit",
+      "runId": "a1d0aea2-1e08-4312-9cd6-22f7fb29c148",
+      "scope": "regression",
+      "gate": "BLOCKED",
+      "candidateMatch": false,
+      "unchangedPath": true
+    },
+    {
+      "consumer": "epilogik-commerce",
+      "runId": "5730a339-28ef-462b-8170-92c540d3fbb7",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-contracts",
+      "runId": "0fd57bc3-acb1-431b-b6de-613a34d05754",
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-identity",
+      "runId": "59edd13f-8109-4af7-b1d4-2a8c8bb45b49",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-infra",
+      "runId": "5e9e4a7b-e85e-46cc-879c-d80cfc2f2263",
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-integrations",
+      "runId": "25ef48f3-f8ea-4626-baab-e9c02867a8f0",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-shared-workflows",
+      "runId": "3b597273-a6c1-4925-96a9-0230b2125725",
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-ui",
+      "runId": "64c2e1ff-33dc-460a-b68e-db21aa5248db",
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": false,
+      "unchangedPath": true
+    },
+    {
+      "consumer": "shared-dotnet",
+      "runId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": false,
+      "unchangedPath": true
+    },
+    {
+      "consumer": "epilogik-ai",
+      "runId": "ea24ebbe-5388-41a5-b0db-6fe0bae358b4",
+      "scope": "regression",
+      "gate": "FAIL",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-crm",
+      "runId": "90dcd816-26ca-4b4f-9919-92e1e22c35d4",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-finance",
+      "runId": "b0d92136-a314-44c1-a926-2a40c8bf76ea",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-health",
+      "runId": "7a3f4977-c64a-4b30-a52d-73206cfcecbb",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "life-os-core",
+      "runId": "8a69d15f-9b93-4e30-a28a-7c5fe9570ddf",
+      "scope": "regression",
+      "gate": "PASS",
+      "candidateMatch": true,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "scheduleai-payments",
+      "runId": "a37569e4-157e-465e-9d87-be0616ff9705",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "scheduleai-platform",
+      "runId": "6043ed07-67e9-4676-9166-7851794f6e99",
+      "scope": "quick",
+      "gate": "FAIL",
+      "candidateMatch": false,
+      "unchangedPath": false
+    },
+    {
+      "consumer": "epilogik-web",
+      "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+      "scope": "regression",
+      "gate": "FAIL",
+      "candidateMatch": true,
+      "unchangedPath": false
+    }
+  ],
+  "artifactHashes": {
+    "dashboard.json": "5386972de998838a2edea03f786e6da7cede83378ee921f11b26fd9aad027ed9",
+    "requirements.json": "b62c9e0256a038f1f8ba3181a7f21271f1ff3ce5b7b740b386fd596aeeea46f1",
+    "02-workspace-inventory.json": "eacb9f2f3bf9e2cbaa98d2538677eddbef4854ee3937df4a32eebbeaf557509c",
+    "final-runner-regression.json": "f5d3cec7b85ff4588c26257d9067205d29b80bb316db2c97803a561b89f23c51",
+    "fault-regression.json": "19ae911826582d13d16af66348a5593e8536d2f1f737afb3f2b8ea9504dec459",
+    "enforce-pilot-result.json": "afd91bbfec35cd92f2f6c238f326d6b5ddf687766efaeb826191ffa1af8eea56",
+    "local-candidate.json": "7bc0f6ba77901f1a46fbf3301be642b9684e74cbbf3f9bb97daf89d80dc2f218",
+    "lifeos-test-inventory.json": "78e00981a153229696f4edbe77ba0ee0e108261d5e44735f28cded184c5a7603"
+  }
+}

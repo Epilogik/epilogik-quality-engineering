@@ -1,0 +1,3497 @@
+{
+  "generatedAt": "2026-12-04T04:01:54.751Z",
+  "repository": "life-os-core",
+  "runId": "8a69d15f-9b93-4e30-a28a-7c5fe9570ddf",
+  "gate": "PASS",
+  "totals": {
+    "rows": 536,
+    "unique": 509,
+    "executed": 509,
+    "passed": 509,
+    "failed": 0,
+    "skipped": 0,
+    "other": 0,
+    "overlaps": 27
+  },
+  "durationMs": 959105,
+  "unintendedOverlapCount": 0,
+  "files": [
+    {
+      "check": "boundaries",
+      "path": "qe-results/trx/boundaries/_931d2bf1990d_2026-12-04_00_50_13_net10.0.trx",
+      "sha256": "84a00f8913425dc0ed1bb891f312c5a54a8c26e28a62c77921568e4081734881"
+    },
+    {
+      "check": "architecture",
+      "path": "qe-results/trx/architecture/_931d2bf1990d_2026-12-04_00_50_48_net10.0.trx",
+      "sha256": "72be8bf4c696eec74959a3e59c872c2a0782b051df0a43e4239809a81d1962b9"
+    },
+    {
+      "check": "unit",
+      "path": "qe-results/trx/unit/_931d2bf1990d_2026-12-04_00_51_08_net10.0.trx",
+      "sha256": "22dab108934726cc933aec032dd60a659cf5ad67a7a9648303f0dda3752898e8"
+    },
+    {
+      "check": "unit",
+      "path": "qe-results/trx/unit/_931d2bf1990d_2026-12-04_00_51_25_net10.0.trx",
+      "sha256": "4e6ed1a093ed020ee35c2ccc0610b6830b386412246e1c505b20fa66dd23b6f8"
+    },
+    {
+      "check": "unit",
+      "path": "qe-results/trx/unit/_931d2bf1990d_2026-12-04_00_54_16_net10.0.trx",
+      "sha256": "01f055569c4ad19d1d90d6bd441ef173b0e062b19913bbf7bd86fe848d149250"
+    },
+    {
+      "check": "unit",
+      "path": "qe-results/trx/unit/_931d2bf1990d_2026-12-04_00_55_10_net10.0.trx",
+      "sha256": "0540dd80f8bcb0b89239728c6ffb9deeb2222e5b739dcaee130f76416586ea8c"
+    },
+    {
+      "check": "integration",
+      "path": "qe-results/trx/integration/_931d2bf1990d_2026-12-04_00_55_32_net10.0.trx",
+      "sha256": "3294494169c675038876104f9629b64f2478a9939b32fa4401c0f38beb4a48f0"
+    },
+    {
+      "check": "integration",
+      "path": "qe-results/trx/integration/_931d2bf1990d_2026-12-04_00_56_20_net10.0.trx",
+      "sha256": "27ab8dd4a784a7725d6b9ff4c2f75cedb68910d014df43e4a27e714767672aac"
+    }
+  ],
+  "overlaps": [
+    {
+      "key": "0213cb1e-d600-3791-c88a-a9d5bca1ace0|LifeOS.Architecture.Tests.LayerDependencyTests.Application_Must_Not_Reference_Infrastructure_Or_Api",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "76045541-9906-547d-b91a-63f2790b0d66|LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.PasswordlessAuthService_Must_Not_Exist",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "d072ae47-a6c5-b7dc-d745-4a1091dc3184|LifeOS.Architecture.Tests.LayerDependencyTests.Application_Features_Should_Live_Under_Features_Namespace",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "38a17061-258f-50c2-2073-45bb8a151561|LifeOS.Architecture.Tests.SourceFileLayoutTests.Production_Cs_Files_Contain_At_Most_One_Top_Level_Type",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "d7270d5c-ee25-6276-ab0a-91c05e57810a|LifeOS.Architecture.Tests.LayerDependencyTests.Infrastructure_Must_Not_Reference_Api",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "59330f86-6466-f167-993f-ec5b4a691267|LifeOS.Architecture.Tests.UseCaseDispatchCoverageTests.Every_use_case_has_exactly_one_wolverine_entry_point",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "6b10c4ee-2f03-a22f-342c-5ec33a852d78|LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Inject_ILifeOsDbContext",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "4269571e-77bb-2442-581e-66b48cde154c|LifeOS.Architecture.Tests.TransportIndependenceTests.Inner_layers_reference_no_transport_or_web_assembly(assemblyName: \"LifeOS.Domain\")",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "7904ec72-674a-45df-d477-12d3709399f2|LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.Domain_LoginChallenge_Must_Not_Exist",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "e0540417-92a0-80f3-943f-d36e9264046c|LifeOS.Architecture.Tests.LayerDependencyTests.Domain_Must_Not_Reference_Application_Infrastructure_Or_Api",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "aa6a21a7-6ea8-d833-4ad8-e0a443a733aa|LifeOS.Architecture.Tests.TransportIndependenceTests.Inner_layers_reference_no_transport_or_web_assembly(assemblyName: \"LifeOS.Application\")",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "fc4e91a8-215e-73f3-82b8-05d99eefaf8e|LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Reference_Infrastructure_Persistence_Namespace",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "f9c13f63-3394-3b86-f72e-286433529d65|LifeOS.Architecture.Tests.LayerDependencyTests.Domain_Shared_Kernel_Exposes_Sdd_Primitives",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "d06b4f33-d154-e6c2-bedb-0b532330a823|LifeOS.Architecture.Tests.LayerDependencyTests.Prohibited_Generic_Repository_And_UnitOfWork_Must_Not_Exist",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "a6add975-a114-5bf2-1475-e2bbc2380e74|LifeOS.Architecture.Tests.LayerDependencyTests.Application_Must_Not_Reference_Workers",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "e2c1aa48-66c4-085e-dbca-a2ac66346eb6|LifeOS.Architecture.Tests.LayerDependencyTests.Api_Must_Not_Have_Endpoints_Contracts_Namespace",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "62856573-b0c9-d9f5-3373-876e510c5090|LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.IdentityFederatedAuthService_Must_Exist",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "12f13b94-50e3-d7eb-17f7-3683061e147c|LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.LoginChallenges_Table_Must_Not_Be_Modeled",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "f867e895-3527-0b8f-f9a1-3467f7e6d382|LifeOS.Architecture.Tests.LayerDependencyTests.No_Layer_References_MediatR",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "cf58b314-4c2b-563c-f11d-2bd27235245d|LifeOS.Architecture.Tests.UseCaseDispatchCoverageTests.Every_instance_use_case_handler_is_registered_by_AddApplication",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "af619952-831b-7f10-cd66-f64903551f2d|LifeOS.Architecture.Tests.Architecture.SourceFileStandardsTests.Handwritten_files_follow_the_source_standards",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "94ebdd68-4d5f-8e96-8196-89574844ce08|LifeOS.Architecture.Tests.SharedKernelPrimitiveTests.AggregateRoot_Collects_And_Clears_Domain_Events",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "c2781467-07ea-1176-c277-769746105110|LifeOS.Architecture.Tests.LayerDependencyTests.Application_Requests_Must_Be_Immutable_Records",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "22628c40-e213-6663-7b09-7c8da36f803a|LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Depend_On_Concrete_DbContext",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "a0613122-a88d-823a-fd8f-e2adf5155a8d|LifeOS.Architecture.Tests.LayerDependencyTests.Application_Handlers_Must_Be_Sealed",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "c57aa577-526c-3d36-eb85-d5172923b13e|LifeOS.Architecture.Tests.LayerDependencyTests.Feature_Request_And_Handler_Must_Share_Namespace",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    },
+    {
+      "key": "41b876e4-1aae-a716-5de8-8673fb071133|LifeOS.Architecture.Tests.SharedKernelPrimitiveTests.Error_Factories_Set_Expected_Types",
+      "checks": [
+        "boundaries",
+        "architecture"
+      ],
+      "intentional": true
+    }
+  ],
+  "tests": [
+    {
+      "check": "boundaries",
+      "testId": "0213cb1e-d600-3791-c88a-a9d5bca1ace0",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Must_Not_Reference_Infrastructure_Or_Api",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "76045541-9906-547d-b91a-63f2790b0d66",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.PasswordlessAuthService_Must_Not_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "d072ae47-a6c5-b7dc-d745-4a1091dc3184",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Features_Should_Live_Under_Features_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "38a17061-258f-50c2-2073-45bb8a151561",
+      "testName": "LifeOS.Architecture.Tests.SourceFileLayoutTests.Production_Cs_Files_Contain_At_Most_One_Top_Level_Type",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "d7270d5c-ee25-6276-ab0a-91c05e57810a",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Infrastructure_Must_Not_Reference_Api",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "59330f86-6466-f167-993f-ec5b4a691267",
+      "testName": "LifeOS.Architecture.Tests.UseCaseDispatchCoverageTests.Every_use_case_has_exactly_one_wolverine_entry_point",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "6b10c4ee-2f03-a22f-342c-5ec33a852d78",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Inject_ILifeOsDbContext",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "4269571e-77bb-2442-581e-66b48cde154c",
+      "testName": "LifeOS.Architecture.Tests.TransportIndependenceTests.Inner_layers_reference_no_transport_or_web_assembly(assemblyName: \"LifeOS.Domain\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "7904ec72-674a-45df-d477-12d3709399f2",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.Domain_LoginChallenge_Must_Not_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "e0540417-92a0-80f3-943f-d36e9264046c",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Domain_Must_Not_Reference_Application_Infrastructure_Or_Api",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "aa6a21a7-6ea8-d833-4ad8-e0a443a733aa",
+      "testName": "LifeOS.Architecture.Tests.TransportIndependenceTests.Inner_layers_reference_no_transport_or_web_assembly(assemblyName: \"LifeOS.Application\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "fc4e91a8-215e-73f3-82b8-05d99eefaf8e",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Reference_Infrastructure_Persistence_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "f9c13f63-3394-3b86-f72e-286433529d65",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Domain_Shared_Kernel_Exposes_Sdd_Primitives",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "d06b4f33-d154-e6c2-bedb-0b532330a823",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Prohibited_Generic_Repository_And_UnitOfWork_Must_Not_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "a6add975-a114-5bf2-1475-e2bbc2380e74",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Must_Not_Reference_Workers",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "e2c1aa48-66c4-085e-dbca-a2ac66346eb6",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Must_Not_Have_Endpoints_Contracts_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "62856573-b0c9-d9f5-3373-876e510c5090",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.IdentityFederatedAuthService_Must_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "12f13b94-50e3-d7eb-17f7-3683061e147c",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.LoginChallenges_Table_Must_Not_Be_Modeled",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "f867e895-3527-0b8f-f9a1-3467f7e6d382",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.No_Layer_References_MediatR",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "cf58b314-4c2b-563c-f11d-2bd27235245d",
+      "testName": "LifeOS.Architecture.Tests.UseCaseDispatchCoverageTests.Every_instance_use_case_handler_is_registered_by_AddApplication",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "af619952-831b-7f10-cd66-f64903551f2d",
+      "testName": "LifeOS.Architecture.Tests.Architecture.SourceFileStandardsTests.Handwritten_files_follow_the_source_standards",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "94ebdd68-4d5f-8e96-8196-89574844ce08",
+      "testName": "LifeOS.Architecture.Tests.SharedKernelPrimitiveTests.AggregateRoot_Collects_And_Clears_Domain_Events",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "c2781467-07ea-1176-c277-769746105110",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Requests_Must_Be_Immutable_Records",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "22628c40-e213-6663-7b09-7c8da36f803a",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Depend_On_Concrete_DbContext",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "a0613122-a88d-823a-fd8f-e2adf5155a8d",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Handlers_Must_Be_Sealed",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "c57aa577-526c-3d36-eb85-d5172923b13e",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Feature_Request_And_Handler_Must_Share_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "boundaries",
+      "testId": "41b876e4-1aae-a716-5de8-8673fb071133",
+      "testName": "LifeOS.Architecture.Tests.SharedKernelPrimitiveTests.Error_Factories_Set_Expected_Types",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "fc4e91a8-215e-73f3-82b8-05d99eefaf8e",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Reference_Infrastructure_Persistence_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "af619952-831b-7f10-cd66-f64903551f2d",
+      "testName": "LifeOS.Architecture.Tests.Architecture.SourceFileStandardsTests.Handwritten_files_follow_the_source_standards",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "cf58b314-4c2b-563c-f11d-2bd27235245d",
+      "testName": "LifeOS.Architecture.Tests.UseCaseDispatchCoverageTests.Every_instance_use_case_handler_is_registered_by_AddApplication",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "d7270d5c-ee25-6276-ab0a-91c05e57810a",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Infrastructure_Must_Not_Reference_Api",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "4269571e-77bb-2442-581e-66b48cde154c",
+      "testName": "LifeOS.Architecture.Tests.TransportIndependenceTests.Inner_layers_reference_no_transport_or_web_assembly(assemblyName: \"LifeOS.Domain\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "94ebdd68-4d5f-8e96-8196-89574844ce08",
+      "testName": "LifeOS.Architecture.Tests.SharedKernelPrimitiveTests.AggregateRoot_Collects_And_Clears_Domain_Events",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "c2781467-07ea-1176-c277-769746105110",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Requests_Must_Be_Immutable_Records",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "6b10c4ee-2f03-a22f-342c-5ec33a852d78",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Inject_ILifeOsDbContext",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "41b876e4-1aae-a716-5de8-8673fb071133",
+      "testName": "LifeOS.Architecture.Tests.SharedKernelPrimitiveTests.Error_Factories_Set_Expected_Types",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "0213cb1e-d600-3791-c88a-a9d5bca1ace0",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Must_Not_Reference_Infrastructure_Or_Api",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "aa6a21a7-6ea8-d833-4ad8-e0a443a733aa",
+      "testName": "LifeOS.Architecture.Tests.TransportIndependenceTests.Inner_layers_reference_no_transport_or_web_assembly(assemblyName: \"LifeOS.Application\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "e0540417-92a0-80f3-943f-d36e9264046c",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Domain_Must_Not_Reference_Application_Infrastructure_Or_Api",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "22628c40-e213-6663-7b09-7c8da36f803a",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Endpoints_Must_Not_Depend_On_Concrete_DbContext",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "e2c1aa48-66c4-085e-dbca-a2ac66346eb6",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Api_Must_Not_Have_Endpoints_Contracts_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "f9c13f63-3394-3b86-f72e-286433529d65",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Domain_Shared_Kernel_Exposes_Sdd_Primitives",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "d06b4f33-d154-e6c2-bedb-0b532330a823",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Prohibited_Generic_Repository_And_UnitOfWork_Must_Not_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "62856573-b0c9-d9f5-3373-876e510c5090",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.IdentityFederatedAuthService_Must_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "d072ae47-a6c5-b7dc-d745-4a1091dc3184",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Features_Should_Live_Under_Features_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "c57aa577-526c-3d36-eb85-d5172923b13e",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Feature_Request_And_Handler_Must_Share_Namespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "12f13b94-50e3-d7eb-17f7-3683061e147c",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.LoginChallenges_Table_Must_Not_Be_Modeled",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "7904ec72-674a-45df-d477-12d3709399f2",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.Domain_LoginChallenge_Must_Not_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "f867e895-3527-0b8f-f9a1-3467f7e6d382",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.No_Layer_References_MediatR",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "38a17061-258f-50c2-2073-45bb8a151561",
+      "testName": "LifeOS.Architecture.Tests.SourceFileLayoutTests.Production_Cs_Files_Contain_At_Most_One_Top_Level_Type",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "59330f86-6466-f167-993f-ec5b4a691267",
+      "testName": "LifeOS.Architecture.Tests.UseCaseDispatchCoverageTests.Every_use_case_has_exactly_one_wolverine_entry_point",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "a6add975-a114-5bf2-1475-e2bbc2380e74",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Must_Not_Reference_Workers",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "a0613122-a88d-823a-fd8f-e2adf5155a8d",
+      "testName": "LifeOS.Architecture.Tests.LayerDependencyTests.Application_Handlers_Must_Be_Sealed",
+      "outcome": "Passed"
+    },
+    {
+      "check": "architecture",
+      "testId": "76045541-9906-547d-b91a-63f2790b0d66",
+      "testName": "LifeOS.Architecture.Tests.IdentityOnlyAuthGuardsTests.PasswordlessAuthService_Must_Not_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "35712ac9-e3a7-532a-cf21-eb8cb3dfc3d4",
+      "testName": "LifeOS.Domain.Tests.DomainInvariantTests.Active_goal_requires_life_area_and_observable_success",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0e71fb08-f314-e7c1-5bb6-2b9009249a03",
+      "testName": "LifeOS.Domain.Tests.WorkspaceDomainTests.Membership_deactivate_and_role_change",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "82af94ba-e134-48e1-11f2-060b28690529",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_returns_false_for_unset_or_unknown_rule(rule: \"EVERY:1\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "43fbe652-a15b-d5fa-55f4-73940e5f661b",
+      "testName": "LifeOS.Domain.Tests.Phase7DirectionTests.Note_create_requires_title",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1da1a0ca-78bf-d6ff-83d4-d3d1dd8ae5b6",
+      "testName": "LifeOS.Domain.Tests.RecoveryPlanProposalTests.DetectTrigger_returns_null_when_healthy",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "57a259d4-01de-50b1-307e-394b2285e32e",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Due_and_schedule_must_match_day",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e5fec24c-4594-ac96-5add-6e3af94f42b3",
+      "testName": "LifeOS.Domain.Tests.RecurringBusyExpansionTests.ExpandForDay_includes_matching_weekdays_only",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2cd6b968-afad-7bd7-3966-c40d352fd508",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.Start_sets_in_progress_and_stop_returns_to_next",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "338108c8-6e49-ea35-667f-310baf935cfd",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_returns_false_for_unset_or_unknown_rule(rule: \"EVERY:400\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "282f25b8-38b2-1170-be03-7d0ef38cc986",
+      "testName": "LifeOS.Domain.Tests.SavingsPlanProposalTests.Create_accept_dismiss_lifecycle",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ad6bd50a-ed93-1d0d-190c-4c30cea3779e",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Task_task_overlap_detected",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f74dfb20-6d13-ada5-866a-7705fbe53c2a",
+      "testName": "LifeOS.Domain.Tests.RecoveryPlanProposalTests.DetectTrigger_low_sts",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c2bcb597-5e38-de62-f4e9-df40a908e6a8",
+      "testName": "LifeOS.Domain.Tests.RecoveryPlanProposalTests.Dismiss_only_when_proposed",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "459b7f34-6da3-624e-9686-9a67e33c1bdb",
+      "testName": "LifeOS.Domain.Tests.WorkspaceDomainTests.Rename_and_timezone_update_workspace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "bc23b30d-ee28-391a-d151-064ef1fbff29",
+      "testName": "LifeOS.Domain.Tests.AdaptiveIntelligenceTests.Outcome_health_evaluator_flags_missing_next_action_as_watch_or_worse",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7f0b559f-108e-d4ff-0b2d-b5603a5652bb",
+      "testName": "LifeOS.Domain.Tests.RecoveryPlanProposalTests.Create_and_accept_marks_status",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e535434a-ae4a-a5a8-704c-62df0d745f17",
+      "testName": "LifeOS.Domain.Tests.Phase7DirectionTests.Note_create_links_to_related_entity",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9db7f3c0-9b80-0ae3-9920-b5165e94aea3",
+      "testName": "LifeOS.Domain.Tests.DomainInvariantTests.Financial_impact_rejects_negative_cost_and_bad_currency",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0bfa7ee2-ebc8-10d9-879f-b9ebcc3dcb1c",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Quiet_hours_overnight_wrap",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "023cd7dd-34b9-192b-d7b8-8c5079a6edbf",
+      "testName": "LifeOS.Domain.Tests.FinanceCapacitySnapshotTests.ApplyCapacityUpdate_is_idempotent_for_same_source_message",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5fa8205a-56b2-00e6-8bc8-e534aa5f818a",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_computes_next_due_date(rule: \"WEEKLY\", expectedDaysAhead: 7)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "83718f33-4b7a-c2ab-bf0b-48c4a52cbd9b",
+      "testName": "LifeOS.Domain.Tests.AdaptiveIntelligenceTests.Personal_experiment_lifecycle_start_evaluate_complete",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c80537ed-cda1-1a0e-d6c4-1c02e4816aca",
+      "testName": "LifeOS.Domain.Tests.Phase3CrossDomainTests.BudgetCategoryLifeAreaLink_create_and_update_snapshot",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5ad0ea49-9e9a-f15e-c3ac-f76986c04438",
+      "testName": "LifeOS.Domain.Tests.WorkspaceDomainTests.Create_rejects_empty_owner",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b82befe9-0ecb-3356-de9f-2ca7d496a0e7",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_computes_next_due_date(rule: \"every:10\", expectedDaysAhead: 10)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "374d8c95-cd59-3841-9e22-404f5c512880",
+      "testName": "LifeOS.Domain.Tests.FinanceCapacitySnapshotTests.ApplyCapacityUpdate_rejects_invalid_currency",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f5b3e831-b754-3346-1fcd-81d8b04120f3",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Leap_year_and_non_leap_month_end",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "80e8a60b-0a16-73e8-6a53-6b6747d28f3d",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_weekday_set_picks_next_matching_day",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5e0acf8e-37f0-7f73-4383-fd8f10cf01c9",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Time_intervals_overlap_when_intersecting",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9601568a-a993-5e5c-cec9-b6ad4047309d",
+      "testName": "LifeOS.Domain.Tests.WorkspaceDomainTests.Soft_delete_marks_workspace_deleted",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "68fa00b4-cd6a-52e2-144f-ac56cd1df397",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_computes_next_due_date(rule: \"daily\", expectedDaysAhead: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7218a885-97b1-2073-508a-fa54a113e68a",
+      "testName": "LifeOS.Domain.Tests.RecurringBusyExpansionTests.Create_rejects_invalid_window",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "99934127-e14c-aa95-37cb-290f31415841",
+      "testName": "LifeOS.Domain.Tests.FinanceCapacitySnapshotTests.ApplyCapacityUpdate_clamps_scores_and_normalizes_currency",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a9ad5a7f-c048-cf3c-065a-b058fb0b2461",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_computes_next_due_date(rule: \"EVERY:3\", expectedDaysAhead: 3)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fd6055b1-7326-19a1-04cd-7d30dd7424c7",
+      "testName": "LifeOS.Domain.Tests.Phase7DirectionTests.Milestone_update_changes_fields_and_touches",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "04b4d3bd-4f95-269f-7a44-0eba4275e782",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_computes_next_due_date(rule: \" Weekly \", expectedDaysAhead: 7)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b79f9d5c-64a9-9e58-5ced-d84f91540137",
+      "testName": "LifeOS.Domain.Tests.SavingsPlanProposalTests.Dismiss_only_when_proposed",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f05f1482-745b-9e9d-0e03-97cd7d387560",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Monthly_habit_clamps_day_31_in_april",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cd9269fd-4164-ff51-3a31-2168061e74aa",
+      "testName": "LifeOS.Domain.Tests.Phase3CrossDomainTests.MetricGoalHealthEvaluator_flags_decline_below_ratio",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fe55843a-3310-eb32-22f0-3a02a3e01779",
+      "testName": "LifeOS.Domain.Tests.Phase3CrossDomainTests.BudgetCategoryLifeAreaLink_create_requires_ids",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "23c3a0bf-82f0-8776-dffc-385e5dc4250a",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Weekly_habit_create_requires_weekdays",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cb1762b3-86bd-2f75-a248-797da9adf453",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Quiet_hours_reject_preferred_time_inside_window",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c7789115-a2af-8345-8b83-b1fabca90960",
+      "testName": "LifeOS.Domain.Tests.RecoveryPlanProposalTests.DetectTrigger_compound_when_multiple",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c9a24586-5a42-c299-68ab-242ae1fd5fed",
+      "testName": "LifeOS.Domain.Tests.SavingsPlanProposalTests.Monthly_autosave_uses_raw_when_no_capacity",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f6e71071-26d4-2807-3759-84e779f4a1ce",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_returns_false_for_unset_or_unknown_rule(rule: \"\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ffb61a97-8531-ceec-51a7-5c296373248b",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Same_preferred_time_on_shared_weekday_conflicts",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cbae6153-8e8e-26a6-8113-e1f4aa976415",
+      "testName": "LifeOS.Domain.Tests.SavingsPlanProposalTests.Monthly_autosave_caps_by_safe_to_spend_fraction",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "76800f2f-ec8c-1d9f-e9c3-cbeebdc9b0d1",
+      "testName": "LifeOS.Domain.Tests.Phase3CrossDomainTests.HabitMoneyPressureSignals_threshold_and_hypothesis",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "835e109e-821e-88b4-946c-675d787446ac",
+      "testName": "LifeOS.Domain.Tests.FinanceCapacitySnapshotTests.ApplyCapacityUpdate_skips_version_bump_when_aggregates_unchanged",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d4b563c8-461f-908d-3e6c-c8fa4e1b6047",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.Start_is_idempotent_when_already_in_progress",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3595b58c-5d9f-0272-7979-c1e098ff0925",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Strict_weekdays_reject_unknown_token",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "63d7512a-8d6a-f437-199d-e9fe9eb1b9f9",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_computes_next_due_date(rule: \"DAILY\", expectedDaysAhead: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7d865e0e-492d-6631-92ba-1c18bdd817b8",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.SetSortOrder_updates_value",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cabf7321-ab5b-36c7-7bfd-8bff503f23ce",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_returns_false_for_unset_or_unknown_rule(rule: null)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7ef507a1-f172-da44-a673-2b6b15e61d70",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_falls_back_to_today_when_no_due_date",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f52695f2-3590-09d6-d07e-69fb9317dc80",
+      "testName": "LifeOS.Domain.Tests.DomainInvariantTests.Task_cancellation_requires_reason",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "aa7ab71d-721a-4f45-bc3a-293c620f0223",
+      "testName": "LifeOS.Domain.Tests.DomainInvariantTests.Active_project_requires_next_action_and_review",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2a7e4c50-9913-7de0-a55b-d90192cd984c",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.Create_and_complete_raise_domain_events",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a271b735-c63c-d2c0-2f64-ac607ab5a908",
+      "testName": "LifeOS.Domain.Tests.Phase7DirectionTests.KeyResult_update_changes_metric_fields",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "476caeb9-9e33-8fa3-b39e-5358e2b525c8",
+      "testName": "LifeOS.Domain.Tests.AdaptiveIntelligenceTests.Personal_experiment_rejects_invalid_start_transition",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "337894cc-babf-a530-4e69-ca241ac2a36e",
+      "testName": "LifeOS.Domain.Tests.Phase7DirectionTests.KeyResult_update_current_recomputes_progress_and_status",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c58885dc-1288-7fd3-d493-15e5b2aaf4b3",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Daily_load_includes_habits",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4cc85639-d082-1b8c-bb94-741eba6289b0",
+      "testName": "LifeOS.Domain.Tests.Phase3CrossDomainTests.MetricGoalHealthEvaluator_needs_min_samples",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "46169ce7-c57f-2b0f-175b-17966e83aa4b",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Habit_task_overlap_detected",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fe8df22c-6a7f-6bd6-1607-eb7b0a64f151",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Longer_habit_duration_can_overlap_adjacent_slot",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f5ed6495-a1d8-9fa7-d840-1961d57295c3",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.Cancel_raises_cancelled_domain_event",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6f343eb1-8de4-2e3c-454c-83bd09838b3d",
+      "testName": "LifeOS.Domain.Tests.WorkspaceDomainTests.Transfer_ownership_updates_owner_id",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e9cec37e-2a9f-8390-b6f5-a9c38e4c6d6b",
+      "testName": "LifeOS.Domain.Tests.DomainInvariantTests.Task_completion_sets_completed_at_and_reschedule_increments_replan",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2b3fd211-e819-18cc-9722-ec6f610eb5d4",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_returns_false_for_unset_or_unknown_rule(rule: \"WEEKLY:Funday\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "52e145eb-d17c-a284-1930-34b15d76999f",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Adjacent_thirty_minute_preferred_times_do_not_conflict",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b5994742-2972-ddfc-316c-8f2adf1d9b15",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Habit_preferred_time_no_conflict_different_days",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fd6beba2-6b6e-6237-bd20-5fa75d38914b",
+      "testName": "LifeOS.Domain.Tests.Phase7DirectionTests.Milestone_lifecycle_transitions",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "75a30bc9-86b5-6cd4-47b8-8f7fc45475fb",
+      "testName": "LifeOS.Domain.Tests.AdaptiveIntelligenceTests.Intervention_memory_updates_success_rate",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7f8c9cfd-fa0c-2ad3-5bf4-e582da17c961",
+      "testName": "LifeOS.Domain.Tests.ScheduleConflictTests.Habit_preferred_time_conflicts_same_day",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fca5bb68-0592-646c-1ef9-6030b4edf92d",
+      "testName": "LifeOS.Domain.Tests.TaskAggregateTests.RecurrenceCalculator_returns_false_for_unset_or_unknown_rule(rule: \"MONTHLY\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "563ff6c4-22d1-fb5b-ef08-edc4efd381fd",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.ReorderTasks_fails_when_id_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "73550209-472e-d9b9-eea1-b9da5f8deff5",
+      "testName": "LifeOS.Application.Tests.PageTasksHandlerTests.Filters_by_project_and_priority_before_paging",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2d21e2a4-2fc8-b926-554e-578f1bdbcb91",
+      "testName": "LifeOS.Application.Tests.WolverineWriteDispatchTests.InvokeAsync_rejects_invalid_command_via_fluent_validation",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9f996c4a-2133-3bd1-f7cb-b597fafde4f1",
+      "testName": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Create_projects_missing_workspace_when_user_present",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c1fe7b91-6d4b-7e19-0df0-6f7b286571a2",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.ListTasks_filters_by_status_priority_and_due_bucket",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "212385dd-64f3-6c58-8d82-8259f6192c53",
+      "testName": "LifeOS.Application.Tests.CreateInvitationHandlerTests.Create_does_not_persist_when_identity_fails",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3744cd87-ce68-3c05-b23d-7826f4a99d2a",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.DeleteHabit_soft_deletes_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2e119014-2016-e72c-1ba3-47e7bb597152",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Foreign_legacy_traversal_and_unsupported_paths_are_not_owned(path: \"workspaces/11111111222233334444555555555555/images\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "755c5f52-6c83-7ae3-d66a-4b18dbb67075",
+      "testName": "LifeOS.Application.Tests.WolverineCallerScopeTests.Parallel_callers_in_different_workspaces_each_keep_their_own_unit_of_work",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "92936881-6710-73d7-7f6f-4e43bf11e3c7",
+      "testName": "LifeOS.Application.Tests.GenerateDailyPlanHandlerTests.GenerateDaily_fails_clearly_when_workspace_and_user_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0429dd41-cea0-ebe0-5e9f-3ec3f12dbf44",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: \"application/octet-stream\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "64915467-4f26-9087-749c-63ba0c30a4f6",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.StartTask_rejects_completed_task",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cf4c7fd8-b980-4342-266c-bc0d173fff33",
+      "testName": "LifeOS.Application.Tests.PiiFreeFailureLoggingTests.Wolverine_message_payload_categories_are_silenced",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "de06719d-e5e9-12d2-c738-27254d992582",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateSimulation_requires_scenario_name",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "249ee267-49b7-c6e3-31ec-0fab4fd5a7d5",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: \"page-covers_1\", expected: \"page-covers_1\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3babb2f9-ed3c-a7ba-4108-1e07308fae5c",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: \"workspaces\", expected: \"workspaces\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "469f1f9e-c494-8e38-44bb-3bbb65e97c62",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Signature_must_match_the_declared_format",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "79b87c2c-4d0e-c897-c307-27df2943bdaa",
+      "testName": "LifeOS.Application.Tests.ListMembersHandlerTests.Wolverine_handler_returns_active_members_for_authorized_actor_and_preserves_trace_tags",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "05a8ccd9-24c0-769a-c79b-06810382c378",
+      "testName": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Create_skips_insert_when_workspace_and_user_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4579c316-49cd-9f6e-02f4-422e7a658ab9",
+      "testName": "LifeOS.Application.Tests.AcceptInvitationHandlerTests.Accept_calls_identity_then_projects_local_membership",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "20a6905e-4ff7-bfb5-433b-967f40555002",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.ReorderTasks_assigns_sort_order_by_id_list",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5c691b5e-caf1-6d16-b511-e2d03d81b5bf",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Can_write(role: Admin, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d30db1d9-2a37-2e22-64bd-07bc893d0f89",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_translates_catalogued_english_messages(culture: \"pt-BR\", expected: \"Escolha uma meta.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "db982337-9790-f718-9d62-eec276063bdc",
+      "testName": "LifeOS.Application.Tests.LifeOsExchangeRoutingTests.No_message_type_routes_to_the_retired_ai_exchange(messageType: \"health.evaluated\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "772d1463-28a9-52eb-7a23-a6ae68b0d262",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateExperiment_requires_hypothesis",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4a25738e-ce78-b0aa-e89c-a9496b088bf2",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Deleting_media_drops_its_cached_url",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ba60dfd6-6a29-efc8-bb0f-ef911c113d75",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.ApplyIntentPlan_rejects_bad_habit_weekdays",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "49a1865d-8f64-43a4-4ee0-56701b70acf7",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: \"image/svg+xml; charset=utf-8\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1522eb3c-f928-c04a-b768-796e851028a6",
+      "testName": "LifeOS.Application.Tests.GenerateDailyPlanHandlerTests.GenerateDaily_projects_missing_workspace_then_creates_review",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a19a48a1-c8ac-73b1-0d78-f516f4b641e8",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.CreateKeyResult_requires_unit",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "de1f00a4-8780-eee4-e9bc-ccc33530ca51",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Unsupported_culture_falls_back_to_english(culture: \"fr-FR\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "73e06bbd-1e31-76ba-fd94-f4838ea489c0",
+      "testName": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Link_binds_verified_jid",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "421f73a9-b306-07ab-6572-49ad8c7c5c98",
+      "testName": "LifeOS.Application.Tests.PiiFreeFailureLoggingTests.Unexpected_failures_stay_errors",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "74ef757a-9890-1068-7b46-3e232ad806b7",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"DraftMessages\", culture: \"es\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "49b676ac-ecf6-2d55-7004-7dea2b3e0978",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_appends_domain_detail_for_habit_schedule",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fb6214d0-d59e-af32-3ed7-6047696244d8",
+      "testName": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Cannot_link_number_already_bound_to_another_user",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "729b2609-6727-fe66-0e52-2791fa9e2c24",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.Every_retry_attempt_runs_in_the_caller_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ac8fc59b-0158-ed07-4b12-c9554a6f6697",
+      "testName": "LifeOS.Application.Tests.LifeOsExchangeRoutingTests.No_message_type_routes_to_the_retired_ai_exchange(messageType: \"ai.request\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a923c2f2-e022-0d44-8d44-d9f9ec3377fb",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.GenerateMonthlyReview_requires_workspace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b921c858-e2d4-b60f-81b5-a7523b0e7adb",
+      "testName": "LifeOS.Application.Tests.DailyPlanAndResilienceTests.Daily_plan_ranks_by_priority_then_estimate",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8699936d-13c2-61ba-2606-6df9f4e00f00",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.ReorderTasks_assigns_sort_order_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f9fa1257-5972-931b-5395-4c467a7f7c64",
+      "testName": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.New_source_message_updates_capacity_and_evaluates_recovery",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cf19ac58-b978-c766-fe21-3c82c50e0028",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: \"image/bmp\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "18b09395-fa91-9902-c5de-3a7dad7592a1",
+      "testName": "LifeOS.Application.Tests.PhaseICrossFeatureTests.Project_complete_suggests_income_when_impact_and_finance_enabled",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "93d239f5-791e-ee51-dd0d-35bbe215377b",
+      "testName": "LifeOS.Application.Tests.LifeOsCredentialProtectorTests.Protected_value_is_independent_of_plaintext_length",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e256f189-32b2-26de-2705-c29a5efba977",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.CreateTask_validation_failure_thows_fluent_validation_exception",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b83222d6-d8c0-ea69-3596-e7eb1fffcaaf",
+      "testName": "LifeOS.Application.Tests.PageTasksHandlerTests.Pages_filters_and_sorts_with_a_total",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ead99417-4ac0-1fe7-f2f2-25da093d4f4c",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Supported_content_types_are_normalized(declared: \"image/png\", expected: \"image/png\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "aebb4cae-1b2b-4658-35e5-b40009b791b4",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Supported_content_types_are_normalized(declared: \"image/gif\", expected: \"image/gif\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2319198c-c509-1773-d8bb-35097c1ca81f",
+      "testName": "LifeOS.Application.Tests.Auth.IdentityFederationOptionsTests.UsesRetiredWrongHttpPort_detects_8030",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "07a1065e-0e6f-4ea9-a63f-70a1c4c0fb48",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Supported_content_types_are_normalized(declared: \"image/jpg\", expected: \"image/jpeg\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "09217469-cc96-88b4-2d0c-e8fa4983414c",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.Local_digital_twin_exposes_assumptions_and_uncertainty",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3aa80de2-d6b7-1013-0bc2-d4adbe09ba9f",
+      "testName": "LifeOS.Application.Tests.BudgetCategoryLifeAreaLinkValidatorTests.Upsert_validator_requires_ids",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6ab18fed-664f-0039-3eb2-b41ab76f85d5",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Supported_content_types_are_normalized(declared: \"image/webp\", expected: \"image/webp\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "13ba422b-52d5-7e24-87c3-762689a490f9",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"ErrorMessages\", culture: \"pt-BR\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a49f81bf-fbef-17de-3f55-31983013b578",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.CreateMilestone_requires_name",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a922a8b8-5842-0c14-dd76-4c125438d459",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateHabit_rejects_unknown_weekday_tokens",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8c331632-32a9-41bf-e388-c602a4ea8196",
+      "testName": "LifeOS.Application.Tests.DeleteWorkspaceHandlerTests.Delete_rejects_non_owner",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "66b6fc5b-e378-6634-1f0c-ee499f2cab83",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_falls_back_when_key_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f7800e64-ce25-cc0f-9e1c-72d039e48781",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"es-ES\", code: \"task.not_found\", expected: \"Tarea no encontrada.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0b147fa5-50fd-354b-b1c8-6548042f0128",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: null, expected: \"images\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c466c22f-d776-fe2b-abfc-3712e0f09be5",
+      "testName": "LifeOS.Application.Tests.Integrations.IntegrationOutcomeTests.Error_outcomes_carry_typed_integration_error_body",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "55915da0-1b8d-70a2-927e-5fc6862a9c48",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: \"text/html\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "290b3b7a-914f-dc15-e865-767000e3ba3a",
+      "testName": "LifeOS.Application.Tests.CreateTaskParentValidationTests.CreateTask_with_valid_parent_succeeds",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d3149d2c-7335-774d-af18-80d2857152bf",
+      "testName": "LifeOS.Application.Tests.PhaseICrossFeatureTests.Evaluate_health_adds_money_pressure_hypothesis_when_bill_pressure_high",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "68b12854-7223-01d7-990b-169b18ea31cb",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Membership_member_preserves_local_viewer_overlay",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e39cad93-ad47-534f-74e7-e71faeb6ad02",
+      "testName": "LifeOS.Application.Tests.ApplyIntentPlanHandlerTests.ApplyIntentPlan_with_project_and_tasks_persists_without_concurrency_error",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5e637fd0-5df1-cdc6-51c9-2b92f61eb25f",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Spanish_and_portuguese_avoid_regional_forms_outside_the_target_locale(culture: \"es\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5070c037-8334-4e01-a5fa-82b87235f949",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: \"\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6918a807-7098-6f5d-2fd0-5e58bec128a5",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Owner, minimum: Viewer, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4bce1114-e378-9274-ae50-9c8a02ea543d",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.ApplyIntentPlan_requires_content",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9901117c-6965-f7af-bd19-422b5c6ae31d",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Presigned_url_lifetime_follows_configuration_and_is_never_unbounded",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a8d7e936-4f98-6237-69ed-c3f00d488a0b",
+      "testName": "LifeOS.Application.Tests.GenerateWeeklyReviewHandlerTests.GenerateWeekly_succeeds_when_workspace_already_exists",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "bba27584-b657-674a-8901-8b45c263bf1c",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Foreign_legacy_traversal_and_unsupported_paths_are_not_owned(path: \"https://bucket.example/workspaces/1111111122223333\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8203e1dc-e183-7d65-18cc-dd469f6dc54d",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Created_inserts_workspace_owner_and_core_outbox",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8d8af63e-a39a-947b-9100-51935c6c29c5",
+      "testName": "LifeOS.Application.Tests.BudgetCategoryLifeAreaLinkValidatorTests.Upsert_validator_accepts_valid_command",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d42bc7c5-fc5e-d158-d48a-243342fa5f1e",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Created_is_idempotent_and_refreshes_name",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0c0700d2-6a77-5235-e496-c04697173fd5",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Maps_to_identity_role(role: Member, expected: \"member\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "44965464-7a0a-6c79-7996-af09b434f8e3",
+      "testName": "LifeOS.Application.Tests.IntegrationConnectionCredentialHardeningTests.GetConnection_without_secrets_never_returns_tokens",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9c541024-5916-8418-0df9-852df8c6040e",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Slug_from_name_is_kebab_and_stable",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "be25a116-4a92-e84b-93e3-7b41e0705086",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Can_write(role: Member, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "55c09183-2af5-69b7-e42b-834b6c6550b5",
+      "testName": "LifeOS.Application.Tests.LifeOsExchangeRoutingTests.No_message_type_routes_to_the_retired_ai_exchange(messageType: \"ai.job.completed\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8ba3e0dd-e21d-41ce-d3af-5ae4bd732fb7",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.RescheduleTask_runs_validator_then_persists_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ec476069-d3d4-715e-462c-3e20f50b1e37",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Admin, minimum: Owner, expected: False)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a02989bb-f321-cf8c-d5fc-46607762c343",
+      "testName": "LifeOS.Application.Tests.GenerateWeeklyReviewHandlerTests.GenerateWeekly_fails_clearly_when_workspace_and_user_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f5d23c4f-42a1-b83b-5392-8bf5165c75d5",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.Concurrent_callers_in_different_scopes_never_see_each_others_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "928aeb22-303b-7001-2477-b33b5825396c",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.A_nested_invoke_through_another_scope_sees_that_scope_and_restores_the_outer_one",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c6b5f2e7-1199-ec81-4cca-ac955632b8b2",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.Reentrant_calls_on_the_same_bus_keep_the_scope_at_every_depth",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f6f1fdb9-596b-2f67-5b26-18ec2220e42c",
+      "testName": "LifeOS.Application.Tests.IntegrationConnectionCredentialHardeningTests.UpsertConnection_protects_token_before_persisting",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "afe9f183-4851-dd50-72fb-b312236c7df0",
+      "testName": "LifeOS.Application.Tests.HabitScheduleTests.Daily_always_due",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "47d11e9a-7431-ce31-b1e4-a7343ff6f717",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.DeleteTask_soft_deletes_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "909acc10-9c5c-bd04-71ee-038ab33026c5",
+      "testName": "LifeOS.Application.Tests.Auth.IdentityFederationOptionsTests.Default_Authority_is_empty_requiring_configuration",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "872106ed-707e-83a9-00b5-368b3be9d980",
+      "testName": "LifeOS.Application.Tests.WolverineWriteDispatchTests.InvokeAsync_creates_habit_through_wolverine_handlers",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f5a03b40-54b8-9180-7573-e11fe7df2fee",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Declared_length_cannot_be_used_to_smuggle_a_larger_body",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f476ad5f-6990-1419-8a70-4e6bc7861d97",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Foreign_legacy_traversal_and_unsupported_paths_are_not_owned(path: \"\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0bdfdab0-813b-8238-316c-1386deab7d66",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Updated_refreshes_existing_workspace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "95ab328e-5785-789b-9cbd-ccd500ff413b",
+      "testName": "LifeOS.Application.Tests.SavingsPlanProposalHandlerTests.ApplyIntentPlan_allows_finance_only_savings_goal",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cd57bad8-5d75-b978-6fb1-d35d0dffcbca",
+      "testName": "LifeOS.Application.Tests.LifeOsCredentialProtectorTests.Protector_treats_cleared_credential_as_empty_not_error",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cc8ce2ed-5056-72e2-905f-bba1d576f6a3",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.A_faulted_handler_surfaces_its_own_exception_and_restores_the_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "87b55dd3-a17f-0549-b51c-bc5a855f0fba",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.StartTask_sets_in_progress",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "97d13d15-9171-2371-b0a2-9ae038d79061",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: \"image/svg+xml\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9fab8caa-5a47-5ced-0d3d-856cb0b197c8",
+      "testName": "LifeOS.Application.Tests.Integrations.FinanceLedgerPayloadJsonTests.TryReadSavingsGoalId_returns_null_for_empty",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "89df6d65-8e9c-b716-c045-6201ff1ed4bd",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Presigned_url_cache_reuses_until_90_percent_of_lifetime_then_reissues_deterministically",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e6fe872e-212b-2b00-6711-3b49d18c074e",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"pt-BR\", count: 1, expected: \"1 tarefa concluída.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3086af33-89c0-94d4-8ac9-e3df8c44ea8e",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"es-MX\", expected: \"Borrador semanal del 2026-09-28 al 2026-10-04. Tar\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5904229f-ab66-015c-7e91-88325ece1fae",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Viewer, minimum: Viewer, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5f32ff91-b1ea-aa85-4387-5b8a252451a9",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_translates_catalogued_english_messages(culture: \"es\", expected: \"Elige una meta.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "514a11e4-6e15-7352-f605-a287b863554b",
+      "testName": "LifeOS.Application.Tests.WolverineCallerScopeTests.A_worker_registered_before_messaging_fails_loudly_instead_of_dispatching",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a7b05eef-96a3-78b2-0138-7bdd5b6b159a",
+      "testName": "LifeOS.Application.Tests.HabitScheduleTests.Monthly_clamps_to_last_day",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6f69f4b8-3b3f-4b26-4c86-db40b988cdf1",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateHabit_weekly_requires_weekdays",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "03ff56fd-2a11-1b6e-462f-849d8240a722",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Foreign_legacy_traversal_and_unsupported_paths_are_not_owned(path: \"workspaces/11111111222233334444555555555555/images\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8c837a46-c5c1-c269-f1cc-71ababd4c78d",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"fr-FR\", expected: \"Weekly draft for 2026-09-28 to 2026-10-04. Complet\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6fd86100-c339-31d1-d5d1-ae89d4552029",
+      "testName": "LifeOS.Application.Tests.WolverineCallerScopeTests.InvokeAsync_runs_the_use_case_in_the_callers_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f4ec54b1-ffbc-89a6-64a8-eb47b3fa9e35",
+      "testName": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Equivalent_capacity_with_new_message_skips_save_and_recovery",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d863e8a0-ab6b-f613-4ea2-c2a2f225542a",
+      "testName": "LifeOS.Application.Tests.WolverineCallerScopeTests.A_worker_dispatching_during_startup_uses_its_own_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7f627ff1-32cc-d17e-975f-be9422f5a3da",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.Cancellation_reaches_the_handler_and_restores_the_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "499b7ad2-feb7-bdc7-446c-6d0d280fccda",
+      "testName": "LifeOS.Application.Tests.Integrations.IntegrationOutcomeTests.Success_outcomes_have_no_error_body",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2558c3df-8f35-7e8d-6fc3-a642be5a8b6a",
+      "testName": "LifeOS.Application.Tests.PiiFreeFailureLoggingTests.Refusals_are_warnings_without_the_exception_text(failure: LifeOS.Domain.Common.DomainException: Rule for 5511987654321 52998224725 paciente.sintetico@example.test)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "afe7fa67-f380-64fe-02b1-64389b4cecb1",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"en-US\", count: 4, expected: \"4 tasks completed.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "55a4280a-c802-f3ab-f8fb-1264d09778a1",
+      "testName": "LifeOS.Application.Tests.UpdateMyProfileHandlerTests.Unlink_whatsapp_stays_a_core_overlay",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "086720f7-6e5f-b4bb-f661-9999f09cc722",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_fills_templates_and_translates_known_arguments(culture: \"pt-BR\", expected: \"Requer a função Administrador ou superior.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "34fec13c-8c62-d49f-1fbf-8c5cfb149d29",
+      "testName": "LifeOS.Application.Tests.CreateTaskConcurrencyTests.Parallel_creates_on_one_project_all_succeed_exactly_once_and_set_a_single_next_action",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "200cee57-7ecd-61ab-49aa-da1356949fbe",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"en-US\", expected: \"Weekly draft for 2026-09-28 to 2026-10-04. Complet\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5f9f99c7-7951-7752-33ef-d966176e3154",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Unsupported_content_types_are_rejected_including_svg(declared: null)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "db01eaa7-0989-a3e6-f856-1d516ab1fe09",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Supported_content_types_are_normalized(declared: \"IMAGE/PNG; charset=binary\", expected: \"image/png\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "164400db-ef3e-3318-be76-3557655b4e5e",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Member, minimum: Admin, expected: False)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "13afcf94-2900-c83a-79ff-1c350c284595",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Maps_to_identity_role(role: Viewer, expected: \"member\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ea2b6481-2a14-6afe-b04e-b427a176646c",
+      "testName": "LifeOS.Application.Tests.DailyPlanAndResilienceTests.Daily_plan_defers_paid_work_when_bill_pressure_high",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5de13dcd-7a99-b81c-2c56-0fa7da37cc7d",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"es-MX\", code: \"task.not_found\", expected: \"Tarea no encontrada.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5e118ced-b6bb-d3ca-f256-a018b2e2e4ad",
+      "testName": "LifeOS.Application.Tests.CreateInvitationHandlerTests.Create_calls_identity_and_does_not_persist_core_invitation",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ec555324-bd1e-7f87-78e1-eac5bbd40bf9",
+      "testName": "LifeOS.Application.Tests.WolverineHandlerDiscoveryTests.Every_messaging_type_with_Handle_methods_uses_a_discoverable_name",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d77b0262-1da6-c187-dca6-0ccb82f2078f",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"es\", code: \"task.not_found\", expected: \"Tarea no encontrada.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1a6340d3-57bc-2073-ae69-6eed0b9979d7",
+      "testName": "LifeOS.Application.Tests.DailyPlanAndResilienceTests.Daily_plan_capacity_note_prefers_low_sts_when_pressure_not_high",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e3f570d0-5841-8ba0-0ce9-b1596b09e393",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.Work_forked_inside_the_handler_inherits_the_scope_and_work_forked_after_the_call_does_not",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4a472f0e-a89d-cf69-d1d0-b9090564fd67",
+      "testName": "LifeOS.Application.Tests.SavingsPlanProposalHandlerTests.Create_validator_requires_positive_target",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e4c15fdb-f6ba-dbe6-266c-472dee804db4",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"pt-BR\", code: \"task.not_found\", expected: \"Tarefa não encontrada.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "34ab335e-b41f-5e9a-58c9-d67cdefae6c1",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.ApplyIntentPlan_rejects_due_offset_days_above_365",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f9f9f164-ad39-95cd-557e-6e96e9134ae6",
+      "testName": "LifeOS.Application.Tests.WolverineCallerScopeTests.A_use_case_joins_the_callers_transaction_and_rolls_back_with_it",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f1c4aa38-8748-b0d1-f7e0-f88c834a6a7a",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Foreign_legacy_traversal_and_unsupported_paths_are_not_owned(path: \"workspaces/11111111222233334444555555555555/../222\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0c712038-ab07-4e1f-cd0f-58f2acbcec28",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Owner, minimum: Owner, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b4591f85-dd31-4b5a-d0c5-c816d2e4efe2",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: \"../other\", expected: null)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "49257ca9-a110-ca85-dd29-b4c8dc04e3bd",
+      "testName": "LifeOS.Application.Tests.WolverineInlineRetryTests.Failing_in_process_command_runs_once_under_production_error_rules",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "61f1a7eb-e7aa-c572-e28a-5bc959c85dda",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Localize_uses_request_ui_culture(culture: \"en-US\", code: \"task.not_found\", expected: \"Task not found.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "00e6f108-4794-edb6-499a-0576ab03bbc9",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"pt-BR\", count: 0, expected: \"Nenhuma tarefa concluída no período.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "265d8f64-d01f-688a-b7d6-522f95cfda16",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Member, minimum: Member, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c36437be-bc79-e152-7fc8-09cdd9ca2bd6",
+      "testName": "LifeOS.Application.Tests.WolverineExecutionTests.Correlation_id_comes_from_baggage_and_tags_the_use_case",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "eb3ad2d3-1e77-2087-2a83-4a4420826bde",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.Unsupported_culture_falls_back_to_english(culture: \"de\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5cc024eb-7f61-fe75-a2ce-ced5fc7ca63d",
+      "testName": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Otp_hasher_roundtrips",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "55079a9a-5926-3984-9346-2a2b5ceee647",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateTask_rejects_mismatched_due_and_schedule_day",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "619a14f3-d221-bd7b-bdcf-af32c7e70066",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateTask_requires_title",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "42814d49-8099-a5fe-183d-2a0fe329d5fa",
+      "testName": "LifeOS.Application.Tests.SavingsPlanProposalHandlerTests.Dedupe_key_normalizes_name_currency_and_month",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1cc0006d-b88e-29df-7f15-bf2550d48c27",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Svg_payload_declared_as_png_is_rejected_by_content_signature",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2e6ec013-d2db-530e-bfcf-75cc0509e96a",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"DraftMessages\", culture: \"pt-BR\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "bb7e6372-f820-c7af-8cf3-4f5035dd211f",
+      "testName": "LifeOS.Application.Tests.LifeOsCredentialProtectorTests.Protector_registered_alongside_host_data_protection_round_trips",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4fc086df-01d0-a475-532d-d2bfe77d9bfd",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.CompleteTask_without_recurrence_does_not_spawn_next_occurrence",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9678f58d-0776-7ac7-c8db-32e51d44af5b",
+      "testName": "LifeOS.Application.Tests.CreateTaskParentValidationTests.CreateTask_with_cross_workspace_parent_fails",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e95ea76a-a225-817d-d6f8-9ee7cf17a3be",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.CreateHabit_monthly_requires_day_of_month",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "158cbc9e-814e-d9b7-a10f-ac79e720c43a",
+      "testName": "LifeOS.Application.Tests.CreateTaskConcurrencyTests.First_task_becomes_next_action_and_later_tasks_keep_it",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "809fdadd-39ef-83ed-517c-f0fbff944ca2",
+      "testName": "LifeOS.Application.Tests.ApplyIntentPlanHandlerTests.ApplyIntentPlan_sets_next_action_after_initial_insert",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a0444ccd-14fe-8bed-6811-a4eedd26f314",
+      "testName": "LifeOS.Application.Tests.HabitScheduleTests.Strict_parse_rejects_garbage_tokens",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fc79b871-4f73-b1d1-6077-76417bebacfe",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Upload_stores_under_workspace_prefix_with_declared_type_and_signed_url",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4964ff7a-259d-9787-ed2f-a3b98ff07283",
+      "testName": "LifeOS.Application.Tests.Integrations.FinanceLedgerPayloadJsonTests.TryReadSavingsGoalId_reads_string_guid",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e8557a61-00d3-3a20-ca6e-2a18a0ae5638",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Membership_removed_deactivates_local_row",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "926f3633-3b56-3503-00d1-2db623eb9c01",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Deleted_soft_deletes_local_workspace_and_memberships",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9cbce360-0c7b-f2d7-68c1-1a14ce12e50a",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Viewer, minimum: Member, expected: False)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3cdc5d9c-9a4d-9ec6-b92c-36c048c03ab9",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Get_returns_metadata_and_fresh_url_for_the_owner_and_404_for_other_workspace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "26dfa79c-0f4b-ce2c-f8ef-25f41e0b99a0",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.ApplyIntentPlan_accepts_due_offset_days_within_range",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fcbbf9bd-95ef-db80-7203-0ea71c04a2a8",
+      "testName": "LifeOS.Application.Tests.DailyPlanAndResilienceTests.Consumer_inbox_rejects_duplicate_message_id",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ce8205d6-84c4-a32b-a145-82abe916ac47",
+      "testName": "LifeOS.Application.Tests.IntegrationConnectionCredentialHardeningTests.GetConnection_with_secrets_unprotects_tokens",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c21e5ef5-7c57-6990-494f-0e0195adb977",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Unsupported_type_is_a_validation_failure_not_a_storage_error(type: \"text/plain\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "da7a07bf-8b41-7cff-9177-b71e79bb935b",
+      "testName": "LifeOS.Application.Tests.CreateTaskParentValidationTests.CreateTask_with_missing_parent_fails",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b030da29-094b-08b6-04fb-b07f6e1fc492",
+      "testName": "LifeOS.Application.Tests.WolverineReadHandlerTests.Wolverine_today_tasks_keeps_workspace_isolation_and_excludes_closed_tasks",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f3e7138e-347e-9945-84f4-29ed9dd9f978",
+      "testName": "LifeOS.Application.Tests.AcceptInvitationHandlerTests.Accept_does_not_commit_local_membership_when_identity_fails",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e4549d29-41a0-a764-c1cf-aa4fc3effcef",
+      "testName": "LifeOS.Application.Tests.GenerateDailyPlanHandlerTests.GenerateDaily_enqueues_no_outbox_message",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cd9c7c88-28c9-2192-9449-d723849de627",
+      "testName": "LifeOS.Application.Tests.HabitScheduleTests.Normalize_weekdays_mon_wed_fri",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "62fb43c6-4f02-7147-b4d7-51b2957501e7",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.CompleteTask_with_daily_recurrence_spawns_next_occurrence",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "27af261b-e591-a391-10bd-13e378013730",
+      "testName": "LifeOS.Application.Tests.Integrations.FinanceLedgerPayloadJsonTests.TryReadSavingsGoalId_returns_null_for_non_object",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "aea99b65-82f5-f1a5-cf4b-c78c3cad5ccc",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Maps_to_identity_role(role: Owner, expected: \"owner\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "99f07d4e-74d6-557b-f927-ea1540a24863",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_neutral_key_is_translated_with_the_same_placeholders(catalogue: \"ErrorMessages\", culture: \"es\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "96cdbbe9-9f3f-8f39-c33b-95ca2f71303e",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.MilestoneLifecycle_rejects_unknown_action",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2558c3df-8f35-7e8d-6fc3-a642be5a8b6a",
+      "testName": "LifeOS.Application.Tests.PiiFreeFailureLoggingTests.Refusals_are_warnings_without_the_exception_text(failure: FluentValidation.ValidationException: Validation failed: \n -- Phone: Invalid 5511987654321 52998224725 paciente.sintetico@example.test Severity: Error)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b0c9de15-1d98-28ea-4f73-9fa22ae86069",
+      "testName": "LifeOS.Application.Tests.HabitScheduleTests.Weekly_only_on_selected_days",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fdf52a56-926f-b5d7-921d-76f10f1f49de",
+      "testName": "LifeOS.Application.Tests.ValidatorTests.Reschedule_requires_due_or_scheduled",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9fa57680-ee92-dd6b-41b6-dcfdb1489d33",
+      "testName": "LifeOS.Application.Tests.GenerateWeeklyReviewHandlerTests.GenerateWeekly_projects_missing_workspace_then_creates_review",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b60a593a-f2d1-a55f-8514-e52274e6d97a",
+      "testName": "LifeOS.Application.Tests.LifeOsExchangeRoutingTests.No_message_type_routes_to_the_retired_ai_exchange(messageType: \"command.task.create\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5a2f88f7-e02f-c34a-c9cb-beee772d3f4a",
+      "testName": "LifeOS.Application.Tests.UpsertEngagementStateHandlerTests.Upsert_fails_clearly_when_workspace_and_actor_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "797f1aa8-04bc-093f-c975-519f9da07e9f",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.CreateTask_runs_validator_then_writes_row_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "50fff66c-5fc8-852b-9401-c8527b8a63d5",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_drafts_render_in_the_request_culture(culture: \"pt-BR\", expected: \"Rascunho semanal de 2026-09-28 a 2026-10-04. Taref\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "52aef911-9134-4d23-eba9-39cfb3cf3725",
+      "testName": "LifeOS.Application.Tests.UpdateMyProfileHandlerTests.Patch_projects_identity_profile_and_does_not_mutate_core_when_identity_fails",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8a0709ea-63ad-5baf-a2b1-ea49827f25bc",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.Calls_other_than_invoke_pass_through_with_the_scope_set",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8904e64e-dd46-786e-431c-0c9a68555a79",
+      "testName": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.StopTask_returns_to_next",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6c5148ce-5594-a9f7-66a9-a78d1389d855",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Can_write(role: Viewer, expected: False)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2e76b23b-249a-bb85-96ec-a72a761d47ef",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.CreateHabit_runs_validator_then_writes_row_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2236cd31-bb3a-cfd6-9e30-a6067332ab97",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_leaves_uncatalogued_text_unchanged",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6544cd7a-8c50-68db-1c3c-d44188acb84f",
+      "testName": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Verify_rejects_invalid_code",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b5a82ada-004f-6169-5304-0d72f1d9f444",
+      "testName": "LifeOS.Application.Tests.HabitScheduleTests.Custom_without_weekdays_is_always_on",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "48e9f6ac-cf3b-ab4e-8831-88e7e30e6aea",
+      "testName": "LifeOS.Application.Tests.DeleteWorkspaceHandlerTests.Delete_does_not_touch_local_workspace_when_identity_fails",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9880366a-6ac2-1842-1173-116a5d630b5b",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.UpdateHabit_keeps_workspace_isolation_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f53c9db8-0f74-8d0b-5452-ba4d687fac48",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.The_handler_sees_the_caller_scope_across_awaits_and_the_caller_sees_it_cleared_on_return",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5b5f28f9-00f2-bea9-9472-c51236e29dad",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Foreign_legacy_traversal_and_unsupported_paths_are_not_owned(path: \"images/2026/10/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pn\"···)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "54afeb63-be2f-eb3a-bac5-46be9cf1354e",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.UpdateTask_keeps_workspace_isolation_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "63c0064e-71e8-a25f-865b-7b06f987d029",
+      "testName": "LifeOS.Application.Tests.LifeOsExchangeRoutingTests.The_retired_ai_exchange_is_not_declared",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a378fa95-2d42-0d30-d99c-49ed6f6f9620",
+      "testName": "LifeOS.Application.Tests.Integrations.FinanceLedgerPayloadJsonTests.TryReadSavingsGoalId_returns_null_for_null_payload",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3c478ddf-ff06-c32c-1162-2f4fa5156d4c",
+      "testName": "LifeOS.Application.Tests.ApplyIntentPlanHandlerTests.UpdateEntity_on_added_project_keeps_added_and_saves",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f7c6edbe-4d74-6e0c-edd7-a683f0ac8d1d",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Review_win_counts_pick_the_right_form(culture: \"es\", count: 4, expected: \"4 tareas completadas.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "88bb5845-9d1a-5b9f-2c3b-1aa272760a00",
+      "testName": "LifeOS.Application.Tests.PhaseICrossFeatureTests.List_by_linked_savings_goal_returns_matching_impacts",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b0d6b6a5-8015-fdba-2abb-94b320ef8150",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: \"  \", expected: \"images\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "33e4b5b8-510d-2a46-8e4a-e201de524907",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Spanish_and_portuguese_avoid_regional_forms_outside_the_target_locale(culture: \"pt-BR\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "aaa30895-3f92-f853-1058-7b04be81df99",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.CreateNote_requires_title",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6cedcb82-84b8-e73b-273d-062928060a29",
+      "testName": "LifeOS.Application.Tests.PhaseICrossFeatureTests.Project_complete_succeeds_when_income_suggest_throws",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "95781243-b81b-da75-0bc1-40dc244b0b7a",
+      "testName": "LifeOS.Application.Tests.UpsertEngagementStateHandlerTests.Upsert_projects_missing_workspace_then_saves_state",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e72725f8-444e-03e9-ceea-d6d9b4b9eca0",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Unsupported_type_is_a_validation_failure_not_a_storage_error(type: \"image/svg+xml\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "af6b2df3-2d44-8004-3f32-2add919cc1ca",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Maps_to_identity_role(role: Admin, expected: \"admin\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "096a0c70-a51b-db3a-5476-181ff06dff48",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.A_timeout_is_passed_through_and_a_timeout_failure_restores_the_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1ae05d2b-0ff9-302c-b3a6-c56ab5e2e0d7",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Supported_content_types_are_normalized(declared: \"image/jpeg\", expected: \"image/jpeg\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "78e9ae75-3ffb-ba2a-7b44-95a86424c438",
+      "testName": "LifeOS.Application.Tests.Localization.LocalizationCatalogueTests.Every_client_facing_message_in_source_is_catalogued",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ae9bf250-c002-052e-35ea-0d4919caa31f",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_translates_catalogued_english_messages(culture: \"en-US\", expected: \"Goal is required.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "98ddddcc-7344-ac00-30af-52e18cb2c84d",
+      "testName": "LifeOS.Application.Tests.WolverineInlineRetryTests.Probe_detects_inline_retries_when_a_global_retry_rule_exists",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e40dedee-a368-131e-76f7-c1b79f036deb",
+      "testName": "LifeOS.Application.Tests.WolverineWriteHandlerTests.LogHabit_persists_log_via_wolverine_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d48aee87-3e92-febb-d791-0d60796299b4",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Built_key_round_trips_for_its_workspace_only",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8cf541c2-119e-407d-21a6-5c5dd69ba89f",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.UpdateKeyResult_requires_name",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a5ed9f4a-92ce-26c8-78b0-f2405438b002",
+      "testName": "LifeOS.Application.Tests.Integrations.FinanceLedgerPayloadJsonTests.TryReadSavingsGoalId_returns_null_for_invalid_guid_string",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "eed65fb7-0074-1629-58ba-7d68c895fd9e",
+      "testName": "LifeOS.Application.Tests.Phase7DirectionValidatorTests.CreateNote_requires_related_entity_id_when_type_provided",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2aa2f3f8-953f-26bd-6967-fa355c88abfa",
+      "testName": "LifeOS.Application.Tests.DeleteWorkspaceHandlerTests.Delete_calls_identity_then_soft_deletes_local_projection",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1ff3667d-c09f-801c-58a6-e9c84a4a3d52",
+      "testName": "LifeOS.Application.Tests.WolverineExecutionTests.Validation_aggregates_every_validator_and_never_reaches_the_handler",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "937d8187-ae25-d6c9-8872-898c2ddb452b",
+      "testName": "LifeOS.Application.Tests.ListMembersHandlerTests.Wolverine_handler_rejects_actor_without_active_workspace_membership",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8013bbb1-0e91-376a-11d7-a0dafcedc28e",
+      "testName": "LifeOS.Application.Tests.RedisWorkspacePrivacyCacheTests.Unreachable_redis_misses_through_without_throwing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c7ee2a5f-d46d-340a-8244-dd1c83d00caf",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Can_write(role: Owner, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ea508034-cf9e-6ccb-991e-5fdd3c556a68",
+      "testName": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Concurrent_style_updates_last_writer_wins_without_concurrency_exception",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "a122493e-1f2f-4ff6-a2f7-ba868303d15f",
+      "testName": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Membership_before_workspace_is_not_projected",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8aa017cb-e9a1-3e34-2c42-1d2962212820",
+      "testName": "LifeOS.Application.Tests.WolverineReadHandlerTests.Wolverine_habit_list_returns_only_active_habits_in_requested_workspace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "82d2aaa7-3878-6b75-9651-e57acd2e5e52",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: \"Avatars\", expected: \"avatars\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2bca3ecd-3a63-db46-5423-b15d67060af3",
+      "testName": "LifeOS.Application.Tests.WorkspaceRbacTests.Meets_min_role(role: Admin, minimum: Admin, expected: True)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "16108a01-c0de-f29f-4831-3698d0ec3834",
+      "testName": "LifeOS.Application.Tests.CallerScopeBusSemanticsTests.A_synchronous_throw_surfaces_unwrapped_and_restores_the_scope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e8b4ea52-21ac-e4bd-5876-f9520ff7ded2",
+      "testName": "LifeOS.Application.Tests.WolverineWriteDispatchTests.InvokeAsync_creates_task_through_wolverine_handlers",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "dbba184c-0d1f-83d4-65c8-c402646b223e",
+      "testName": "LifeOS.Application.Tests.DailyPlanAndResilienceTests.Outbox_dead_letters_after_max_attempts",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "874f8254-6c83-6de3-e06b-c516e11c8c27",
+      "testName": "LifeOS.Application.Tests.Media.MediaImagePolicyTests.Scope_is_sanitized(scope: \"a/b\", expected: null)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1d726bbe-683c-1821-9948-c838cc957b02",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Oversized_empty_and_bad_scope_are_distinct_validation_codes",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4e54bb7a-61f4-5884-6533-29f0d05e3ab9",
+      "testName": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Duplicate_source_message_skips_save_and_recovery",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1cfc981d-5158-c850-e8a4-881de7193a2d",
+      "testName": "LifeOS.Application.Tests.Media.MediaImageHandlersTests.Delete_removes_owned_media_is_idempotent_and_never_touches_foreign_objects",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "45bd3d3f-1fcb-e143-c2a6-c0f0885dfad3",
+      "testName": "LifeOS.Application.Tests.Localization.ResxErrorLocalizerTests.LocalizeMessage_fills_templates_and_translates_known_arguments(culture: \"es\", expected: \"Requiere el rol Administrador o uno superior.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "968e0744-0307-e502-1acd-10bbf641d69d",
+      "testName": "LifeOS.Entitlements.Tests.LifeOsMigrationBaselineUpgradeTests.A_pre_baseline_history_is_refused_until_reconciled_and_then_upgrades",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2576fb98-52d7-cd78-c561-0d879bd1fa61",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.An_Absent_Projection_And_A_Non_Granting_Row_Both_Deny_Distinguishably",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0888f68a-4f78-10e0-fd13-186dd52d63a0",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Non_Granting_Status_Denies_With_The_Sku_Present(status: \"cancelled\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "336f3fd6-042f-12ff-3b52-9cd6d8430bf1",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Non_Granting_Status_Denies_With_The_Sku_Present(status: \"expired\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2b82da6b-e8f7-ac85-3438-174495fa6cc5",
+      "testName": "LifeOS.Entitlements.Tests.Slice08MigrationValidationTests.Clean_apply_then_check_constraint_rejects_self_dependency",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b8a9e55f-46db-7027-eef3-61f1da58ac59",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Granting_Status_Entitles_With_The_Sku_Present(status: \"trialing\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2a317a20-1aa1-dc5b-022f-9c7b3745f7e2",
+      "testName": "LifeOS.Entitlements.Tests.LifeOsMigrationBaselineUpgradeTests.A_fresh_install_passes_the_guard",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e48201fc-2862-93ca-8153-115ab4efe887",
+      "testName": "LifeOS.Entitlements.Tests.LifeOsMigrationBaselineUpgradeTests.An_incomplete_old_chain_is_refused_and_left_unchanged",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fdd218a1-e9a4-f7bd-802b-6abac2cd1bfd",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Duplicate_Delivery_Creates_No_Row_And_The_Workspace_Is_Denied",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "21313a2a-9dc3-9578-4ab7-e3518f82d236",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Non_Granting_Status_Denies_With_The_Sku_Present(status: \"suspended\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c04ee5c4-8b73-0a5d-b536-6ff6bb2e5c59",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Delayed_Grant_Does_Not_Resurrect_A_Revocation",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2637d90c-bc53-2c6f-9e3b-c44c78ffb93b",
+      "testName": "LifeOS.Entitlements.Tests.ModelMatchesMigrationCertificationTests.Clean_apply_then_no_pending_model_changes",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "64c63a2b-cd37-ecf8-af42-7d14e2c71239",
+      "testName": "LifeOS.Entitlements.Tests.SyncStateIndexMigrationTests.Migration_Bundle_Applies_And_Indexes_Exist",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "55ec4610-eeb4-bde8-3ecb-612a903ddcf5",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.A_Workspace_With_No_Projection_Is_Denied",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6d54c69d-f716-9a1e-1931-d8ac04846f6c",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Past_Due_Still_Entitles_Because_Commerce_Owns_Dunning",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2ec679f5-a4b6-262b-f19e-6fef06bf3baf",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Granting_Status_With_The_Sku_Present_Entitles",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "403bbd20-f7b8-1be0-a19a-884781e78e2f",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Non_Granting_Status_Denies_With_The_Sku_Present(status: \"revoked\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "668316b3-79d0-5721-e732-45251a6bdb52",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Non_Granting_Status_Denies_With_The_Sku_Present(status: \"canceled\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8825628b-aa32-a817-00a3-a8f9dd3aa221",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Revoked_Status_Denies_Even_While_The_Sku_Is_Still_Listed",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "f749a0be-7b29-ad71-d781-82d5454a2f5f",
+      "testName": "LifeOS.Entitlements.Tests.SyncStateIndexMigrationTests.Documented_Query_Shapes_Use_The_Indexes",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9af0a79a-8692-0bae-3069-ff6ba14b3e55",
+      "testName": "LifeOS.Entitlements.Tests.NPlusOneRegressionTests.GoalHealth_issues_constant_commands_as_metrics_grow",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "cf396892-eea9-58b8-1c25-dd65c241bc57",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.L1_Legacy_Message_Including_The_Sku_Entitles_Through_The_Row",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "34192dad-c1da-f3aa-f50e-70d7557a76de",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Granting_Status_Entitles_With_The_Sku_Present(status: \"trial\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "fde6c903-ac55-fd82-5a4e-6bd8eb031eff",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Granting_Status_Entitles_With_The_Sku_Present(status: \"active\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8b4a9671-c9f3-937c-b17a-2ba7fcbd6db9",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Delayed_Lower_Revision_Does_Not_Overwrite",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6e5d4c72-790e-2878-a9f8-d678c9edff39",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.EntitlementProjection_Metadata_Columns_Exist_In_Snapshot",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9939b930-86b0-23f9-91b4-3060a169c041",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Unversioned_Message_Cannot_Overwrite_A_Versioned_Projection",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e9fd7f6b-0e8a-0bf6-68d0-dc95e4224361",
+      "testName": "LifeOS.Entitlements.Tests.NPlusOneRegressionTests.SyncCalendar_issues_constant_commands_as_stale_blocks_grow",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2ad038d3-9068-2e4d-7817-24bc9238fb2f",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Same_Event_Delivered_Twice_Mutates_Once",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2a5854fc-dc9b-af7f-e55b-c5528fb7760c",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.L3_An_Authoritative_Revision_Supersedes_A_Denying_Unversioned_Row",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "21bace14-3fcd-941a-33d4-737247575dd4",
+      "testName": "LifeOS.Entitlements.Tests.Slice08MigrationValidationTests.Clean_apply_token_columns_are_text",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9932852b-b348-c7fb-da4a-2291bd72c685",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Equal_Revision_With_Conflicting_Payload_Is_Observable_And_Not_Applied",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "35f5cdc8-4425-8d70-a197-720a2e121cd9",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.Unversioned_Message_Against_An_Empty_Projection_Applies_At_Revision_Zero",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "610c8639-b50b-e106-ff90-f8eabb11b192",
+      "testName": "LifeOS.Entitlements.Tests.EntitlementProjectionTests.L2_Legacy_Message_Excluding_The_Sku_Denies_And_The_Absent_Projection_Denied_Already",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2ed0016b-1182-bb6c-8c99-4fb98aafe8c8",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceProblemDetails_is_null_for_non_json_error_text",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "82ac41c9-9dd3-89cd-a539-0611d596c4d3",
+      "testName": "LifeOS.Workers.Tests.LifeOsConnectionStringResolverTests.Require_accepts_explicit_valid_connection_string",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e0c7a23c-dbea-0f6e-da80-3285d4de9297",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceProblemDetails_binds_problem_details_envelope",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "b71f34de-63a9-4d0e-8405-67e13f2b2acf",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromPayload_prefers_available_over_safeToSpend_alias",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6324fc84-5f92-4cd7-1d88-b20af18d7c36",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromPayload_defaults_currency_and_zeroes_when_field_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ec44e2f3-a227-cc23-29f0-ef41b7912263",
+      "testName": "LifeOS.Workers.Tests.MoniqLedgerCapacityClientTests.Success_maps_snapshot",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "30cbb126-1bb3-d3c8-b4d4-adafef952009",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromPayload_uses_safeToSpend_alias_when_available_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "c9d4b9ed-18b9-d64f-d0c1-ffcc1d09d0ce",
+      "testName": "LifeOS.Workers.Tests.MoniqLedgerCapacityClientTests.NotFound_is_skipped_and_negative_cached",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ca501575-5a01-3af6-4e85-7abd70f793d8",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceEntitlementsPayload_false_when_missing_or_false",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "2abd9ae5-89e1-b311-f197-55d785532b03",
+      "testName": "LifeOS.Workers.Tests.HttpClientExpectedErrorTests.ClearIfExpected_unsets_error_status_for_safe_to_spend_404",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "0a041d50-eb76-fb85-2029-62c254f00988",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromPayload_clamps_to_invalid_currency_to_brl",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "3bb81ce5-7831-7d50-6d37-20b34ac63513",
+      "testName": "LifeOS.Workers.Tests.WorkersConnectionStringConfigurationTests.Tracked_Development_Workers_LifeOs_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "d714fac8-d89a-3e0a-f699-2cfbc972e32b",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.MoniqSafeToSpendPayload_round_trips",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "419f616f-2624-3d2f-462e-87c7f408d273",
+      "testName": "LifeOS.Workers.Tests.LifeOsConnectionStringResolverTests.Require_throws_when_ConnectionStrings_LifeOs_is_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5464ccfc-2c57-44b2-0b44-35b35238ab59",
+      "testName": "LifeOS.Workers.Tests.LifeOsConnectionStringResolverTests.Require_throws_when_ConnectionStrings_LifeOs_is_empty",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "11c0a146-9982-9455-529d-749d1c9e7110",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceProblemDetails_ignores_unknown_properties",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6e9ae529-d4ab-8403-d04c-14e220c75270",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromPayload_accepts_numeric_strings",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1d9b3098-8830-999d-507b-82d35c30a062",
+      "testName": "LifeOS.Workers.Tests.HealthHeartbeatWorkerTests.Ready_writes_the_heartbeat_and_losing_readiness_withdraws_it",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "ce235723-a267-a575-dc93-0bd6f0bf4007",
+      "testName": "LifeOS.Workers.Tests.WorkersConnectionStringConfigurationTests.Tracked_base_Workers_LifeOs_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "dd8c8869-85be-6cd8-290b-414bda9e1e53",
+      "testName": "LifeOS.Workers.Tests.MoniqLedgerCapacityClientTests.Unauthorized_is_skipped_without_throwing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "58e19b76-6bf8-2da4-25d7-d7c8359ebafd",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromPayload_honors_camelCase_wire_names",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "815969c4-dbee-c455-0841-1737ab2773b3",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromSafeToSpendJson_reads_pascal_and_camel",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "7fdc6244-a81d-e313-88b2-63d79138e428",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceEntitlementsPayload_binds_provisioned_true",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e0986997-1c57-0d91-63d5-98bde5003264",
+      "testName": "LifeOS.Workers.Tests.WorkersConnectionStringConfigurationTests.Infrastructure_AddInfrastructure_source_must_not_embed_homelab_lan",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "4a96e429-d081-51b3-8531-46eee43b1751",
+      "testName": "LifeOS.Workers.Tests.LifeOsConnectionStringResolverTests.AddInfrastructure_source_must_not_contain_implicit_CHANGE_ME_fallback",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "6c2f81dd-dc3c-01ce-2f35-a7926a78a13f",
+      "testName": "LifeOS.Workers.Tests.LifeOsConnectionStringResolverTests.Require_throws_when_ConnectionStrings_LifeOs_is_whitespace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "e260f1d7-2a37-d3cb-e51c-b99b76cc5fd7",
+      "testName": "LifeOS.Workers.Tests.HttpClientExpectedErrorTests.Safe_to_spend_404_is_expected",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "5042e005-cdb6-de2b-0c21-857d8218c858",
+      "testName": "LifeOS.Workers.Tests.HealthHeartbeatWorkerTests.A_throwing_probe_is_not_ready",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "9cec5215-12a6-4275-2a0e-6bdecfc42bc5",
+      "testName": "LifeOS.Workers.Tests.LifeOsConnectionStringResolverTests.Api_and_Workers_share_AddInfrastructure_registration",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "302c772d-9e96-065d-8473-ef1819e8dc49",
+      "testName": "LifeOS.Workers.Tests.WorkersConnectionStringConfigurationTests.Development_Workers_LifeOs_defaults_to_empty_requiring_Local_or_env",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "1b080167-db1b-83ad-feff-f4619ffe3954",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceEntitlementsPayload_binds_pascalCase",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "10f96627-28da-4c34-f8d0-ccfeb8dbec67",
+      "testName": "LifeOS.Workers.Tests.CapacityScoreMapperTests.FromAmounts_computes_bill_pressure_and_budget_health",
+      "outcome": "Passed"
+    },
+    {
+      "check": "unit",
+      "testId": "8c253d63-bd02-7e54-0c3a-3a85fd387641",
+      "testName": "LifeOS.Workers.Tests.FinanceLedgerContractTests.FinanceProblemDetails_accepts_pascalCase_alias",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "2cdeebc4-13e3-13d3-54a1-3800a7cd80a1",
+      "testName": "LifeOS.Api.Tests.EvolutionBaseUrlConfigurationTests.Tracked_base_appsettings_must_not_embed_homelab_lan_ip",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "cdfcce19-055b-7728-0470-17597d3ccc62",
+      "testName": "LifeOS.Api.Tests.RouteTableTests.The_entitlement_read_route_is_still_registered",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "7930f98c-a572-9a09-03fc-984f9ebf11d5",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Workspace_header_without_jwt_is_rejected",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "0c574366-1932-4769-6afd-a8e8be3db626",
+      "testName": "LifeOS.Api.Tests.ApiConnectionStringConfigurationTests.Development_Api_LifeOs_defaults_to_empty_requiring_Local_or_env",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "69d6e95d-7921-6eb9-87b2-fea300b161c5",
+      "testName": "LifeOS.Api.Tests.EvolutionBaseUrlConfigurationTests.EvolutionOptions_default_BaseUrl_is_empty",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "e8751e2c-d066-e891-98c4-7952b09a0612",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.Outside_development_the_local_row_never_authorizes(environment: \"Homelab\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1caf015f-c16c-13ae-96a3-7643ab5bb174",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"es-MX\", expectedTitle: \"No autorizado\", expectedDetail: \"Inicia sesión para continuar.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "303c37aa-bef2-6cdb-2a83-29613a774a39",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Auth_paths_are_exempt_from_workspace_header",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "f773e6bf-cc29-444d-7de8-8f41f7ed8316",
+      "testName": "LifeOS.Api.Tests.ApiConnectionStringConfigurationTests.Tracked_Development_Api_LifeOs_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "beda433b-e08e-81e7-f3cd-08f2d03db957",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Public_invitation_paths_are_exempt_from_workspace_header",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "d9cea3bc-0072-de11-eaf7-41de619be334",
+      "testName": "LifeOS.Api.Tests.OtlpEndpointConfigurationTests.Local_example_must_not_embed_homelab_otlp_endpoint",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "766151e0-f48b-c951-04f1-d375d12ef693",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.Append_marks_secure_when_requested",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "0b897667-c61c-24db-446a-fbcc3e15feb0",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"55987654321\", expected: \"5555987654321\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "d1ab64cc-aded-7edb-03ed-01cf36b40016",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.Clear_expires_session_cookies",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "20b5bd3e-d0e3-c0f0-ee95-0175ac2d9498",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Missing_jwt_returns_401_problem_details",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "edf70792-0ebf-549a-1ad8-a77b12f72498",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"pt-BR\", expectedDetail: \"Não é possível alterar uma tarefa encerrada.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "cfb3e015-2aea-fcbc-ceb7-85f379ada478",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"11 3456-7890\", expected: \"551134567890\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "d8a078d4-9f1a-93e8-b30e-a1332d3c3c4e",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.ReadAccessToken_prefers_suite_then_legacy",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "698d00de-b04b-433a-c519-d8821693500d",
+      "testName": "LifeOS.Api.Tests.OtlpEndpointConfigurationTests.Tracked_Development_must_not_embed_homelab_otlp_endpoint",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1f2821d0-d56a-f532-1f4e-a715c28aa035",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Create_workspace_path_is_exempt_from_membership_header",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "5c8b0e65-536a-2938-e5fc-fdb9d7434fce",
+      "testName": "LifeOS.Api.Tests.RabbitMqConfigurationTests.Development_RabbitMQ_defaults_to_disabled_without_tracked_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "ca6f5ca3-62dd-12b9-c338-5f8778c239ea",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.NormalizeCookieDomain_rejects_localhost",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "0eba9187-b5ae-2388-13ff-0ae2505ee2a3",
+      "testName": "LifeOS.Api.Tests.OtlpEndpointConfigurationTests.Tracked_base_must_not_embed_homelab_otlp_endpoint",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "837c6df9-e97f-2d22-6fe6-9087acb54e3b",
+      "testName": "LifeOS.Api.Tests.RedisConfigurationTests.Tracked_base_Redis_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "970576e4-aabe-db20-a060-af671210667a",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"005511912345678\", expected: \"5511912345678\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "fe47b25b-23a5-ffbf-5b53-9546292745c5",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"es\", expectedTitle: \"No autorizado\", expectedDetail: \"Inicia sesión para continuar.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "4acc0599-6157-3a0e-941e-e6a914cf51d6",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"en\", expectedDetail: \"Cannot update a closed task.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1a834194-f2ad-3d1c-eddd-f5ce9c51af45",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.Append_sets_httpOnly_access_and_refresh_cookies",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "4545ffe1-339b-82fb-2f8b-7a8a882f35c0",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"+1 415 555 0123\", expected: \"14155550123\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "657b5cc8-2a06-0f49-c064-6978c2a3f153",
+      "testName": "LifeOS.Api.Tests.EvolutionBaseUrlConfigurationTests.SendOtp_fails_closed_when_BaseUrl_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "5dd053e8-693e-6ff6-0703-05bb4ad8b817",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Query_string_culture_wins_over_accept_language",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "bae2092c-fa39-69ee-0613-dfbcd4b9abee",
+      "testName": "LifeOS.Api.Tests.RedisConfigurationTests.Development_Redis_defaults_to_disabled_without_tracked_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "a578dd57-0a3e-562f-21f4-549bff931b22",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Resolve_workspace_falls_back_to_jwt_claim_when_header_missing",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1ec72eb4-d745-2a6e-f77c-7a2d56675cb8",
+      "testName": "LifeOS.Api.Tests.RabbitMqConfigurationTests.LifeOsRabbitMqOptions_code_default_Host_is_not_homelab_lan",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "4e984915-8d38-1f15-29bc-5b48f73cc7d8",
+      "testName": "LifeOS.Api.Tests.ClientErrorMiddlewareTests.Validation_failure_returns_400_problem_details",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "bc7b92ba-b5ef-a852-fd8c-5d1e58b77dce",
+      "testName": "LifeOS.Api.Tests.ApiConnectionStringConfigurationTests.Tracked_base_Api_LifeOs_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "3bfeb8a1-96fb-b833-e514-b3c3eb17de62",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"en-US\", expectedTitle: \"Unauthorized\", expectedDetail: \"Sign in to continue.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1e261515-c0f5-b802-74fb-028f1e6f9d9b",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.Identity_decides_even_when_the_local_row_is_still_active",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "a9c15a47-72a8-e1c2-8744-ad48b9ddc2ee",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Viewer_write_guard_blocks_mutating_methods",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "df5cfe8e-a90f-430b-eb83-cb3585ff8253",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.Outside_development_the_local_row_never_authorizes(environment: \"Production\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "31fe431b-836f-61c9-2053-71cfa659c32c",
+      "testName": "LifeOS.Api.Tests.ObjectStorageConfigurationTests.Tracked_settings_carry_no_provider_endpoint_or_credential_keys",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "ab6edf49-5882-b68d-d8f5-9f3db79e3e2b",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Resolve_workspace_prefers_header_over_jwt_claim",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "3b49feb2-91a0-2c7b-2e47-d6a7702bce60",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.ReadRefreshToken_prefers_body_then_cookie",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "81af22f2-9025-64b4-80b3-8254f13c3c6b",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.Outside_development_the_local_row_never_authorizes(environment: \"Staging\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "ce59db12-c1af-075f-101d-3f3961abe30e",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.An_unreachable_identity_refuses_rather_than_falling_back_to_the_local_row",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "150d1a45-5120-0514-d2a1-68331e610ec6",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"(11) 91234-5678\", expected: \"5511912345678\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1f68e6d9-b1d8-0766-a307-4d274cb36a61",
+      "testName": "LifeOS.Api.Tests.ObjectStorageConfigurationTests.ObjectStorageOptions_code_defaults_have_no_bucket_or_region_guess",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "8c9aac2c-5eca-7977-f991-40451d59606b",
+      "testName": "LifeOS.Api.Tests.RedisConfigurationTests.Local_example_Redis_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "5e2cfe69-c0c7-e787-a158-8e5587614a98",
+      "testName": "LifeOS.Api.Tests.ApiConnectionStringConfigurationTests.Api_source_tree_must_not_embed_homelab_lan_outside_tests",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "5c1a6b6f-4402-a2a6-31a8-d5b83932478c",
+      "testName": "LifeOS.Api.Tests.ClientErrorMiddlewareTests.Rejections_never_log_the_exception_text",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "9a500de8-cacd-f572-2e85-7257f49aa514",
+      "testName": "LifeOS.Api.Tests.RouteTableTests.No_route_serves_the_retired_finance_import",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "cc1bd325-5edc-7067-3efb-f9170d5090ec",
+      "testName": "LifeOS.Api.Tests.RedisConfigurationTests.Tracked_Development_Redis_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "40d098d4-0623-ab5b-f242-215e6384f152",
+      "testName": "LifeOS.Api.Tests.OtlpEndpointConfigurationTests.Development_OTLP_endpoint_defaults_to_empty",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "c70ebb83-1909-d7a1-4646-18fdf1ea036f",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.In_development_the_removed_event_ends_access_through_the_local_row",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "19b9b2b4-bd0d-6e45-d5bb-ca8c35abb3e7",
+      "testName": "LifeOS.Api.Tests.ClientErrorMiddlewareTests.Unexpected_failure_still_reaches_the_catch_all_handler_as_500",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1154177f-a639-4528-5c8d-e6efd12d90be",
+      "testName": "LifeOS.Api.Tests.WorkspaceMembershipFallbackTests.In_development_an_active_local_row_authorizes_when_the_identity_check_is_off",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "51a80fb9-2a05-88d7-4404-7af4446532f7",
+      "testName": "LifeOS.Api.Tests.RabbitMqConfigurationTests.Local_example_RabbitMQ_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "33107278-c06f-e107-04fe-91e366a39609",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"+55 11 91234-5678\", expected: \"5511912345678\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "68e3dc8b-8c75-7cb1-1eec-a75058c7ba40",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"es-ES\", expectedDetail: \"No se puede modificar una tarea cerrada.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "24652ac2-0af6-618d-49ae-5adc5a5f5ba3",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Domain_exception_detail_is_localized_and_title_stays_the_code(acceptLanguage: \"de-DE\", expectedDetail: \"Cannot update a closed task.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "385b2ad1-0830-8ad0-9438-09251925fcd9",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"fr-FR\", expectedTitle: \"Unauthorized\", expectedDetail: \"Sign in to continue.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "c410c3f2-6dba-9b29-4458-322892a88855",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Workspace_invitation_paths_still_require_auth",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "5e079035-5641-50c9-35f2-7d51d743ebae",
+      "testName": "LifeOS.Api.Tests.RouteTableTests.No_route_writes_the_finance_capacity_projection",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "4cc359b9-e145-bb54-b0b6-4c99d99f5866",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"5511912345678\", expected: \"5511912345678\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "13317f31-8cf3-8955-d779-00a55864fe8b",
+      "testName": "LifeOS.Api.Tests.RabbitMqConfigurationTests.Tracked_base_RabbitMQ_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "c102cf90-2acd-ad0c-6458-8e35ed7df0c0",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.Append_sets_parent_domain_when_configured",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "9b42cc8a-7a4a-5850-fee0-d54581ca1562",
+      "testName": "LifeOS.Api.Tests.WorkspaceAuthFilterTests.Create_workspace_without_jwt_is_rejected",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "7d1f3fab-9657-39e4-014c-d47d332d0138",
+      "testName": "LifeOS.Api.Tests.AuthCookieSessionTests.ReadRefreshToken_falls_back_to_legacy_lifeos_cookie",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "3a82b75a-0c5e-dc04-5489-d917c82159fd",
+      "testName": "LifeOS.Api.Tests.EvolutionBaseUrlConfigurationTests.Tracked_Evolution_BaseUrl_sources_must_not_embed_homelab_lan_ip",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "4e019dba-1e90-65cb-868d-f1e6fe951bb6",
+      "testName": "LifeOS.Api.Tests.ClientErrorMiddlewareTests.Domain_rule_violation_returns_422_and_is_not_an_error",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "2c130d4f-9bfe-6108-3db2-60ce59d6d5e9",
+      "testName": "LifeOS.Api.Tests.RouteTableTests.No_route_writes_the_entitlement_projection",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "2bf8dc79-b8b0-f291-3f66-42ebc8616781",
+      "testName": "LifeOS.Api.Tests.ObjectStorageConfigurationTests.Base_and_Development_ObjectStorage_default_to_disabled_without_bucket",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "a1030f7a-8289-aa75-d3b8-e87d954e159b",
+      "testName": "LifeOS.Api.Tests.ApiConnectionStringConfigurationTests.Local_example_Api_LifeOs_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "387f894e-8381-81f9-6758-78493bdedd9c",
+      "testName": "LifeOS.Api.Tests.ClientErrorMiddlewareTests.Validation_failure_is_not_logged_as_an_error",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "21dae4ef-4b52-d0ce-7410-82372298c96a",
+      "testName": "LifeOS.Api.Tests.ProblemDetailsLocalizationTests.Filter_problem_is_localized_from_accept_language_and_keeps_the_error_code(acceptLanguage: \"pt-BR\", expectedTitle: \"Não autorizado\", expectedDetail: \"Entre na sua conta para continuar.\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "a5b72275-d859-583d-12d0-b4e6060e4dd1",
+      "testName": "LifeOS.Api.Tests.RabbitMqConfigurationTests.Tracked_Development_RabbitMQ_must_not_embed_homelab_lan_host",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "08922f2d-4a7a-f81c-5ac8-69100730d633",
+      "testName": "LifeOS.Api.Tests.EvolutionPhoneNormalizationTests.Recipient_is_sent_as_e164_digits(stored: \"11912345678\", expected: \"5511912345678\")",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1345700d-7576-2e56-d688-aeadd2253374",
+      "testName": "LifeOS.Messaging.Tests.OutboxDispatcherClaimTests.A_failed_publish_keeps_its_backoff_and_is_not_reclaimed_early",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "6fb982fb-8b71-2943-5fbb-8113967fda55",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.An_explicit_application_name_is_kept",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "a03ced39-1a5a-071a-cfa3-1250b3f09f48",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_wolverine_store_budget_has_its_own_override",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "47c805ca-8096-02ac-37f4-bff02130985c",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Membership_change_is_never_applied_before_its_workspace_with_two_nodes",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "ace06a5a-066d-48b7-1358-39ee3bfcec01",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Consumes_raw_json_then_publishes_contracted_event_with_propagated_trace",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "dffa080c-849e-ead2-8013-fb15c418fe64",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_budget_can_be_overridden_within_bounds(configured: \"nope\", expected: 8)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "7961dca4-f07d-d08c-0e0b-d9e2b131810c",
+      "testName": "LifeOS.Messaging.Tests.ProductionConfigUseCaseTests.Use_case_runs_once_in_the_callers_scope_and_persists",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "e9bbce4a-37e1-8964-32dd-50eaef14df8e",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.Applies_the_budget_and_names_the_connections",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "5fbe5683-0fd6-882a-7d2b-06bfa67c8006",
+      "testName": "LifeOS.Messaging.Tests.CentralAuditForwardingTests.Audit_rows_wait_while_disabled_and_are_sent_raw_when_enabled",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "556f92c3-9fe0-7736-41c1-822f32c02501",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_wolverine_store_gets_its_own_name_and_budget(workersHost: False, name: \"lifeos-core-wolverine\", max: 5)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "1f603c5f-b124-d9de-75b2-96badc709657",
+      "testName": "LifeOS.Messaging.Tests.ProductionConfigUseCaseTests.Validation_failure_surfaces_once_without_retry",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "65b33d7c-7b4f-b9c7-af47-2a0a01ac371a",
+      "testName": "LifeOS.Messaging.Tests.PythonInteropTests.Python_pika_publisher_is_consumed_by_the_wolverine_listener",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "3aaac5c6-8b47-5822-f179-5123aa70ed85",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_budget_can_be_overridden_within_bounds(configured: \"3\", expected: 3)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "67b5e5fb-588f-e4d9-ef88-09f8a466ec58",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Messages_survive_a_process_restart_and_are_applied_once",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "7aeeb603-082a-af7f-8349-a619191fb7f6",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Failing_handler_is_retried_then_dead_lettered",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "e72b226d-798c-270b-34e0-a1e3d2894d55",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Duplicate_delivery_applies_the_effect_once",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "f6774325-bbee-8666-cf81-3b58445bdda5",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_wolverine_store_gets_its_own_name_and_budget(workersHost: True, name: \"lifeos-workers-wolverine\", max: 3)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "0f4a126c-6ae6-96d7-eefc-2846178548d6",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_budget_can_be_overridden_within_bounds(configured: \"0\", expected: 8)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "3c54ebc0-f2ec-5bd6-e93e-3e6d58f6ddde",
+      "testName": "LifeOS.Messaging.Tests.PostgresPoolBudgetTests.The_budget_can_be_overridden_within_bounds(configured: \"50\", expected: 20)",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "71f09d8b-d422-9878-0c64-fd5649f28481",
+      "testName": "LifeOS.Messaging.Tests.OutboxDispatcherClaimTests.Claimed_rows_are_skipped_without_blocking_and_redelivered_after_a_crash",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "cccc255f-6d98-df74-c083-89a7f343af8e",
+      "testName": "LifeOS.Messaging.Tests.OutboxDispatcherClaimTests.Concurrent_dispatchers_publish_every_row_exactly_once",
+      "outcome": "Passed"
+    },
+    {
+      "check": "integration",
+      "testId": "e18d5b89-ba3f-fd9f-d2c3-79669cf2dabc",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Rolled_back_handler_writes_no_row_and_publishes_nothing",
+      "outcome": "Passed"
+    }
+  ],
+  "excludedChecks": []
+}

@@ -1,0 +1,1440 @@
+{
+  "cohort": "Reviewed local consumer findings; unique run/report hashes. Historical gates are not rewritten.",
+  "findings": [
+    {
+      "id": "AUD-RC-01",
+      "repository": "epilogik-audit",
+      "runId": "17fcbe14-8278-49b1-928d-8a734c55cd42",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "5d9c24e5ab78644a03bc44a129f30f60a0220e41822a45830c7237ccddb4b456",
+      "check": "unit",
+      "category": 5,
+      "eqesRelated": false,
+      "severity": "high",
+      "owner": "Audit PostgreSQL test fixture maintainers",
+      "diagnosis": "The Testcontainers ResourceReaper static initializer timed out in its image-name regular expression. The PostgreSQL fixture failed to initialize; the affected test assertions did not run. Docker API preflight and solution build succeeded. The cause of the regex timeout is not established.",
+      "remediation": "Repeat on an unloaded isolated Linux host; if reproducible, inspect the pinned Testcontainers image parser/library. Do not waive the failed cases or disable the resource reaper.",
+      "testFile": "tests/Epilogik.Audit.Tests/PostgresFixture.cs",
+      "testLine": 14,
+      "passed": 17,
+      "failedCaseCount": 53,
+      "cases": [
+        {
+          "id": "1e1e5a3b-e898-1122-b061-ea9a5dce2858",
+          "name": "Epilogik.Audit.Tests.QueryTests.Invalid_requests_are_refused(ws: \"ws\", size: 0, cursor: null, expected: \"pageSize\")"
+        },
+        {
+          "id": "0f106ad1-e15b-4af5-671a-6131cd06087a",
+          "name": "Epilogik.Audit.Tests.ApiTests.An_authorized_user_sees_only_their_workspace"
+        },
+        {
+          "id": "364f1a94-4ce9-ca49-bca8-949f82cb92ab",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Concurrent_redeliveries_store_exactly_one_row"
+        },
+        {
+          "id": "1c24fb04-70d7-6a63-373b-47c9ce7597c2",
+          "name": "Epilogik.Audit.Tests.QueryTests.Keyset_pages_cover_every_event_once_in_descending_order"
+        },
+        {
+          "id": "55d32060-91e6-6259-d0a6-5b38ac4556a2",
+          "name": "Epilogik.Audit.Tests.ApiTests.Invalid_queries_get_400(extra: \"\")"
+        },
+        {
+          "id": "f8d70047-912f-30db-cd7e-47a68a22090b",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Stored_events_cannot_be_modified_even_by_the_owner(sql: \"UPDATE audit.audit_events SET action = 'x'\")"
+        },
+        {
+          "id": "42b2604e-24f9-153d-a56f-6a371cd0118d",
+          "name": "Epilogik.Audit.Tests.QueryTests.Invalid_requests_are_refused(ws: \"ws\", size: 10, cursor: \"!!\", expected: \"cursor\")"
+        },
+        {
+          "id": "0edaedb5-4c80-146b-2f9d-ca8a7ee8deee",
+          "name": "Epilogik.Audit.Tests.SenderValidationIngestTests.Observe_stores_a_mismatched_event_and_only_reports_it"
+        },
+        {
+          "id": "52073efa-983a-39b9-9740-72e4c39c4d51",
+          "name": "Epilogik.Audit.Tests.ApiTests.There_is_no_http_ingestion(route: \"/internal/v1/audit/events\")"
+        },
+        {
+          "id": "edc166c1-0575-dba1-a240-899af0745c7b",
+          "name": "Epilogik.Audit.Tests.RabbitMqIngestTests.Published_events_are_stored_once_and_survive_a_consumer_outage"
+        },
+        {
+          "id": "69da7fac-bf24-a018-8966-3c0262da17a3",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.An_event_is_stored_once_and_a_redelivery_is_a_duplicate"
+        },
+        {
+          "id": "4614ca78-ace9-36d6-529c-1dc7ef19d772",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_ingest_role_can_only_insert(sql: \"SELECT * FROM audit.drop_partitions_before('2000-0\"···)"
+        },
+        {
+          "id": "f54fc02f-440a-9dab-1f7b-ecd2e4f4b0ba",
+          "name": "Epilogik.Audit.Tests.ApiTests.The_internal_endpoint_requires_the_service_key"
+        },
+        {
+          "id": "9ffdd88d-3027-1bc8-3741-64178c27ef9f",
+          "name": "Epilogik.Audit.Tests.RetentionTests.Dry_run_reports_old_partitions_drops_nothing_and_is_recorded_then_destructive_drops_them"
+        },
+        {
+          "id": "a86cd4ba-b9d5-da5c-0e25-3e31b74e5180",
+          "name": "Epilogik.Audit.Tests.QueryTests.Invalid_requests_are_refused(ws: \"ws\", size: 201, cursor: null, expected: \"pageSize\")"
+        },
+        {
+          "id": "b40d660d-4114-046e-5251-48743672e24b",
+          "name": "Epilogik.Audit.Tests.ApiTests.Invalid_queries_get_400(extra: \"&pageSize=500\")"
+        },
+        {
+          "id": "67526623-b4eb-ef06-674c-07dbb75319c9",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_query_role_is_read_only(sql: \"CREATE TABLE audit.evil (id int)\")"
+        },
+        {
+          "id": "2654b9cb-7a7f-cc0a-5839-b8e99b463b7f",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Current_month_events_land_in_a_monthly_partition_not_the_default"
+        },
+        {
+          "id": "35eb628b-d9bd-db17-4250-5a85975a70cd",
+          "name": "Epilogik.Audit.Tests.ApiTests.Invalid_queries_get_400(extra: \"&outcome=Exploded\")"
+        },
+        {
+          "id": "ea17c498-be17-adad-f279-424281f8915d",
+          "name": "Epilogik.Audit.Tests.SenderValidationIngestTests.Enforce_dead_letters_a_source_the_producer_may_not_claim"
+        },
+        {
+          "id": "b165e759-6c92-3e48-fc42-b15184e9e9d8",
+          "name": "Epilogik.Audit.Tests.QueryTests.A_numeric_outcome_is_refused"
+        },
+        {
+          "id": "f3b8e542-62eb-4611-99c4-dfa6eae786ad",
+          "name": "Epilogik.Audit.Tests.ApiTests.There_is_no_http_ingestion(route: \"/api/v1/audit/events\")"
+        },
+        {
+          "id": "8f4dd1b2-b94f-16d2-7142-8938cc759c7a",
+          "name": "Epilogik.Audit.Tests.SenderValidationIngestTests.Enforce_dead_letters_a_delivery_without_user_id_even_with_a_spoofed_header"
+        },
+        {
+          "id": "aebb330f-8b52-af3c-52b4-19038162de3b",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_ingest_role_can_only_insert(sql: \"ALTER TABLE audit.audit_events DISABLE TRIGGER ALL\")"
+        },
+        {
+          "id": "b2b8dd17-7c36-e44b-9869-d06c85ec1b70",
+          "name": "Epilogik.Audit.Tests.RetentionTests.Retention_is_off_by_default"
+        },
+        {
+          "id": "0bd54c8a-09b3-ba6d-d3b4-bb9a9ba07005",
+          "name": "Epilogik.Audit.Tests.RabbitMqIngestTests.Raw_json_from_an_outbox_publisher_is_stored(withType: True)"
+        },
+        {
+          "id": "15f4f452-babf-4649-4e50-04d37afed1ec",
+          "name": "Epilogik.Audit.Tests.ApiTests.Anonymous_callers_get_401"
+        },
+        {
+          "id": "e1c2f76a-3df7-f505-0f41-b96c52b33357",
+          "name": "Epilogik.Audit.Tests.ApiTests.Invalid_queries_get_400(extra: \"&from=2020-01-01T00:00:00Z&to=2026-01-01T00:00:00Z\")"
+        },
+        {
+          "id": "e1b8f57b-c68a-a7d3-4ade-002d48d714a2",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_query_role_is_read_only(sql: \"DELETE FROM audit.audit_events\")"
+        },
+        {
+          "id": "fd8e6143-3435-0fea-65c8-d6619d7173d0",
+          "name": "Epilogik.Audit.Tests.QueryTests.The_date_range_is_half_open_and_respected"
+        },
+        {
+          "id": "0b50eddb-ef36-c7f7-c712-2d746037d344",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Stored_events_cannot_be_modified_even_by_the_owner(sql: \"TRUNCATE audit.audit_events\")"
+        },
+        {
+          "id": "d0c68b29-b568-a53f-ac27-ea02d9a0f1a0",
+          "name": "Epilogik.Audit.Tests.QueryTests.A_workspace_query_never_returns_another_workspace"
+        },
+        {
+          "id": "8c6b805d-56ad-b64f-476c-539d67389289",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_ingest_role_can_only_insert(sql: \"UPDATE audit.audit_events SET action = 'x'\")"
+        },
+        {
+          "id": "9d4b9df2-872e-69b4-4a76-7cae60db8d9d",
+          "name": "Epilogik.Audit.Tests.QueryTests.Invalid_requests_are_refused(ws: null, size: 50, cursor: null, expected: \"workspaceId is required.\")"
+        },
+        {
+          "id": "11937f54-8cc4-0f25-87ec-a6c7a21ab279",
+          "name": "Epilogik.Audit.Tests.SenderValidationIngestTests.The_broker_refuses_a_user_id_that_is_not_the_connection_user"
+        },
+        {
+          "id": "1ad598b6-9e54-ace7-12ac-99341dee9bca",
+          "name": "Epilogik.Audit.Tests.SenderValidationIngestTests.Enforce_stores_an_event_from_the_authenticated_allowed_producer_once"
+        },
+        {
+          "id": "af8caa95-9a1e-0cf2-14ea-9dedad06c9dd",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Stored_events_cannot_be_modified_even_by_the_owner(sql: \"DELETE FROM audit.audit_events\")"
+        },
+        {
+          "id": "7029d93f-78cc-2927-1a89-109feca397f6",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_ingest_role_can_only_insert(sql: \"DELETE FROM audit.audit_events\")"
+        },
+        {
+          "id": "120c6702-6051-e69d-5093-4810906672a5",
+          "name": "Epilogik.Audit.Tests.ApiTests.A_user_token_cannot_use_the_internal_endpoint"
+        },
+        {
+          "id": "18e651dc-b991-0e61-e371-40d18ee916e7",
+          "name": "Epilogik.Audit.Tests.ApiTests.Liveness_and_readiness_answer"
+        },
+        {
+          "id": "790f0242-bffe-0136-628b-2831033b0e12",
+          "name": "Epilogik.Audit.Tests.ApiTests.Another_workspace_is_forbidden_and_indistinguishable_from_a_missing_one"
+        },
+        {
+          "id": "148b8c7c-6eb9-4877-1e39-6598e77d4b26",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Stored_events_cannot_be_modified_even_by_the_owner(sql: \"UPDATE audit.audit_event_ids SET occurred_at = now\"···)"
+        },
+        {
+          "id": "c15f0e04-37dd-e83d-ddfa-c706fd8fabae",
+          "name": "Epilogik.Audit.Tests.QueryTests.Filters_narrow_by_service_resource_actor_outcome_and_correlation"
+        },
+        {
+          "id": "beaf1c17-3acf-012a-9339-12d577e94a92",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_query_role_is_read_only(sql: \"INSERT INTO audit.audit_event_ids VALUES (gen_rand\"···)"
+        },
+        {
+          "id": "105c9d3f-8379-9acb-992c-6f84b8196481",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.An_invalid_event_is_rejected_and_nothing_is_stored"
+        },
+        {
+          "id": "d0e8ee3f-1cd7-401a-8671-9074866611ba",
+          "name": "Epilogik.Audit.Tests.RabbitMqIngestTests.Raw_json_from_an_outbox_publisher_is_stored(withType: False)"
+        },
+        {
+          "id": "cfc00d2e-bcdf-2527-0549-22dd7422afa9",
+          "name": "Epilogik.Audit.Tests.QueryTests.A_range_longer_than_366_days_is_refused"
+        },
+        {
+          "id": "6b6385db-e3f4-5789-059d-b6b7133edc17",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_ingest_role_can_only_insert(sql: \"SELECT count(*) FROM audit.audit_events\")"
+        },
+        {
+          "id": "49ee2414-2b37-64b3-dae6-ba4dd16c7014",
+          "name": "Epilogik.Audit.Tests.RetentionTests.Retention_refuses_a_cutoff_that_would_drop_recent_months"
+        },
+        {
+          "id": "2c45115d-3b74-e5b3-a4e6-3eef00a054c8",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.Stored_events_cannot_be_modified_even_by_the_owner(sql: \"DELETE FROM audit.audit_event_ids\")"
+        },
+        {
+          "id": "4c913726-27fd-5b50-021d-d654bd75c28f",
+          "name": "Epilogik.Audit.Tests.RetentionTests.The_cutoff_never_keeps_less_than_one_month"
+        },
+        {
+          "id": "181e7c7d-9217-0876-fe89-f436fa5ee423",
+          "name": "Epilogik.Audit.Tests.RabbitMqIngestTests.An_invalid_event_is_dead_lettered_not_stored"
+        },
+        {
+          "id": "eba02917-98b5-db66-0714-90c58a1659b6",
+          "name": "Epilogik.Audit.Tests.IngestAndStorageTests.The_ingest_role_can_only_insert(sql: \"CREATE TABLE audit.evil (id int)\")"
+        }
+      ],
+      "message": "System.TypeInitializationException : The type initializer for 'DotNet.Testcontainers.Configurations.TestcontainersSettings' threw an exception.\n---- System.TypeInitializationException : The type initializer for 'DotNet.Testcontainers.Containers.ResourceReaper' threw an exception.\n-------- System.Text.RegularExpressions.RegexMatchTimeoutException : The Regex engine has timed out while trying to match a pattern to an input string. This can occur for many reasons, including very large inputs or excessive backtracking caused by nested quantifiers, back-references and other factors.",
+      "stack": [
+        "Testcontainers.Images.MatchImage.Match",
+        "Testcontainers.Containers.ResourceReaper..cctor",
+        "Epilogik.Audit.Tests.PostgresFixture..ctor"
+      ],
+      "evidence": "platform/epilogik-audit/qe-results/logs/17fcbe14-8278-49b1-928d-8a734c55cd42/unit.log",
+      "evidenceSha256": "de24cdaecf28c7ea860975c36c6f1f13a508c041a098ddbb9cb9205f696491f0"
+    },
+    {
+      "id": "AI-RC-01",
+      "repository": "epilogik-ai",
+      "runId": "9af7492e-f8d8-4962-9acf-2692886dbf05",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "01ce7fcc1763945d1bcd42910617ad181e08b7f1c52e916795749b7815f75f55",
+      "check": "typecheck",
+      "category": 5,
+      "eqesRelated": false,
+      "severity": "medium",
+      "owner": "AI commerce policy test maintainers",
+      "diagnosis": "Pyright ran successfully as a checker and found two diagnostics on one dictionary update in the commerce test helper. The inferred default-value type is narrower than its object-valued overrides. This is not a missing Python executable.",
+      "remediation": "Type the test helper's overrides to match the policy fields, retain the runtime assertions, and rerun Pyright and the fixture tests.",
+      "testFile": "tests/unit/test_commerce_ai_policy.py",
+      "testLine": 53,
+      "testName": "_policy (fixture helper, not an executed test)",
+      "cases": [
+        {
+          "rule": "reportCallIssue",
+          "message": "No overloads for \"update\" match the provided arguments"
+        },
+        {
+          "rule": "reportArgumentType",
+          "message": "Argument of type \"dict[str, object]\" cannot be assigned to parameter \"m\" of type \"Iterable[tuple[str, int | str | None]]\" in function \"update\"\n  \"dict[str, object]\" is not assignable to \"Iterable[tuple[str, int | str | None]]\"\n    Type parameter \"_T_co@Iterable\" is covariant, but \"str\" is not a subtype of \"tuple[str, int | str | None]\"\n      \"str\" is not assignable to \"tuple[str, int | str | None]\""
+        }
+      ],
+      "stack": null,
+      "evidence": "products/ai/epilogik-ai/qe-results/logs/9af7492e-f8d8-4962-9acf-2692886dbf05/typecheck-hLwHuS/pyright.json",
+      "evidenceSha256": "9ab3c203216dc375f536ca3ec163f0c49b2907ae7bf550a55ab63548873de389"
+    },
+    {
+      "id": "AI-RC-02",
+      "repository": "epilogik-ai",
+      "runId": "9af7492e-f8d8-4962-9acf-2692886dbf05",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "01ce7fcc1763945d1bcd42910617ad181e08b7f1c52e916795749b7815f75f55",
+      "check": "unit",
+      "category": 5,
+      "eqesRelated": true,
+      "severity": "high",
+      "owner": "AI cross-language contract fixtures / EQES Python launcher",
+      "diagnosis": "Pytest collection failed before Tier 1 assertions: indexing parents[2] from the shallow /workspace mount raised IndexError. Testcontainers and gateway credentials are not involved.",
+      "remediation": "Keep the shallow standalone fixture portable (local AI commit 06ba968). Preserve the real suite layout and read-only sibling source when available. Run both the contract fixture and the complete selected suite.",
+      "testFile": "tests/contract/test_security_context_wire.py",
+      "testLine": 36,
+      "testName": "module collection",
+      "message": "IndexError: 2",
+      "stack": [
+        "REPO_ROOT.parents[2]",
+        "pathlib._PathParents.__getitem__"
+      ],
+      "evidence": "products/ai/epilogik-ai/qe-results/logs/9af7492e-f8d8-4962-9acf-2692886dbf05/unit.log",
+      "evidenceSha256": "581a39da026b4220a5d1839d9c7874c95e838ae0c53463e2329d25a15f1fa00a"
+    },
+    {
+      "id": "AUD-RC-02",
+      "repository": "epilogik-audit",
+      "runId": "def5ff13-c494-405c-8adc-c5a9b2823316",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "714189f1cb24f8eff27fbb63894c97de5a776926d25fda56eca0f2160e64d900",
+      "check": "build",
+      "category": 7,
+      "eqesRelated": false,
+      "severity": "high",
+      "owner": "Private NuGet feed / local certification harness",
+      "diagnosis": "The standalone isolated checkout selected private packages instead of suite project references. NuGet rejected the feed certificate chain; product tests did not execute.",
+      "remediation": "Use the normal sibling source layout for suite regression. The separate clean private-package restore still requires trusted TLS and a package-read credential.",
+      "evidence": "platform/epilogik-audit/qe-results/logs/def5ff13-c494-405c-8adc-c5a9b2823316/build.log",
+      "evidenceSha256": "839c6b433e39cf962639ad2d2cd0ee3d3ed586273aa49c13885297a560e8f96e",
+      "testName": null
+    },
+    {
+      "id": "life-os-core-fbb26da9-477b-4e16-9767-30e0bba8b34d-unit-fixture",
+      "repository": "life-os-core",
+      "runId": "fbb26da9-477b-4e16-9767-30e0bba8b34d",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "c6d45d2970554a9216873746d4d3e64b03d9aa5b7846c12a1f5be68217431236",
+      "check": "unit",
+      "required": true,
+      "category": 5,
+      "eqesRelated": false,
+      "severity": "high",
+      "owner": "LifeOS relational test database fixture",
+      "diagnosis": "Npgsql timed out opening the application test template database during fixture migration. The shared lazy initializer raised that exception in subsequent tests; product assertions did not run for these cases. The underlying connection timeout is not attributed to product behavior.",
+      "testFile": "tests/LifeOS.Application.Tests/LifeOsTestDatabase.cs",
+      "stack": [
+        "NpgsqlConnector.ConnectAsync",
+        "GetAppliedMigrationsAsync",
+        "LifeOsTestDatabase.InitializeAsync"
+      ],
+      "remediation": "Repeat against a disposable known-reachable PostgreSQL instance; retain all relational assertions.",
+      "evidence": "products/lifeos/life-os-core/qe-results/logs/fbb26da9-477b-4e16-9767-30e0bba8b34d/unit.log",
+      "evidenceSha256": "2db6bd60d1a0dd3bde90d5a5d3697c16fdb7fc344b110d8e1e42196ae8d66a01",
+      "failedCaseCount": 82,
+      "cases": [
+        {
+          "id": "9fa57680-ee92-dd6b-41b6-dcfdb1489d33",
+          "name": "LifeOS.Application.Tests.GenerateWeeklyReviewHandlerTests.GenerateWeekly_projects_missing_workspace_then_creates_review",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "64915467-4f26-9087-749c-63ba0c30a4f6",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.StartTask_rejects_completed_task",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "2e76b23b-249a-bb85-96ec-a72a761d47ef",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.CreateHabit_runs_validator_then_writes_row_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "88bb5845-9d1a-5b9f-2c3b-1aa272760a00",
+          "name": "LifeOS.Application.Tests.PhaseICrossFeatureTests.List_by_linked_savings_goal_returns_matching_impacts",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "5a2f88f7-e02f-c34a-c9cb-beee772d3f4a",
+          "name": "LifeOS.Application.Tests.UpsertEngagementStateHandlerTests.Upsert_fails_clearly_when_workspace_and_actor_missing",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "e39cad93-ad47-534f-74e7-e71faeb6ad02",
+          "name": "LifeOS.Application.Tests.ApplyIntentPlanHandlerTests.ApplyIntentPlan_with_project_and_tasks_persists_without_concurrency_error",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "f4ec54b1-ffbc-89a6-64a8-eb47b3fa9e35",
+          "name": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Equivalent_capacity_with_new_message_skips_save_and_recovery",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "da7a07bf-8b41-7cff-9177-b71e79bb935b",
+          "name": "LifeOS.Application.Tests.CreateTaskParentValidationTests.CreateTask_with_missing_parent_fails",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "e8557a61-00d3-3a20-ca6e-2a18a0ae5638",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Membership_removed_deactivates_local_row",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "54afeb63-be2f-eb3a-bac5-46be9cf1354e",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.UpdateTask_keeps_workspace_isolation_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "e8b4ea52-21ac-e4bd-5876-f9520ff7ded2",
+          "name": "LifeOS.Application.Tests.WolverineWriteDispatchTests.InvokeAsync_creates_task_through_wolverine_handlers",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "68b12854-7223-01d7-990b-169b18ea31cb",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Membership_member_preserves_local_viewer_overlay",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "20a6905e-4ff7-bfb5-433b-967f40555002",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.ReorderTasks_assigns_sort_order_by_id_list",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "f9fa1257-5972-931b-5395-4c467a7f7c64",
+          "name": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.New_source_message_updates_capacity_and_evaluates_recovery",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "62fb43c6-4f02-7147-b4d7-51b2957501e7",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.CompleteTask_with_daily_recurrence_spawns_next_occurrence",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "47d11e9a-7431-ce31-b1e4-a7343ff6f717",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.DeleteTask_soft_deletes_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "ea508034-cf9e-6ccb-991e-5fdd3c556a68",
+          "name": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Concurrent_style_updates_last_writer_wins_without_concurrency_exception",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "a122493e-1f2f-4ff6-a2f7-ba868303d15f",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Membership_before_workspace_is_not_projected",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "73550209-472e-d9b9-eea1-b9da5f8deff5",
+          "name": "LifeOS.Application.Tests.PageTasksHandlerTests.Filters_by_project_and_priority_before_paging",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "809fdadd-39ef-83ed-517c-f0fbff944ca2",
+          "name": "LifeOS.Application.Tests.ApplyIntentPlanHandlerTests.ApplyIntentPlan_sets_next_action_after_initial_insert",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "4fc086df-01d0-a475-532d-d2bfe77d9bfd",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.CompleteTask_without_recurrence_does_not_spawn_next_occurrence",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "0bdfdab0-813b-8238-316c-1386deab7d66",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Updated_refreshes_existing_workspace",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "87b55dd3-a17f-0549-b51c-bc5a855f0fba",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.StartTask_sets_in_progress",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "6544cd7a-8c50-68db-1c3c-d44188acb84f",
+          "name": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Verify_rejects_invalid_code",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "e4549d29-41a0-a764-c1cf-aa4fc3effcef",
+          "name": "LifeOS.Application.Tests.GenerateDailyPlanHandlerTests.GenerateDaily_enqueues_no_outbox_message",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "fb6214d0-d59e-af32-3ed7-6047696244d8",
+          "name": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Cannot_link_number_already_bound_to_another_user",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "3744cd87-ce68-3c05-b23d-7826f4a99d2a",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.DeleteHabit_soft_deletes_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "05a8ccd9-24c0-769a-c79b-06810382c378",
+          "name": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Create_skips_insert_when_workspace_and_user_missing",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "c1fe7b91-6d4b-7e19-0df0-6f7b286571a2",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.ListTasks_filters_by_status_priority_and_due_bucket",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "3c478ddf-ff06-c32c-1162-2f4fa5156d4c",
+          "name": "LifeOS.Application.Tests.ApplyIntentPlanHandlerTests.UpdateEntity_on_added_project_keeps_added_and_saves",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "52aef911-9134-4d23-eba9-39cfb3cf3725",
+          "name": "LifeOS.Application.Tests.UpdateMyProfileHandlerTests.Patch_projects_identity_profile_and_does_not_mutate_core_when_identity_fails",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "872106ed-707e-83a9-00b5-368b3be9d980",
+          "name": "LifeOS.Application.Tests.WolverineWriteDispatchTests.InvokeAsync_creates_habit_through_wolverine_handlers",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "b83222d6-d8c0-ea69-3596-e7eb1fffcaaf",
+          "name": "LifeOS.Application.Tests.PageTasksHandlerTests.Pages_filters_and_sorts_with_a_total",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "8aa017cb-e9a1-3e34-2c42-1d2962212820",
+          "name": "LifeOS.Application.Tests.WolverineReadHandlerTests.Wolverine_habit_list_returns_only_active_habits_in_requested_workspace",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "8904e64e-dd46-786e-431c-0c9a68555a79",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.StopTask_returns_to_next",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "d863e8a0-ab6b-f613-4ea2-c2a2f225542a",
+          "name": "LifeOS.Application.Tests.WolverineCallerScopeTests.A_worker_dispatching_during_startup_uses_its_own_scope",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "937d8187-ae25-d6c9-8872-898c2ddb452b",
+          "name": "LifeOS.Application.Tests.ListMembersHandlerTests.Wolverine_handler_rejects_actor_without_active_workspace_membership",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "9880366a-6ac2-1842-1173-116a5d630b5b",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.UpdateHabit_keeps_workspace_isolation_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "6cedcb82-84b8-e73b-273d-062928060a29",
+          "name": "LifeOS.Application.Tests.PhaseICrossFeatureTests.Project_complete_succeeds_when_income_suggest_throws",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "34fec13c-8c62-d49f-1fbf-8c5cfb149d29",
+          "name": "LifeOS.Application.Tests.CreateTaskConcurrencyTests.Parallel_creates_on_one_project_all_succeed_exactly_once_and_set_a_single_next_action",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "f3e7138e-347e-9945-84f4-29ed9dd9f978",
+          "name": "LifeOS.Application.Tests.AcceptInvitationHandlerTests.Accept_does_not_commit_local_membership_when_identity_fails",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "290b3b7a-914f-dc15-e865-767000e3ba3a",
+          "name": "LifeOS.Application.Tests.CreateTaskParentValidationTests.CreateTask_with_valid_parent_succeeds",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "d3149d2c-7335-774d-af18-80d2857152bf",
+          "name": "LifeOS.Application.Tests.PhaseICrossFeatureTests.Evaluate_health_adds_money_pressure_hypothesis_when_bill_pressure_high",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "98ddddcc-7344-ac00-30af-52e18cb2c84d",
+          "name": "LifeOS.Application.Tests.WolverineInlineRetryTests.Probe_detects_inline_retries_when_a_global_retry_rule_exists",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "8ba3e0dd-e21d-41ce-d3af-5ae4bd732fb7",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.RescheduleTask_runs_validator_then_persists_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "f6f1fdb9-596b-2f67-5b26-18ec2220e42c",
+          "name": "LifeOS.Application.Tests.IntegrationConnectionCredentialHardeningTests.UpsertConnection_protects_token_before_persisting",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "48e9f6ac-cf3b-ab4e-8831-88e7e30e6aea",
+          "name": "LifeOS.Application.Tests.DeleteWorkspaceHandlerTests.Delete_does_not_touch_local_workspace_when_identity_fails",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "e40dedee-a368-131e-76f7-c1b79f036deb",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.LogHabit_persists_log_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "a02989bb-f321-cf8c-d5fc-46607762c343",
+          "name": "LifeOS.Application.Tests.GenerateWeeklyReviewHandlerTests.GenerateWeekly_fails_clearly_when_workspace_and_user_missing",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "18b09395-fa91-9902-c5de-3a7dad7592a1",
+          "name": "LifeOS.Application.Tests.PhaseICrossFeatureTests.Project_complete_suggests_income_when_impact_and_finance_enabled",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "212385dd-64f3-6c58-8d82-8259f6192c53",
+          "name": "LifeOS.Application.Tests.CreateInvitationHandlerTests.Create_does_not_persist_when_identity_fails",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "755c5f52-6c83-7ae3-d66a-4b18dbb67075",
+          "name": "LifeOS.Application.Tests.WolverineCallerScopeTests.Parallel_callers_in_different_workspaces_each_keep_their_own_unit_of_work",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "1522eb3c-f928-c04a-b768-796e851028a6",
+          "name": "LifeOS.Application.Tests.GenerateDailyPlanHandlerTests.GenerateDaily_projects_missing_workspace_then_creates_review",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "95781243-b81b-da75-0bc1-40dc244b0b7a",
+          "name": "LifeOS.Application.Tests.UpsertEngagementStateHandlerTests.Upsert_projects_missing_workspace_then_saves_state",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "4e54bb7a-61f4-5884-6533-29f0d05e3ab9",
+          "name": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Duplicate_source_message_skips_save_and_recovery",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "158cbc9e-814e-d9b7-a10f-ac79e720c43a",
+          "name": "LifeOS.Application.Tests.CreateTaskConcurrencyTests.First_task_becomes_next_action_and_later_tasks_keep_it",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "2aa2f3f8-953f-26bd-6967-fa355c88abfa",
+          "name": "LifeOS.Application.Tests.DeleteWorkspaceHandlerTests.Delete_calls_identity_then_soft_deletes_local_projection",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "8203e1dc-e183-7d65-18cc-dd469f6dc54d",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Created_inserts_workspace_owner_and_core_outbox",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "e256f189-32b2-26de-2705-c29a5efba977",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.CreateTask_validation_failure_thows_fluent_validation_exception",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "926f3633-3b56-3503-00d1-2db623eb9c01",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Deleted_soft_deletes_local_workspace_and_memberships",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "6fd86100-c339-31d1-d5d1-ae89d4552029",
+          "name": "LifeOS.Application.Tests.WolverineCallerScopeTests.InvokeAsync_runs_the_use_case_in_the_callers_scope",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "797f1aa8-04bc-093f-c975-519f9da07e9f",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.CreateTask_runs_validator_then_writes_row_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "d42bc7c5-fc5e-d158-d48a-243342fa5f1e",
+          "name": "LifeOS.Application.Tests.IdentityWorkspaceProjectionTests.Created_is_idempotent_and_refreshes_name",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "f9f9f164-ad39-95cd-557e-6e96e9134ae6",
+          "name": "LifeOS.Application.Tests.WolverineCallerScopeTests.A_use_case_joins_the_callers_transaction_and_rolls_back_with_it",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "514a11e4-6e15-7352-f605-a287b863554b",
+          "name": "LifeOS.Application.Tests.WolverineCallerScopeTests.A_worker_registered_before_messaging_fails_loudly_instead_of_dispatching",
+          "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(Wolverine.WolverineHasNotStartedException)\nActual:   typeof(Npgsql.NpgsqlException)\n---- Npgsql.NpgsqlException : The operation has timed out\n-------- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "9678f58d-0776-7ac7-c8db-32e51d44af5b",
+          "name": "LifeOS.Application.Tests.CreateTaskParentValidationTests.CreateTask_with_cross_workspace_parent_fails",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "8699936d-13c2-61ba-2606-6df9f4e00f00",
+          "name": "LifeOS.Application.Tests.WolverineWriteHandlerTests.ReorderTasks_assigns_sort_order_via_wolverine_handler",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "9f996c4a-2133-3bd1-f7cb-b597fafde4f1",
+          "name": "LifeOS.Application.Tests.UpsertFinanceCapacityHandlerTests.Create_projects_missing_workspace_when_user_present",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "5e118ced-b6bb-d3ca-f256-a018b2e2e4ad",
+          "name": "LifeOS.Application.Tests.CreateInvitationHandlerTests.Create_calls_identity_and_does_not_persist_core_invitation",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "79b87c2c-4d0e-c897-c307-27df2943bdaa",
+          "name": "LifeOS.Application.Tests.ListMembersHandlerTests.Wolverine_handler_returns_active_members_for_authorized_actor_and_preserves_trace_tags",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "2d21e2a4-2fc8-b926-554e-578f1bdbcb91",
+          "name": "LifeOS.Application.Tests.WolverineWriteDispatchTests.InvokeAsync_rejects_invalid_command_via_fluent_validation",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "44965464-7a0a-6c79-7996-af09b434f8e3",
+          "name": "LifeOS.Application.Tests.IntegrationConnectionCredentialHardeningTests.GetConnection_without_secrets_never_returns_tokens",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "73e06bbd-1e31-76ba-fd94-f4838ea489c0",
+          "name": "LifeOS.Application.Tests.WhatsAppPhoneBindingTests.Link_binds_verified_jid",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "4579c316-49cd-9f6e-02f4-422e7a658ab9",
+          "name": "LifeOS.Application.Tests.AcceptInvitationHandlerTests.Accept_calls_identity_then_projects_local_membership",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "ce8205d6-84c4-a32b-a145-82abe916ac47",
+          "name": "LifeOS.Application.Tests.IntegrationConnectionCredentialHardeningTests.GetConnection_with_secrets_unprotects_tokens",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "a8d7e936-4f98-6237-69ed-c3f00d488a0b",
+          "name": "LifeOS.Application.Tests.GenerateWeeklyReviewHandlerTests.GenerateWeekly_succeeds_when_workspace_already_exists",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "49257ca9-a110-ca85-dd29-b4c8dc04e3bd",
+          "name": "LifeOS.Application.Tests.WolverineInlineRetryTests.Failing_in_process_command_runs_once_under_production_error_rules",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "563ff6c4-22d1-fb5b-ef08-edc4efd381fd",
+          "name": "LifeOS.Application.Tests.TaskBoardCommandHandlerTests.ReorderTasks_fails_when_id_missing",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "b030da29-094b-08b6-04fb-b07f6e1fc492",
+          "name": "LifeOS.Application.Tests.WolverineReadHandlerTests.Wolverine_today_tasks_keeps_workspace_isolation_and_excludes_closed_tasks",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "55a4280a-c802-f3ab-f8fb-1264d09778a1",
+          "name": "LifeOS.Application.Tests.UpdateMyProfileHandlerTests.Unlink_whatsapp_stays_a_core_overlay",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "92936881-6710-73d7-7f6f-4e43bf11e3c7",
+          "name": "LifeOS.Application.Tests.GenerateDailyPlanHandlerTests.GenerateDaily_fails_clearly_when_workspace_and_user_missing",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        },
+        {
+          "id": "8c331632-32a9-41bf-e388-c602a4ea8196",
+          "name": "LifeOS.Application.Tests.DeleteWorkspaceHandlerTests.Delete_rejects_non_owner",
+          "message": "Npgsql.NpgsqlException : The operation has timed out\n---- System.TimeoutException : The operation has timed out."
+        }
+      ]
+    },
+    {
+      "id": "life-os-core-fbb26da9-477b-4e16-9767-30e0bba8b34d-integration",
+      "repository": "life-os-core",
+      "runId": "fbb26da9-477b-4e16-9767-30e0bba8b34d",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "c6d45d2970554a9216873746d4d3e64b03d9aa5b7846c12a1f5be68217431236",
+      "check": "integration",
+      "category": 5,
+      "owner": "LifeOS messaging integration test maintainers",
+      "eqesRelated": false,
+      "severity": "high",
+      "diagnosis": "API TRX completed. In the next (messaging) assembly, xUnit reported the 30s probe-row assertion failure; the entire integration command subsequently hit its configured deadline before the messaging TRX was finalized.",
+      "attributionLimit": "Category 5 identifies the incomplete integration test run, not the underlying cause of missing message delivery. The text-only failure is not added to native TRX totals.",
+      "evidence": "products/lifeos/life-os-core/qe-results/logs/fbb26da9-477b-4e16-9767-30e0bba8b34d/integration.log",
+      "evidenceSha256": "656ee043d698bba31c390f1744630fb75997ed09f57daddd4d691d98b33bec5a",
+      "remediation": "Run the messaging fixture alone against its disposable broker/database. Determine whether the listener consumed the event and the transaction committed; retain the missing-row assertion and original gate.",
+      "testName": "LifeOS.Messaging.Tests.WolverineGoldenPathTests.Consumes_raw_json_then_publishes_contracted_event_with_propagated_trace",
+      "testFile": "tests/LifeOS.Messaging.Tests/WolverineGoldenPathTests.cs",
+      "testLine": 26,
+      "message": "Timed out after 30s waiting for: probe row written",
+      "stack": [
+        "WolverineGoldenPathTests.WaitUntilAsync",
+        "Consumes_raw_json_then_publishes_contracted_event_with_propagated_trace"
+      ]
+    },
+    {
+      "id": "shared-dotnet-04d013d3-ada5-47cd-bf9c-c0f228a79774-integration-fixture",
+      "repository": "shared-dotnet",
+      "runId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+      "scope": "regression",
+      "gate": "PASS",
+      "reportSha256": "a037103a6759bb97de8560d2ddb1f4733618694d3934894fec66efdda96e2b69",
+      "check": "integration",
+      "required": false,
+      "category": 5,
+      "eqesRelated": false,
+      "severity": "high",
+      "owner": "Shared messaging recovery fixture",
+      "diagnosis": "The Rabbit recovery fixture waits for consumer topology at the test process's loopback address, although its broker port is published on the Docker host. This is separate from the successful isolated broker messaging cases.",
+      "testFile": "tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs",
+      "stack": [
+        "RabbitRecoveryTestBase.WaitAsync",
+        "RabbitRecoveryTestBase.StartHostAsync"
+      ],
+      "remediation": "Use the Testcontainers-reported hostname and repeat the scoped real recovery test.",
+      "evidence": "platform/shared-dotnet/qe-results/logs/04d013d3-ada5-47cd-bf9c-c0f228a79774/integration.log",
+      "evidenceSha256": "5626909e264933129e27a2bf405aac9df994cdb5b96d83bbbfe7f5c49d1fa6db",
+      "failedCaseCount": 0,
+      "cases": []
+    },
+    {
+      "id": "shared-dotnet-04d013d3-ada5-47cd-bf9c-c0f228a79774-integration",
+      "repository": "shared-dotnet",
+      "runId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+      "scope": "regression",
+      "gate": "PASS",
+      "reportSha256": "a037103a6759bb97de8560d2ddb1f4733618694d3934894fec66efdda96e2b69",
+      "check": "integration",
+      "category": null,
+      "owner": "shared-dotnet test environment",
+      "eqesRelated": null,
+      "severity": "high",
+      "diagnosis": "The integration process hit its 906023 ms observed duration and was classified as a timeout. No application defect can be inferred from this alone.",
+      "attributionLimit": "Execution environment / deadline, root cause not demonstrated.",
+      "evidence": "platform/shared-dotnet/qe-results/logs/04d013d3-ada5-47cd-bf9c-c0f228a79774/integration.log",
+      "evidenceSha256": "5626909e264933129e27a2bf405aac9df994cdb5b96d83bbbfe7f5c49d1fa6db",
+      "remediation": "Inspect the last emitted build/test records and repeat on isolated local Linux storage without weakening the gate."
+    },
+    {
+      "id": "AI-JUNIT-SHORT-READ",
+      "repository": "epilogik-ai",
+      "runId": "91c9f02b-493e-4b30-b9ee-eaf798e140e9",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "6240921f284a50244da219dd3676cedcf90b4fb8d67597bfe08ef26857524a45",
+      "check": "unit",
+      "category": 2,
+      "eqesRelated": true,
+      "severity": "high",
+      "owner": "EQES native evidence reader",
+      "diagnosis": "The Docker bind returned a short successful read. The old reader passed 65,512 bytes of a complete 126,705-byte JUnit document to the parser.",
+      "remediation": "Read the declared size to completion, reject premature EOF and concurrent mutation. Same-file replay preserved the producer SHA-256 and all four pytest failures.",
+      "evidence": "epilogik-quality-engineering/docs/certification/0.4.0-closure/python-junit-reader-after.json",
+      "evidenceSha256": "262d34d2cf4b5682d1006eac89ad96ece43095ad9d406d06b2b8a19296502a4d",
+      "before": {
+        "path": "qe-results/logs/91c9f02b-493e-4b30-b9ee-eaf798e140e9/unit-IOHHBC/junit.xml",
+        "sha256": "b6979cfcb75ce1d101716c75d280c650dff92ae1c717f1aee1093bdf52a1fc73",
+        "bytes": 65512,
+        "valid": false,
+        "cases": 452,
+        "error": "47:2935: unclosed tag: testsuite"
+      },
+      "after": {
+        "status": "FAIL",
+        "sha256": "0332ad143e47adf7884ca5e21787d08d461da09fab55622113b374d755e259f2",
+        "passed": 814,
+        "skipped": 24,
+        "failed": 4,
+        "cases": 842,
+        "executed": 818
+      }
+    },
+    {
+      "id": "AI-91c9f02b-493e-4b30-b9ee-eaf798e140e9-health",
+      "repository": "epilogik-ai",
+      "scope": "regression",
+      "gate": "FAIL",
+      "runId": "91c9f02b-493e-4b30-b9ee-eaf798e140e9",
+      "reportSha256": "6240921f284a50244da219dd3676cedcf90b4fb8d67597bfe08ef26857524a45",
+      "check": "unit",
+      "category": 5,
+      "eqesRelated": false,
+      "severity": "high",
+      "owner": "AI test maintainers",
+      "cases": [
+        {
+          "name": "tests.unit.test_health_api::test_an_authorized_health_turn_reads_the_domain_with_context_identifiers"
+        },
+        {
+          "name": "tests.unit.test_health_api::test_a_turn_for_another_workspace_reads_that_caller_s_own_workspace_only"
+        },
+        {
+          "name": "tests.unit.test_health_api::test_an_injected_workspace_or_subject_in_the_text_reaches_nothing"
+        }
+      ],
+      "failedCaseCount": 3,
+      "diagnosis": "The Health recording transport observed no downstream requests. The fixture modified the last client in the container list, which belongs to Commerce; Health used its separately bound client.",
+      "remediation": "Select the Health client explicitly and exercise all original assertions against the same fake transport.",
+      "evidence": "products/ai/epilogik-ai/qe-results/logs/91c9f02b-493e-4b30-b9ee-eaf798e140e9/unit-IOHHBC/junit.xml",
+      "evidenceSha256": "0332ad143e47adf7884ca5e21787d08d461da09fab55622113b374d755e259f2"
+    },
+    {
+      "id": "AI-91c9f02b-493e-4b30-b9ee-eaf798e140e9-jwks-clock",
+      "repository": "epilogik-ai",
+      "scope": "regression",
+      "gate": "FAIL",
+      "runId": "91c9f02b-493e-4b30-b9ee-eaf798e140e9",
+      "reportSha256": "6240921f284a50244da219dd3676cedcf90b4fb8d67597bfe08ef26857524a45",
+      "check": "unit",
+      "category": 5,
+      "eqesRelated": false,
+      "severity": "high",
+      "owner": "AI test maintainers",
+      "cases": [
+        {
+          "name": "tests.unit.test_identity_jwks_revocation::test_an_unreachable_identity_serves_the_last_known_good_set_then_fails_closed"
+        }
+      ],
+      "failedCaseCount": 1,
+      "diagnosis": "The real-clock assertion expected availability inside the grace interval and observed refusal. An independently executed security slice passed; neither result is a bypass.",
+      "remediation": "Use controlled time to distinguish scheduling delay from an availability defect without weakening expiry.",
+      "evidence": "products/ai/epilogik-ai/qe-results/logs/91c9f02b-493e-4b30-b9ee-eaf798e140e9/unit-IOHHBC/junit.xml",
+      "evidenceSha256": "0332ad143e47adf7884ca5e21787d08d461da09fab55622113b374d755e259f2"
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "332df0fb-0b2b-43bb-bb86-fc14ab9431e2",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "9f5e161cb1c1e4ead2e58390261692b1733b941dcb28f6f17fc8972615822f25",
+      "check": "build",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "products/web/epilogik-web/qe-results/logs/332df0fb-0b2b-43bb-bb86-fc14ab9431e2/build.log",
+      "evidenceSha256": "12971839a4b0d8b13ec7423cf69c4e7c9d28a28f69ea795ce087e969a414e4dc",
+      "id": "web-332df0fb-0b2b-43bb-bb86-fc14ab9431e2-build-fonts",
+      "category": 7,
+      "owner": "Web build environment",
+      "diagnosis": "Next's production build could not resolve the public Google Fonts endpoint for its configured fonts in the restricted environment.",
+      "remediation": "Retain this exact gate. Repeat the affected build with ordinary trusted HTTPS to the configured public font endpoints; do not claim a browser or application regression passed from that build alone."
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "332df0fb-0b2b-43bb-bb86-fc14ab9431e2",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "9f5e161cb1c1e4ead2e58390261692b1733b941dcb28f6f17fc8972615822f25",
+      "check": "contract",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "products/web/epilogik-web/qe-results/logs/332df0fb-0b2b-43bb-bb86-fc14ab9431e2/contract.log",
+      "evidenceSha256": "6a08481fdc9285cee5c5643f7c41de623331907854bff0c733521b698c1fafcd",
+      "id": "web-332df0fb-0b2b-43bb-bb86-fc14ab9431e2-commerce-pin",
+      "category": 6,
+      "owner": "Web Commerce client contract owner",
+      "testFile": "packages/commerce-client/src/contract.test.ts",
+      "testLine": 86,
+      "testName": "matches the committed sha256, so a re-pin is deliberate",
+      "diagnosis": "The committed Web Commerce contract and its committed SHA-256 pin disagree; the test hashed the real materialized input and refused it.",
+      "gitCommit": "22d014780cada66ff602fbe910d6b780939a9070",
+      "committedSha256": "e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503",
+      "workingSha256": "e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503",
+      "expectedSha256": "b407f8ded749acaaf21b19c7bba7d9fcf491e4ddb2a90e372d44943b536cad5b",
+      "remediation": "Verify against the producer contract before deliberately updating a pin. Do not mask the byte mismatch or auto-bless a new digest."
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "332df0fb-0b2b-43bb-bb86-fc14ab9431e2",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "9f5e161cb1c1e4ead2e58390261692b1733b941dcb28f6f17fc8972615822f25",
+      "check": "security",
+      "required": false,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "epilogik-quality-engineering/docs/certification/0.4.0-closure/web-prerequisite/332df0fb-0b2b-43bb-bb86-fc14ab9431e2/npm-audit.json",
+      "evidenceSha256": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3",
+      "id": "web-332df0fb-0b2b-43bb-bb86-fc14ab9431e2-optional-audit",
+      "category": 6,
+      "owner": "Web dependency maintainers",
+      "policyCounts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 10,
+        "high": 14,
+        "critical": 4,
+        "total": 28
+      },
+      "diagnosis": "The native npm advisory inventory exceeded the configured optional severity policy. This is a dependency-policy observation, not an exploitability claim.",
+      "remediation": "Review the lockfile findings and upgrade affected packages through the ordinary product workflow."
+    },
+    {
+      "repository": "epilogik-ai",
+      "runId": "92ddab68-5584-4a52-9d27-8439cbedc9e7",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "71bc424dd37f853cc1517bd40d33172fa900970924b47169459e7372baa0e4dc",
+      "check": "unit",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "products/ai/epilogik-ai/qe-results/logs/92ddab68-5584-4a52-9d27-8439cbedc9e7/unit.log",
+      "evidenceSha256": "509eae1db63201fcd0584fce07c776fe1014175a1ad10bf31d2adf624cd16aaa",
+      "id": "ai-92ddab68-5584-4a52-9d27-8439cbedc9e7-health",
+      "category": 5,
+      "owner": "AI test maintainers",
+      "testFile": "tests/unit/test_health_api.py",
+      "diagnosis": "Health cases failed while their fixture replaced the last constructed HTTP client, not the HealthGateway's own client.",
+      "remediation": "Bind the fake to the Health gateway client; rerun the Health tests without changing production behavior.",
+      "cases": [
+        {
+          "name": "tests.unit.test_health_api::test_an_authorized_health_turn_reads_the_domain_with_context_identifiers",
+          "message": "assert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_health_api.RecordingTransport object at 0x7f59f8e4ccb0>.requests"
+        },
+        {
+          "name": "tests.unit.test_health_api::test_a_turn_for_another_workspace_reads_that_caller_s_own_workspace_only",
+          "message": "AssertionError: assert '/api/v1/workspaces/3d2ace2d-eb9c-4fad-b4c8-1483d65aab55/laboratory/observations' in []"
+        },
+        {
+          "name": "tests.unit.test_health_api::test_an_injected_workspace_or_subject_in_the_text_reaches_nothing",
+          "message": "IndexError: list index out of range"
+        }
+      ],
+      "failedCaseCount": 3,
+      "native": {
+        "path": "qe-results/logs/92ddab68-5584-4a52-9d27-8439cbedc9e7/unit-4K3nab/junit.xml",
+        "sha256": "76738d22da73ccad624d86a3e40d39539c8260177f49c954db3ed11cbca7d61e",
+        "bytes": 125270
+      }
+    },
+    {
+      "id": "epilogik-web-343c2ff0-ec5e-48b3-8cd6-55c0548c4940-build",
+      "repository": "epilogik-web",
+      "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+      "check": "build",
+      "category": 5,
+      "owner": "Web build/test infrastructure maintainers",
+      "eqesRelated": false,
+      "severity": "high",
+      "diagnosis": "The cold Web build exceeded the configured execution budget. Webpack compiled and TypeScript finished. The last logged static-page progress was 107/428 before the task was terminated; there was no successful build result.",
+      "attributionLimit": "Category 5 identifies a consumer build-budget failure under these local test conditions. The last logged count is not a final count; it does not identify a defective page, a compiler error, or an intrinsic product slowdown.",
+      "evidence": "products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log",
+      "evidenceSha256": "d7aa643a3be4fcf9f68acd5a38f6762d725c76f3aa9d9f9d1a18420d38364837",
+      "remediation": "Profile the same cold Web build on a representative local host and establish an owner-approved budget or build improvement. Keep dependency-blocked cases unexecuted and the observed strict gate failed.",
+      "lastReportedPageProgress": {
+        "pages": 107,
+        "total": 428
+      }
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+      "check": "contract",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log",
+      "evidenceSha256": "5a24bd4234f6a0c441b568c7f472693a8e51ab9474b760bb0c8e936c4c2116f3",
+      "id": "web-343c2ff0-ec5e-48b3-8cd6-55c0548c4940-commerce-pin",
+      "category": 6,
+      "owner": "Web Commerce client contract owner",
+      "testFile": "packages/commerce-client/src/contract.test.ts",
+      "testLine": 86,
+      "testName": "matches the committed sha256, so a re-pin is deliberate",
+      "diagnosis": "The committed Web Commerce contract and its committed SHA-256 pin disagree; the test hashed the real materialized input and refused it.",
+      "gitCommit": "22d014780cada66ff602fbe910d6b780939a9070",
+      "committedSha256": "e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503",
+      "workingSha256": "e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503",
+      "expectedSha256": "b407f8ded749acaaf21b19c7bba7d9fcf491e4ddb2a90e372d44943b536cad5b",
+      "remediation": "Verify against the producer contract before deliberately updating a pin. Do not mask the byte mismatch or auto-bless a new digest."
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+      "check": "security",
+      "required": false,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "epilogik-quality-engineering/docs/certification/0.4.0-closure/web-prerequisite/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/npm-audit.json",
+      "evidenceSha256": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3",
+      "id": "web-343c2ff0-ec5e-48b3-8cd6-55c0548c4940-optional-audit",
+      "category": 6,
+      "owner": "Web dependency maintainers",
+      "policyCounts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 10,
+        "high": 14,
+        "critical": 4,
+        "total": 28
+      },
+      "diagnosis": "The native npm advisory inventory exceeded the configured optional severity policy. This is a dependency-policy observation, not an exploitability claim.",
+      "remediation": "Review the lockfile findings and upgrade affected packages through the ordinary product workflow."
+    },
+    {
+      "repository": "epilogik-ai",
+      "runId": "ea24ebbe-5388-41a5-b0db-6fe0bae358b4",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "4b33a7ee78e76672967113b6308151926366ef04977b5332771f7230b7451c04",
+      "check": "unit",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "products/ai/epilogik-ai/qe-results/logs/ea24ebbe-5388-41a5-b0db-6fe0bae358b4/unit.log",
+      "evidenceSha256": "809bf6f3a732ede27f071b6acc428ab09a0ee3939a0ff8520e4ca69e3d895071",
+      "id": "ai-ea24ebbe-5388-41a5-b0db-6fe0bae358b4-health",
+      "category": 5,
+      "owner": "AI test maintainers",
+      "testFile": "tests/unit/test_health_api.py",
+      "diagnosis": "Health cases failed while their fixture replaced the last constructed HTTP client, not the HealthGateway's own client.",
+      "remediation": "Bind the fake to the Health gateway client; rerun the Health tests without changing production behavior.",
+      "cases": [
+        {
+          "name": "tests.unit.test_health_api::test_an_authorized_health_turn_reads_the_domain_with_context_identifiers",
+          "message": "assert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_health_api.RecordingTransport object at 0x79f4fc721550>.requests"
+        },
+        {
+          "name": "tests.unit.test_health_api::test_a_turn_for_another_workspace_reads_that_caller_s_own_workspace_only",
+          "message": "AssertionError: assert '/api/v1/workspaces/1a57656e-3f8c-4301-8399-c7c7caa28585/laboratory/observations' in []"
+        },
+        {
+          "name": "tests.unit.test_health_api::test_an_injected_workspace_or_subject_in_the_text_reaches_nothing",
+          "message": "IndexError: list index out of range"
+        }
+      ],
+      "failedCaseCount": 3,
+      "native": {
+        "path": "qe-results/logs/ea24ebbe-5388-41a5-b0db-6fe0bae358b4/unit-S34ojQ/junit.xml",
+        "sha256": "368693582a2181a52540fa5a5fa8c4ddbd62865ccc3b2f0058caeb79466bb5b7",
+        "bytes": 125270
+      }
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+      "check": "contract",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "products/web/epilogik-web/qe-results/logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/contract.log",
+      "evidenceSha256": "b0737dc088f3c697177541509bcd0d9e1637e9b444566828f3d54e857de39ab3",
+      "id": "web-6daf9ca1-2ac4-48d2-be82-549143bb90d7-commerce-pin",
+      "category": 6,
+      "owner": "Web Commerce client contract owner",
+      "testFile": "packages/commerce-client/src/contract.test.ts",
+      "testLine": 86,
+      "testName": "matches the committed sha256, so a re-pin is deliberate",
+      "diagnosis": "The committed Web Commerce contract and its committed SHA-256 pin disagree; the test hashed the real materialized input and refused it.",
+      "gitCommit": "22d014780cada66ff602fbe910d6b780939a9070",
+      "committedSha256": "e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503",
+      "workingSha256": "e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503",
+      "expectedSha256": "b407f8ded749acaaf21b19c7bba7d9fcf491e4ddb2a90e372d44943b536cad5b",
+      "remediation": "Verify against the producer contract before deliberately updating a pin. Do not mask the byte mismatch or auto-bless a new digest."
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+      "check": "security",
+      "required": false,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "epilogik-quality-engineering/docs/certification/0.4.0-closure/web-prerequisite/6daf9ca1-2ac4-48d2-be82-549143bb90d7/npm-audit.json",
+      "evidenceSha256": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3",
+      "id": "web-6daf9ca1-2ac4-48d2-be82-549143bb90d7-optional-audit",
+      "category": 6,
+      "owner": "Web dependency maintainers",
+      "policyCounts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 10,
+        "high": 14,
+        "critical": 4,
+        "total": 28
+      },
+      "diagnosis": "The native npm advisory inventory exceeded the configured optional severity policy. This is a dependency-policy observation, not an exploitability claim.",
+      "remediation": "Review the lockfile findings and upgrade affected packages through the ordinary product workflow."
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+      "check": "e2e",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "epilogik-quality-engineering/docs/certification/0.4.0-closure/web-prerequisite/6daf9ca1-2ac4-48d2-be82-549143bb90d7/browser-observations.json",
+      "evidenceSha256": "9562c0612b573d977c6f0162079bc821f5e3ce23c22393ae8e156741608a4e1b",
+      "id": "web-6daf9ca1-2ac4-48d2-be82-549143bb90d7-browser-visibility",
+      "category": 6,
+      "owner": "Web Account UI and signed-out flow owners",
+      "diagnosis": "The expected signed-out heading or sign-in control was not visible within the assertion window. This is observed application behavior in the isolated local flow, not proof of a credential or redirect defect.",
+      "remediation": "Review the recorded page state and pending session check before changing UI expectations. Rerun the affected routes with timing and network diagnostics.",
+      "cases": [
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login hosts the one-time-code form",
+          "testLocation": "e2e/account-smoke.spec.ts:34:7",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "1bf30ffad4469ab6ac0b38b12e9dd8822f3f839e3762cdd5e2927098cbffa39e",
+          "contextPath": "test-results/account-smoke-Account-Cent-0d82e-osts-the-one-time-code-form-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (//evil.example)",
+          "testLocation": "e2e/account-smoke.spec.ts:57:9",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "8c3e44f99691470401ab50fe929a695fc64ed30c417c0d22c582d99600b88656",
+          "contextPath": "test-results/account-smoke-Account-Cent-19d6f-ile-returnUrl-evil-example--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (https%3A%2F%2Fevil.example)",
+          "testLocation": "e2e/account-smoke.spec.ts:57:9",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "745d0ad11adba86ec767d4c9a90d7121a8e47b99b2cb7c93d368cab879cb4b5e",
+          "contextPath": "test-results/account-smoke-Account-Cent-49af0-https-3A-2F-2Fevil-example--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> locale-prefixed signed-out page offers a direct sign-in action",
+          "testLocation": "e2e/account-smoke.spec.ts:9:7",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "663279173344b96dc67af7d48167b38104153d7c108b2b12dee5e71b0a0cad61",
+          "contextPath": "test-results/account-smoke-Account-Cent-59216-ers-a-direct-sign-in-action-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (javascript%3Aalert(1))",
+          "testLocation": "e2e/account-smoke.spec.ts:57:9",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "26cb1c071efaf8b0d8d8f7e0b932e1a9a04f9385e039be5c21a6d1be4710bb44",
+          "contextPath": "test-results/account-smoke-Account-Cent-59a50-rnUrl-javascript-3Aalert-1--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> signed-out no longer requires opening another product",
+          "testLocation": "e2e/account-smoke.spec.ts:19:7",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "ed31a0b26e494ea47d1f3de54cabb9b178c8ec306ccb57ba4209241344ccb063",
+          "contextPath": "test-results/account-smoke-Account-Cent-5d798-res-opening-another-product-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (%2F%5Cevil.example)",
+          "testLocation": "e2e/account-smoke.spec.ts:57:9",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "0969d657941340fc0cc7e0ed829aa3a419d3101a7837863c633c13d20e9912b2",
+          "contextPath": "test-results/account-smoke-Account-Cent-6d87e-eturnUrl-2F-5Cevil-example--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> login refuses a hostile returnUrl (%252F%252Fevil.example)",
+          "testLocation": "e2e/account-smoke.spec.ts:57:9",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "1d70bd4ef589bea2073a683922dbc0bd7fa02f2e03d204c7345e065a9182a30f",
+          "contextPath": "test-results/account-smoke-Account-Cent-9d445-nUrl-252F-252Fevil-example--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> signed-out keeps a trusted returnUrl on its sign-in action",
+          "testLocation": "e2e/account-smoke.spec.ts:88:7",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "74c21637d1694cac8578a5307dfb33499c24a7d0e868a68c76013162e80fc9c0",
+          "contextPath": "test-results/account-smoke-Account-Cent-cb30a-rnUrl-on-its-sign-in-action-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> signed-out drops a hostile returnUrl from its sign-in action",
+          "testLocation": "e2e/account-smoke.spec.ts:95:7",
+          "status": "FAIL",
+          "group": "visibility",
+          "observation": "The expected control or heading did not appear before the assertion deadline.",
+          "firstError": "expect(locator).toBeVisible() failed",
+          "sessionCheckVisible": true,
+          "contextSha256": "989319eacf0dd44734084f183c43f12c3f280775e7defd6d60ce4739c08eaf22",
+          "contextPath": "test-results/account-smoke-Account-Cent-da4dc-Url-from-its-sign-in-action-chromium-smoke/error-context.md"
+        }
+      ],
+      "failedCaseCount": 10,
+      "sessionCheckVisible": 10,
+      "originalLog": "products/web/epilogik-web/qe-results/logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/e2e.log",
+      "originalLogSha256": "c57d90dfef9be823fc16c9b2674c31b9536c80c9946120ab18dc7a681d998bbe"
+    },
+    {
+      "repository": "epilogik-web",
+      "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+      "scope": "regression",
+      "gate": "FAIL",
+      "reportSha256": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+      "check": "e2e",
+      "required": true,
+      "eqesRelated": false,
+      "severity": "high",
+      "evidence": "epilogik-quality-engineering/docs/certification/0.4.0-closure/web-prerequisite/6daf9ca1-2ac4-48d2-be82-549143bb90d7/browser-observations.json",
+      "evidenceSha256": "9562c0612b573d977c6f0162079bc821f5e3ce23c22393ae8e156741608a4e1b",
+      "id": "web-6daf9ca1-2ac4-48d2-be82-549143bb90d7-browser-navigation",
+      "category": 5,
+      "owner": "Web browser-test environment maintainers",
+      "diagnosis": "Browser navigation timed out or aborted before the test could inspect the intended behavior. The result is a failed browser run, not proof of a defective destination page.",
+      "remediation": "Separate browser/server startup and navigation time in the local fixture. Do not waive the original assertion or count unexecuted downstream behavior.",
+      "cases": [
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> public pricing renders signed-out (pt-BR)",
+          "testLocation": "e2e/account-smoke.spec.ts:76:9",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Timeout 30000ms exceeded.",
+          "sessionCheckVisible": false,
+          "contextSha256": "c505e5b582a1c4ca87d44747dd66de3077c765426d1f5af462b3e5b943c86568",
+          "contextPath": "test-results/account-smoke-Account-Cent-92a2c-g-renders-signed-out-pt-BR--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "account-smoke.spec.ts >> Account Center smoke (no Homelab Identity required) >> public pricing renders signed-out (en)",
+          "testLocation": "e2e/account-smoke.spec.ts:76:9",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Timeout 30000ms exceeded.",
+          "sessionCheckVisible": false,
+          "contextSha256": "db5f284ecba08971bce51285bf7bc9a0f99fa3758b8450e00878b08939d6a6e1",
+          "contextPath": "test-results/account-smoke-Account-Cent-9889f-cing-renders-signed-out-en--chromium-smoke/error-context.md"
+        },
+        {
+          "name": "activation-readiness-d01.spec.ts >> activation readiness chrome (public gates) >> login remains reachable without operational product chrome",
+          "testLocation": "e2e/activation-readiness-d01.spec.ts:9:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Test timeout of 30000ms exceeded.",
+          "sessionCheckVisible": true,
+          "contextSha256": "1674b461101de85a08f5342bd225c681102439b0cda68bdf6ba1ad6838a48800",
+          "contextPath": "test-results/activation-readiness-d01-a-dd2cf--operational-product-chrome-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "pilot-evidence.spec.ts >> Pilot Evidence layer >> ACTION_DID_NOTHING reports sanitized chronological breadcrumbs",
+          "testLocation": "e2e/pilot-evidence.spec.ts:6:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Timeout 30000ms exceeded.",
+          "sessionCheckVisible": false,
+          "contextSha256": "c9fc8f5103075991000da4b3cab03ecf4ed7c3dcd1e4030b507f681736486ea5",
+          "contextPath": "test-results/pilot-evidence-Pilot-Evide-ddbd8-d-chronological-breadcrumbs-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "schedule-smoke.spec.ts >> Schedule smoke (no Homelab Platform required) >> legacy settings/profile redirects toward Account profile after auth gate",
+          "testLocation": "e2e/schedule-smoke.spec.ts:19:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Test timeout of 30000ms exceeded.",
+          "sessionCheckVisible": true,
+          "contextSha256": "1c92f76a3ab12044e6dbd92aa70792081c55d063fd37838442b9a284dcd99993",
+          "contextPath": "test-results/schedule-smoke-Schedule-sm-855cd-unt-profile-after-auth-gate-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "schedule-smoke.spec.ts >> Schedule smoke (no Homelab Platform required) >> public booking route mounts without operator shell",
+          "testLocation": "e2e/schedule-smoke.spec.ts:27:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: net::ERR_ABORTED; maybe frame was detached?",
+          "sessionCheckVisible": false,
+          "contextSha256": "9415bcb095e0a39d3ac781e013956d44aa236b16782b79e1e1cf63adb5eb5582",
+          "contextPath": "test-results/schedule-smoke-Schedule-sm-ea0c3-unts-without-operator-shell-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "shell-p01-visual-smoke.spec.ts >> P01 shell visual smoke >> public booking remains shell-less",
+          "testLocation": "e2e/shell-p01-visual-smoke.spec.ts:42:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Timeout 30000ms exceeded.",
+          "sessionCheckVisible": false,
+          "contextSha256": "aa38e0b3529e7e9655313ef634793096561ca6c653a8ccc4156f3c712185d816",
+          "contextPath": "test-results/shell-p01-visual-smoke-P01-075af--booking-remains-shell-less-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "shell-p01-visual-smoke.spec.ts >> P01 shell visual smoke >> mobile 390×844 — home redirects unauthenticated users to login",
+          "testLocation": "e2e/shell-p01-visual-smoke.spec.ts:28:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Timeout 30000ms exceeded.",
+          "sessionCheckVisible": false,
+          "contextSha256": "4ac6ad55ec92212d65f452c931a52a680f950c3948b09381fd97850d31ca76b4",
+          "contextPath": "test-results/shell-p01-visual-smoke-P01-b2173-uthenticated-users-to-login-chromium-smoke/error-context.md"
+        },
+        {
+          "name": "shell-p01-visual-smoke.spec.ts >> P01 shell visual smoke >> desktop 1440×1024 — home redirects unauthenticated users to login",
+          "testLocation": "e2e/shell-p01-visual-smoke.spec.ts:15:7",
+          "status": "FAIL",
+          "group": "navigation",
+          "observation": "The browser navigation failed or timed out before the requested page was ready.",
+          "firstError": "page.goto: Timeout 30000ms exceeded.",
+          "sessionCheckVisible": false,
+          "contextSha256": "6418f8935234b9c732bc77c5bb51e442e7477d666b450431e061bc292a6013d0",
+          "contextPath": "test-results/shell-p01-visual-smoke-P01-ee9fd-uthenticated-users-to-login-chromium-smoke/error-context.md"
+        }
+      ],
+      "failedCaseCount": 9,
+      "sessionCheckVisible": 2,
+      "originalLog": "products/web/epilogik-web/qe-results/logs/6daf9ca1-2ac4-48d2-be82-549143bb90d7/e2e.log",
+      "originalLogSha256": "c57d90dfef9be823fc16c9b2674c31b9536c80c9946120ab18dc7a681d998bbe"
+    }
+  ]
+}

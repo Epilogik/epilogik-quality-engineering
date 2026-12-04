@@ -1,0 +1,1014 @@
+{
+  "version": "0.4.0",
+  "discovery": "Canonical top-level Git roots and nested platform/products checkouts. Umbrella and runner are not consumers.",
+  "counts": {
+    "repositories": 19,
+    "consumers": 17,
+    "nonConsumers": 2,
+    "evaluated": 17,
+    "regression": 6,
+    "quick": 0,
+    "feature": 0,
+    "release": 0,
+    "failed": 10,
+    "blocked": 1,
+    "unexecuted": 0,
+    "invalid": 0,
+    "matchingCandidate": 6
+  },
+  "repositories": [
+    {
+      "path": ".",
+      "name": "workspace",
+      "role": "umbrella",
+      "gitRevision": "ccc60b7fa73bae8fdb4dbb6eddd03f3bdfe49498"
+    },
+    {
+      "path": "epilogik-quality-engineering",
+      "name": "epilogik-quality-engineering",
+      "role": "platform-runner",
+      "gitRevision": "50d570453a8485d7ee65f16c8fbebecb997bd80f"
+    },
+    {
+      "path": "platform/epilogik-audit",
+      "name": "epilogik-audit",
+      "role": "consumer",
+      "gitRevision": "3a30640016542091d44267623b46db72a54f42b3",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "fc07b5b41f1a63134aa234981ab23e367e6ee00f2ae3ca7bd1d91000497af7d9",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "BLOCKED",
+      "evidence": {
+        "path": "platform/epilogik-audit/qe-results/report.json",
+        "sha256": "10159c652a4154a847950df77a8944949ba4b47054618eab2dc2976063bd7c40",
+        "runId": "a1d0aea2-1e08-4312-9cd6-22f7fb29c148",
+        "scope": "regression",
+        "gate": "BLOCKED",
+        "gatePassed": false,
+        "finishedAt": "2026-12-04T02:43:45.989Z",
+        "durationMs": 1288336,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "build"
+        ],
+        "incompleteRequiredCheckIds": [
+          "unit"
+        ],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": false,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "3a30640016542091d44267623b46db72a54f42b3",
+        "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+        "configSha256": "fc07b5b41f1a63134aa234981ab23e367e6ee00f2ae3ca7bd1d91000497af7d9",
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 1,
+        "unchangedPath": true
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": false,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": []
+      }
+    },
+    {
+      "path": "platform/epilogik-commerce",
+      "name": "epilogik-commerce",
+      "role": "consumer",
+      "gitRevision": "f9d1e36d987cc07ad4a28b162c0b7900e616a2f7",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "473e49962f42bd0b333b66079e4df62ffa4f3918791061937a8f76e2c17a0b88",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "platform/epilogik-commerce/qe-results/report.json",
+        "sha256": "8046587ad3bd98b56337a16ca8a7142fd9d69602b3538c5990914dab20caa3b7",
+        "runId": "5730a339-28ef-462b-8170-92c540d3fbb7",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:17:06.924Z",
+        "durationMs": 252289,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "f9d1e36d987cc07ad4a28b162c0b7900e616a2f7",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": true,
+        "categories": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "path": "platform/epilogik-contracts",
+      "name": "epilogik-contracts",
+      "role": "consumer",
+      "gitRevision": "ec2e39c587db8630cfc57f04408f3c8a8bb6abdb",
+      "profile": "contracts",
+      "configPin": "0.4.0",
+      "configSha256": "2f0d277e337dbfda5f9bebf4f6d87bf7f8624efcaf03e2c18c76e991bbca177e",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "lint",
+        "contract"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "PASS_REGRESSION",
+      "evidence": {
+        "path": "platform/epilogik-contracts/qe-results/report.json",
+        "sha256": "4c6cb29924e7d2f759bacb1bbd8c6e9c2a8ac67a2f1555798fc50c0a87d04e1f",
+        "runId": "0fd57bc3-acb1-431b-b6de-613a34d05754",
+        "scope": "regression",
+        "gate": "PASS",
+        "gatePassed": true,
+        "finishedAt": "2026-12-04T03:49:01.700Z",
+        "durationMs": 89132,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "lint",
+          "contract"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "ec2e39c587db8630cfc57f04408f3c8a8bb6abdb",
+        "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+        "configSha256": "2f0d277e337dbfda5f9bebf4f6d87bf7f8624efcaf03e2c18c76e991bbca177e",
+        "candidateMatch": true,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": true,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": []
+      }
+    },
+    {
+      "path": "platform/epilogik-identity",
+      "name": "epilogik-identity",
+      "role": "consumer",
+      "gitRevision": "4d7699f386d19e083259eaebfcf6f475a9c90460",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "d854c01dadd2ff3e31996182640b548b0a03406eefca831af6298720afd827d7",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "platform/epilogik-identity/qe-results/report.json",
+        "sha256": "873ec233c0e86df1ca2f89092f8868173026a8da714953e565c6cad033fc4470",
+        "runId": "59edd13f-8109-4af7-b1d4-2a8c8bb45b49",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:21:26.505Z",
+        "durationMs": 237831,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": true,
+        "reportedConsumerCommit": "4d7699f386d19e083259eaebfcf6f475a9c90460",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": true,
+        "productDefectDetected": true,
+        "categories": [
+          6
+        ]
+      }
+    },
+    {
+      "path": "platform/epilogik-infra",
+      "name": "epilogik-infra",
+      "role": "consumer",
+      "gitRevision": "859f9b0d5db0ce9770a28bb6bcd3ac66f960bb8a",
+      "profile": "infra",
+      "configPin": "0.4.0",
+      "configSha256": "bc688241e8291e20c44a18effd230044ce829008857a010a89998af72717ae40",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "lint",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "PASS_REGRESSION",
+      "evidence": {
+        "path": "platform/epilogik-infra/qe-results/report.json",
+        "sha256": "e5dd35669500cc5e077a39fdcde42529ed91319804dcbb97fd048f66d92d8d2e",
+        "runId": "5e9e4a7b-e85e-46cc-879c-d80cfc2f2263",
+        "scope": "regression",
+        "gate": "PASS",
+        "gatePassed": true,
+        "finishedAt": "2026-12-04T03:47:46.402Z",
+        "durationMs": 32533,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "lint",
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "859f9b0d5db0ce9770a28bb6bcd3ac66f960bb8a",
+        "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+        "configSha256": "bc688241e8291e20c44a18effd230044ce829008857a010a89998af72717ae40",
+        "candidateMatch": true,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": true,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": []
+      }
+    },
+    {
+      "path": "platform/epilogik-integrations",
+      "name": "epilogik-integrations",
+      "role": "consumer",
+      "gitRevision": "41370ba20def4e9f5632c2c34d7b0037bafb2b4d",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "f1423dfc3854691a6d54d4df5b611928d3fdcc1bb02029dd11ee7325313ea5c4",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "platform/epilogik-integrations/qe-results/report.json",
+        "sha256": "2edd8cfee95822159a4d4caaa14dedc3de283fa7f62e672f6cbc8783bdbae796",
+        "runId": "25ef48f3-f8ea-4626-baab-e9c02867a8f0",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:23:57.357Z",
+        "durationMs": 129990,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "86ca944be713dbd60cf5dfdca3302ef100e2dc1b",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "platform/epilogik-shared-workflows",
+      "name": "epilogik-shared-workflows",
+      "role": "consumer",
+      "gitRevision": "3d2cd4c49d6dc1a1e6a379541fe054434e72efc0",
+      "profile": "workflows",
+      "configPin": "0.4.0",
+      "configSha256": "620f75af23c9c1137db77e4fce014485995b9361cffaa39bf29a21d856b8956f",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "lint"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "PASS_REGRESSION",
+      "evidence": {
+        "path": "platform/epilogik-shared-workflows/qe-results/report.json",
+        "sha256": "00b9524dc0b056952bc9031a7bdf8250e151fa276a3042b6aae581121a08c8f0",
+        "runId": "3b597273-a6c1-4925-96a9-0230b2125725",
+        "scope": "regression",
+        "gate": "PASS",
+        "gatePassed": true,
+        "finishedAt": "2026-12-04T03:47:36.004Z",
+        "durationMs": 23073,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "lint"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "3d2cd4c49d6dc1a1e6a379541fe054434e72efc0",
+        "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+        "configSha256": "620f75af23c9c1137db77e4fce014485995b9361cffaa39bf29a21d856b8956f",
+        "candidateMatch": true,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": true,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": []
+      }
+    },
+    {
+      "path": "platform/epilogik-ui",
+      "name": "epilogik-ui",
+      "role": "consumer",
+      "gitRevision": "34e9b30da0994557f1df6a21a3d54dbf7126d381",
+      "profile": "library",
+      "configPin": "0.4.0",
+      "configSha256": "a9a0d6bc1da2170847ff52beae2c1de3b54b73b35bcfd06de7bc73eebe24953f",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "typecheck",
+        "unit",
+        "accessibility"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "PASS_REGRESSION",
+      "evidence": {
+        "path": "platform/epilogik-ui/qe-results/report.json",
+        "sha256": "3e6364ba1c30e7a25dcb4beb26a51c82e769be10d595771516dd2ff1526ec2b8",
+        "runId": "64c2e1ff-33dc-460a-b68e-db21aa5248db",
+        "scope": "regression",
+        "gate": "PASS",
+        "gatePassed": true,
+        "finishedAt": "2026-12-04T02:47:34.876Z",
+        "durationMs": 1057939,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "build",
+          "typecheck",
+          "accessibility",
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "34e9b30da0994557f1df6a21a3d54dbf7126d381",
+        "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+        "configSha256": "a9a0d6bc1da2170847ff52beae2c1de3b54b73b35bcfd06de7bc73eebe24953f",
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": true
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": true,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": []
+      }
+    },
+    {
+      "path": "platform/shared-dotnet",
+      "name": "shared-dotnet",
+      "role": "consumer",
+      "gitRevision": "5f7f3c1a61d501d91b767c03660414c1a9ad0427",
+      "profile": "library",
+      "configPin": "0.4.0",
+      "configSha256": "de336ec977a999b86d2d15bc02ca6d2e6a839479d4cdd7014149d0a8f866ad39",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "PASS_REGRESSION",
+      "evidence": {
+        "path": "platform/shared-dotnet/qe-results/report.json",
+        "sha256": "a037103a6759bb97de8560d2ddb1f4733618694d3934894fec66efdda96e2b69",
+        "runId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+        "scope": "regression",
+        "gate": "PASS",
+        "gatePassed": true,
+        "finishedAt": "2026-12-04T02:28:40.494Z",
+        "durationMs": 1418498,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "build",
+          "unit",
+          "integration"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [
+          {
+            "id": "integration",
+            "status": "FAIL",
+            "reason": "timeout"
+          }
+        ],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "5f7f3c1a61d501d91b767c03660414c1a9ad0427",
+        "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+        "configSha256": "de336ec977a999b86d2d15bc02ca6d2e6a839479d4cdd7014149d0a8f866ad39",
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": true
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": true,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "products/ai/epilogik-ai",
+      "name": "epilogik-ai",
+      "role": "consumer",
+      "gitRevision": "06ba968219c19405f11ee67df57ca2315c5ca971",
+      "profile": "backend",
+      "configPin": "0.4.0",
+      "configSha256": "d2abcfea46eb6f652808be12662557879d20397a362b0fa4c89f55a7cca8cd8a",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "lint",
+        "typecheck",
+        "unit",
+        "integration"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/ai/epilogik-ai/qe-results/report.json",
+        "sha256": "4b33a7ee78e76672967113b6308151926366ef04977b5332771f7230b7451c04",
+        "runId": "ea24ebbe-5388-41a5-b0db-6fe0bae358b4",
+        "scope": "regression",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-04T03:54:10.660Z",
+        "durationMs": 288686,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "lint",
+          "typecheck",
+          "security",
+          "coverage",
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [
+          "integration"
+        ],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": false,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "06ba968219c19405f11ee67df57ca2315c5ca971",
+        "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+        "configSha256": "d2abcfea46eb6f652808be12662557879d20397a362b0fa4c89f55a7cca8cd8a",
+        "candidateMatch": true,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": false,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "products/crm/epilogik-crm",
+      "name": "epilogik-crm",
+      "role": "consumer",
+      "gitRevision": "2539f2a572af3913e0b2d2529ad92ad0d3de39ce",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "3448cf9bca28df7b00c489474fdbf47ec895e5ed86914435c772ca0036886283",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit",
+        "integration"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/crm/epilogik-crm/qe-results/report.json",
+        "sha256": "a466616bd305f4a186717537f584a5fa30602bdf54ef81bf6a275f2ba6dc9eda",
+        "runId": "90dcd816-26ca-4b4f-9919-92e1e22c35d4",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:27:10.937Z",
+        "durationMs": 174254,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "74bbbc5f36ad45b7bb8a5add0d0b09cb10f42af0",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": true,
+        "categories": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "path": "products/finance/epilogik-finance",
+      "name": "epilogik-finance",
+      "role": "consumer",
+      "gitRevision": "cc0b484340c591e784e574f8169d40f9b4214532",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "45cd52475a32f8989f93f310ab8d84bc3e03d13c7860425478966be83c68b85d",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit",
+        "integration"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/finance/epilogik-finance/qe-results/report.json",
+        "sha256": "1c06d33dbbc59b888c00187f6cfcebc67706f29e9b5d658bedba0577913878df",
+        "runId": "b0d92136-a314-44c1-a926-2a40c8bf76ea",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:38:58.009Z",
+        "durationMs": 686918,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "cc0b484340c591e784e574f8169d40f9b4214532",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": true,
+        "categories": [
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "path": "products/health/epilogik-health",
+      "name": "epilogik-health",
+      "role": "consumer",
+      "gitRevision": "f2e75c0e56160ef1171cfdc3fee2cf48df44694a",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "4d7d6dc260d10013d7a05a4e55c6f71bfde87c5febb151f8789ebf6af2dfc789",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit",
+        "integration"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/health/epilogik-health/qe-results/report.json",
+        "sha256": "e1e2b1398b354587c86ea354adaf00a0c80ed21432f1045a3e5176807f21ca6f",
+        "runId": "7a3f4977-c64a-4b30-a52d-73206cfcecbb",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:45:52.998Z",
+        "durationMs": 390366,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "1b7208330f82524c0c6b524294d60ed13a0cfdca",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": [
+          5
+        ]
+      }
+    },
+    {
+      "path": "products/lifeos/life-os-core",
+      "name": "life-os-core",
+      "role": "consumer",
+      "gitRevision": "4c9c65eb4e002aa3c4f1ac3a4598a93c4e2c367b",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "b62a9e5e680547390e2469f530b12fdcba1dbbedfcba9f1b4358b6962039c13c",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "lint",
+        "boundaries",
+        "architecture",
+        "unit",
+        "integration"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "PASS_REGRESSION",
+      "evidence": {
+        "path": "products/lifeos/life-os-core/qe-results/report.json",
+        "sha256": "992061d9a6c1d464579eb95b88be249a20d4f72a4b4df6e12343fff30fa13730",
+        "runId": "8a69d15f-9b93-4e30-a28a-7c5fe9570ddf",
+        "scope": "regression",
+        "gate": "PASS",
+        "gatePassed": true,
+        "finishedAt": "2026-12-04T04:00:22.669Z",
+        "durationMs": 959105,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "build",
+          "lint",
+          "boundaries",
+          "architecture",
+          "unit",
+          "integration"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "4c9c65eb4e002aa3c4f1ac3a4598a93c4e2c367b",
+        "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+        "configSha256": "b62a9e5e680547390e2469f530b12fdcba1dbbedfcba9f1b4358b6962039c13c",
+        "candidateMatch": true,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": true,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": false,
+        "categories": []
+      }
+    },
+    {
+      "path": "products/scheduleai/scheduleai-payments",
+      "name": "scheduleai-payments",
+      "role": "consumer",
+      "gitRevision": "55ed8ef9858812fa03e3eabfe86196024d63516b",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "393724d3b4df146c2b1df3fdf7862834c2bec7a21f8b8250f355b0f083684656",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/scheduleai/scheduleai-payments/qe-results/report.json",
+        "sha256": "4316690e450658fb5c3d0cee76bdfbd2c3ebd6266e410dfa715b8ef71911fa47",
+        "runId": "a37569e4-157e-465e-9d87-be0616ff9705",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:47:34.774Z",
+        "durationMs": 79307,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "55ed8ef9858812fa03e3eabfe86196024d63516b",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": true,
+        "categories": [
+          6
+        ]
+      }
+    },
+    {
+      "path": "products/scheduleai/scheduleai-platform",
+      "name": "scheduleai-platform",
+      "role": "consumer",
+      "gitRevision": "c59d4c15f08085ce96150e62267e216e1819d158",
+      "profile": "api",
+      "configPin": "0.4.0",
+      "configSha256": "d6953307c16917228aaa7dc538d2ae1818fd8ffbb1020c7581f59a7e8b08d174",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "unit"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/scheduleai/scheduleai-platform/qe-results/report.json",
+        "sha256": "04ebb2426e14b8c217eb671e3fe3fe285178a31b8194e518abf73e3840e0461b",
+        "runId": "6043ed07-67e9-4676-9166-7851794f6e99",
+        "scope": "quick",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-03T21:54:32.235Z",
+        "durationMs": 399720,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "unit"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "c59d4c15f08085ce96150e62267e216e1819d158",
+        "runtimeSha256": null,
+        "configSha256": null,
+        "candidateMatch": false,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "quick",
+        "toolchainBlocked": false,
+        "productDefectDetected": true,
+        "categories": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "path": "products/web/epilogik-web",
+      "name": "epilogik-web",
+      "role": "consumer",
+      "gitRevision": "22d014780cada66ff602fbe910d6b780939a9070",
+      "profile": "full-stack",
+      "configPin": "0.4.0",
+      "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+      "manifestPin": "0.4.0",
+      "mandatoryChecks": [
+        "build",
+        "lint",
+        "typecheck",
+        "boundaries",
+        "unit",
+        "e2e",
+        "contract"
+      ],
+      "placeholderMandatory": [],
+      "outcome": "FAIL",
+      "evidence": {
+        "path": "products/web/epilogik-web/qe-results/report.json",
+        "sha256": "041435dd2662982c057be0cf31aedba061eef5efa7c5df5dfa3c74e1856a0e2d",
+        "runId": "6daf9ca1-2ac4-48d2-be82-549143bb90d7",
+        "scope": "regression",
+        "gate": "FAIL",
+        "gatePassed": false,
+        "finishedAt": "2026-12-04T04:19:12.566Z",
+        "durationMs": 1432827,
+        "attempted": true,
+        "runnerCompleted": true,
+        "executedCheckIds": [
+          "build",
+          "lint",
+          "typecheck",
+          "contract",
+          "security",
+          "boundaries",
+          "unit",
+          "e2e"
+        ],
+        "incompleteRequiredCheckIds": [],
+        "optionalNonpassing": [
+          {
+            "id": "security",
+            "status": "FAIL",
+            "reason": "nonzero_exit"
+          }
+        ],
+        "applicationChecksCompleted": true,
+        "toolchainBlocked": false,
+        "reportedConsumerCommit": "22d014780cada66ff602fbe910d6b780939a9070",
+        "runtimeSha256": "f93bc9f2f00a613cbe5071e752b0328693344d5365b298f3c70ff12544919c64",
+        "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+        "candidateMatch": true,
+        "duplicateCommands": 0,
+        "mandatoryEvidenceFailures": 0,
+        "unchangedPath": false
+      },
+      "certification": {
+        "executionAttempted": true,
+        "runnerCompleted": true,
+        "applicationChecksCompleted": true,
+        "reportTripletValid": true,
+        "gatePassed": false,
+        "scope": "regression",
+        "toolchainBlocked": false,
+        "productDefectDetected": true,
+        "categories": [
+          6,
+          5
+        ]
+      }
+    }
+  ]
+}
