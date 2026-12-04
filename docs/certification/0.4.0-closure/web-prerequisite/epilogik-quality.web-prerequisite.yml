@@ -1,0 +1,67 @@
+standard: EQES
+standard_version: "1.0"
+eqes:
+  version: 0.4.0
+  source: workspace
+profile: full-stack
+gate_mode: observe
+application:
+  name: epilogik-web
+  type: full-stack
+  description: Unified Experience Platform host
+commands:
+  build: npm run build
+  lint: npm run lint
+  typecheck: npm run typecheck
+  boundaries: node ./node_modules/dependency-cruiser/bin/dependency-cruise.mjs
+    --config .dependency-cruiser.cjs --output-type json --output-to
+    qe-results/depcruise.json --validate apps packages
+  unit: npm run test:unit
+  contract: npm run test:contract
+  e2e: npm run test:e2e:local
+  security: npm audit --json > qe-results/npm-audit.json
+checks:
+  unit:
+    timeout_ms: 1800000
+  boundaries:
+    adapter: dependency-cruiser
+  security:
+    adapter: npm-audit
+  e2e:
+    adapter: playwright
+  typecheck:
+    adapter: typescript
+quality:
+  functional: required
+  typecheck: not_applicable
+  boundaries: not_applicable
+  contracts: required
+  accessibility: not_applicable
+  visual: not_applicable
+  responsive: not_applicable
+  performance: not_applicable
+  security: not_applicable
+  reliability: not_applicable
+  integration: not_applicable
+  lint: not_applicable
+  architecture: not_applicable
+  unit: not_applicable
+  contract: not_applicable
+  coverage: not_applicable
+ui:
+  base_url: ${QE_BASE_URL}
+  viewports:
+    - mobile
+    - desktop
+reporting:
+  directory: qe-results
+  formats:
+    - json
+    - html
+  include_environment_variables: false
+environment:
+  notes: Local e2e does not require Homelab. Structured ESLint/Vitest JSON
+    reporters are a follow-up for full native evidence on turbo tasks.
+  requires:
+    - node>=20
+    - playwright-chromium

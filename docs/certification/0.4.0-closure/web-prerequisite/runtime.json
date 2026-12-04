@@ -1,0 +1,7 @@
+{
+  "revision": "1ef2f8bb27cd907c7f557017134dace640c4f52e",
+  "sourceArchiveSha256": "0880aa0cc250bb2ccead87dd8b30646761ccdf232c96ea350074cff2f57e2ebd",
+  "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+  "source": "git archive of VERSION, runner sources/compiler config/package manifests, schemas, and host-qe; TypeScript build in an offline disposable Linux volume",
+  "priorGuard": "The mutable central runner had advanced to 0e9ce0598066b97354194b05d56c50633a120a0e00cd039f01760e4099825191. Rejected before running any consumer command."
+}

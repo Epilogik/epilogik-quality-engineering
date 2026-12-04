@@ -1,0 +1,136 @@
+{
+  "runId": "332df0fb-0b2b-43bb-bb86-fc14ab9431e2",
+  "scope": "regression",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+  "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+  "checks": [
+    {
+      "id": "build",
+      "status": "FAIL",
+      "required": true,
+      "exitCode": 1,
+      "reason": "nonzero_exit",
+      "summary": "Command failed with exit code 1. Assertion: path /suite/products/web/epilogik-web/apps/app."
+    },
+    {
+      "id": "lint",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "summary": "Command succeeded."
+    },
+    {
+      "id": "typecheck",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "summary": "TypeScript typecheck OK (0 errors). Command succeeded."
+    },
+    {
+      "id": "contract",
+      "status": "FAIL",
+      "required": true,
+      "exitCode": 1,
+      "reason": "assertion",
+      "summary": "Command failed with exit code 1. Test:  src/contract.test.ts > pinned epilogik-commerce contract > matches the committed sha256, so a re-pin is deliberate. Assertion: 'e74612dfe2dfc6f7593e58c292401aa357ff8…' to be 'b407f8ded749acaaf21b19c7bba7d9fcf491e…' // Object.is equality."
+    },
+    {
+      "id": "accessibility",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "missing_command",
+      "summary": "Optional axe-core check is not configured."
+    },
+    {
+      "id": "visual",
+      "status": "NOT_APPLICABLE",
+      "required": false,
+      "exitCode": null,
+      "reason": "not_applicable",
+      "summary": "Check \"visual\" marked not_applicable for this project profile/scope."
+    },
+    {
+      "id": "responsive",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "missing_command",
+      "summary": "Optional responsive: missing or placeholder command."
+    },
+    {
+      "id": "performance",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "missing_command",
+      "summary": "Optional lighthouse check is not configured."
+    },
+    {
+      "id": "security",
+      "status": "FAIL",
+      "required": false,
+      "exitCode": 1,
+      "reason": "nonzero_exit",
+      "summary": "Security policy failed: 4 critical finding(s) exceed policy (critical=4, high=14). Findings redacted from detailed listing. Command failed with exit code 1."
+    },
+    {
+      "id": "coverage",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "missing_command",
+      "summary": "Optional coverage: missing or placeholder command."
+    },
+    {
+      "id": "reliability",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "missing_command",
+      "summary": "Optional reliability: missing or placeholder command."
+    },
+    {
+      "id": "boundaries",
+      "status": "BLOCKED",
+      "required": true,
+      "exitCode": null,
+      "reason": "prerequisite",
+      "summary": "Not executed because dependency \"build\" failed or was blocked."
+    },
+    {
+      "id": "architecture",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "prerequisite",
+      "summary": "Not executed because dependency \"build\" failed or was blocked."
+    },
+    {
+      "id": "unit",
+      "status": "BLOCKED",
+      "required": true,
+      "exitCode": null,
+      "reason": "prerequisite",
+      "summary": "Not executed because dependency \"build\" failed or was blocked."
+    },
+    {
+      "id": "integration",
+      "status": "SKIPPED",
+      "required": false,
+      "exitCode": null,
+      "reason": "prerequisite",
+      "summary": "Not executed because dependency \"build\" failed or was blocked."
+    },
+    {
+      "id": "e2e",
+      "status": "BLOCKED",
+      "required": true,
+      "exitCode": null,
+      "reason": "prerequisite",
+      "summary": "Not executed because dependency \"build\" failed or was blocked."
+    }
+  ]
+}

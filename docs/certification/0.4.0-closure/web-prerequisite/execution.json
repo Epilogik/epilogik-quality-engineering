@@ -1,0 +1,26 @@
+{
+  "createdAt": "2026-12-04T03:04:29.857Z",
+  "image": "mcr.microsoft.com/playwright:v1.62.1-noble",
+  "imageId": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+  "toolchainImageId": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+  "runtime": "Native Linux Docker; native scripts/host-qe.mjs; no global or consumer HTTP(S) proxy",
+  "isolation": "Independent internal network, two raw TCP relays fixed to the listed genuine public TLS peers. No Docker socket, host ports, DB/service URL, test credentials or shared service mounts. Local Playwright uses its default localhost server with no Homelab suite.",
+  "routes": [
+    {
+      "host": "fonts.googleapis.com",
+      "upstream": "172.217.30.234",
+      "port": 443
+    },
+    {
+      "host": "fonts.gstatic.com",
+      "upstream": "172.217.30.131",
+      "port": 443
+    }
+  ],
+  "selected": [
+    "build",
+    "e2e"
+  ],
+  "selectionReason": "Not executed because dependency \"build\" failed or was blocked.",
+  "diagnosticConfig": "Unchanged selected product commands, adapters, timeouts, reporter and prerequisites. Disposable feature profile marks only out-of-scope checks not_applicable; report is not a full regression."
+}

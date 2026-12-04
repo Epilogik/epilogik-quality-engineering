@@ -1,0 +1,273 @@
+{
+  "standard": "EQES",
+  "schemaVersion": "1.2.0",
+  "standardVersion": "1.0",
+  "runnerVersion": "0.4.0",
+  "runId": "4b3c6e0e-b827-49a7-8824-aa991271490d",
+  "application": "epilogik-web",
+  "applicationType": "full-stack",
+  "profile": "full-stack",
+  "scope": "feature",
+  "target": "web-public-fonts-prerequisite-only",
+  "gateMode": "observe",
+  "gatePassed": false,
+  "processExitPolicy": "enforce",
+  "processExitCode": 1,
+  "startedAt": "2026-12-04T03:04:38.868Z",
+  "finishedAt": "2026-12-04T03:19:46.495Z",
+  "durationMs": 907654,
+  "repository": {
+    "remote": "https://github.com/Epilogik/epilogik-web.git",
+    "branch": "fix/web-suite-ui-guards",
+    "commit": "22d014780cada66ff602fbe910d6b780939a9070"
+  },
+  "environment": {
+    "platform": "linux",
+    "runtimeSha256": "d070086f50fa6b91fb9d2a06fb7de4b65e315f9f91939cd01ad4693d89ec7b4f",
+    "configSha256": "28b1793d6d68bc6349ad94ab0bfbeda9d7ff6adbcdabca8d9b2da9274178dd88",
+    "effectiveConfigSha256": "698f14de78483c178d529b1928f24f4c79efefc66b243cd2743e9a297664e9c2",
+    "node": "v22.23.5",
+    "cwd": "/suite/products/web/epilogik-web",
+    "detectedTools": [
+      "node:v22.23.5",
+      "npm:10.9.9"
+    ],
+    "prerequisites": [
+      {
+        "id": "node",
+        "declared": "node>=20",
+        "status": "PASS",
+        "expected": ">=20",
+        "detected": "22.23.5",
+        "summary": "node 22.23.5 satisfies \"node>=20\"."
+      },
+      {
+        "id": "playwright",
+        "declared": "playwright-chromium",
+        "status": "PASS",
+        "expected": "playwright present",
+        "detected": "1.62.1",
+        "summary": "Detected playwright: 1.62.1."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "build",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "build",
+      "command": "npm run build",
+      "adapter": "generic-command",
+      "status": "FAIL",
+      "summary": "Command timed out after 900000ms. Full log: /suite/products/web/epilogik-web/qe-results/logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log",
+      "exitCode": 1,
+      "durationMs": 904562,
+      "startedAt": "2026-12-04T03:04:41.825Z",
+      "finishedAt": "2026-12-04T03:19:46.417Z",
+      "reason": "timeout",
+      "failureCategory": "timeout",
+      "logPath": "/suite/products/web/epilogik-web/qe-results/logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log",
+      "excerpt": "• turbo 2.10.11\n\n\n> epilogik-web@0.1.0 build\n> turbo run build --filter=@epilogik/web-app\n\n\n   • Packages in scope: @epilogik/web-app\n   • Running build in 1 packages\n   • Remote caching disabled\n\n@epilogik/web-app:build: cache miss, executing e8db69754d84fcde\n@epilogik/web-app:build: \n@epilogik/web-app:build: > @epilogik/web-app@0.1.0 build\n@epilogik/web-app:build: > next build --webpack\n@epilogik/web-app:build: \n@epilogik/web-app:build: ▲ Next.js 16.2.11 (webpack)\n@epilogik/web-app:build: - Experiments (use with caution):\n@epilogik/web-app:build:   · optimizePackageImports\n@epilogik/web-app:build: \n@epilogik/web-app:build:   Creating an optimized production build ...\n@epilogik/web-app:build: ○ (serwist) The service worker will not be automatically registered, please call 'window.serwist.register()' in 'componentDidMount' or 'useEffect'.\n@epilogik/web-app:build: ✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...\n@epilogik/web-app:build: ✓ Compiled successfully in 12.8min\n@epilogik/web-app:build:   Running TypeScript ...\nShutting down Turborepo tasks...\nForce killed Turborepo tasks: @epilogik/web-app#build\n\n Tasks:    0 successful, 1 total\nCached:    0 cached, 1 total\n  Time:    15m0.785s",
+      "truncated": false,
+      "evidence": [
+        "/suite/products/web/epilogik-web/qe-results/logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log"
+      ]
+    },
+    {
+      "id": "lint",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "lint",
+      "command": "npm run lint",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"lint\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "typecheck",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "typecheck",
+      "command": "npm run typecheck",
+      "adapter": "typescript",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"typecheck\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "contract",
+      "dimension": "contracts",
+      "required": false,
+      "commandKey": "contract",
+      "command": "npm run test:contract",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"contract\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "accessibility",
+      "dimension": "accessibility",
+      "required": false,
+      "commandKey": "accessibility",
+      "adapter": "axe-core",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"accessibility\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "visual",
+      "dimension": "visual",
+      "required": false,
+      "commandKey": "visual",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"visual\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "responsive",
+      "dimension": "responsive",
+      "required": false,
+      "commandKey": "responsive",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"responsive\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "coverage",
+      "dimension": "coverage",
+      "required": false,
+      "commandKey": "coverage",
+      "adapter": "coverage",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"coverage\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "reliability",
+      "dimension": "reliability",
+      "required": false,
+      "commandKey": "reliability",
+      "adapter": "dotnet-test",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"reliability\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "boundaries",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "boundaries",
+      "command": "node ./node_modules/dependency-cruiser/bin/dependency-cruise.mjs --config .dependency-cruiser.cjs --output-type json --output-to qe-results/depcruise.json --validate apps packages",
+      "adapter": "dependency-cruiser",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"boundaries\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "architecture",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "architecture",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"architecture\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "unit",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "unit",
+      "command": "npm run test:unit",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"unit\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "integration",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "integration",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"integration\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "e2e",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "e2e",
+      "command": "npm run test:e2e:local",
+      "adapter": "playwright",
+      "status": "BLOCKED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    }
+  ],
+  "gate": "FAIL",
+  "gateReason": "Required check(s) failed: build",
+  "summary": {
+    "requiredFailed": [
+      "build"
+    ],
+    "requiredBlocked": [],
+    "optionalFailed": [],
+    "executed": 1,
+    "skipped": 0,
+    "blocked": 1,
+    "notApplicable": 12
+  },
+  "score": 0,
+  "scoreMeaning": "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+  "caveats": [
+    "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+    "A PASS is meaningful only for checks that were actually executed with valid evidence.",
+    "observe_compat exit 0 means the diagnostic process completed — not that the gate passed."
+  ],
+  "limitations": [
+    "Scope \"feature\" is not full certification. Only listed checks ran; omitted profile checks are not implied PASS."
+  ],
+  "configDiagnostics": [],
+  "correlatedFailures": [],
+  "executionCompleteness": {
+    "scopeIsFullCertification": false,
+    "omittedCheckIds": [
+      "performance",
+      "security"
+    ]
+  }
+}

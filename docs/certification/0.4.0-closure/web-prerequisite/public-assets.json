@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-04T03:04:34.723Z",
+  "tls": "Native Node HTTPS with default certificate verification; no DNS/TLS mock or font substitution",
+  "sources": {
+    "DM Sans": {
+      "stylesheet": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap",
+      "cssStatus": 200,
+      "cssSha256": "00c2e2a5dfd86dc32d6b755c9f298fd60a1ead92ccc67c2d052c53eddce5f300",
+      "fontUrl": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
+      "fontStatus": 200,
+      "fontSignature": "wOF2",
+      "fontBytes": 36932,
+      "fontSha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    "Outfit": {
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=swap",
+      "cssStatus": 200,
+      "cssSha256": "ace444062085d2b63b7094057a7171cb983bfae7d536fb40c2eafac1d3f45cd5",
+      "fontUrl": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yO4a0Ew.woff2",
+      "fontStatus": 200,
+      "fontSignature": "wOF2",
+      "fontBytes": 14140,
+      "fontSha256": "8cfe15c2c6de6ef8efff3eedbd52a383ac9ef23d6c23f6cd9f9b838f5f37dc36"
+    }
+  }
+}

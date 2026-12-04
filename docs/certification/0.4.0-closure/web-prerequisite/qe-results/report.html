@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>EQES Report — epilogik-web</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;max-width:1280px;margin:2rem auto;padding:0 1rem;color:#111}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border:1px solid #ddd;padding:.55rem;text-align:left;vertical-align:top}
+pre{white-space:pre-wrap;margin:0;font-size:13px;max-width:640px}
+.excerpt{margin-top:.4rem;background:#f6f6f6;padding:.4rem;border:1px solid #eee}
+.gate{font-size:1.35rem;font-weight:700}
+.meta{color:#444}
+.warn{background:#fff8e6;border:1px solid #e6d9a8;padding:.75rem 1rem;margin:1rem 0}
+.pass{color:#0a7a2f}.fail{color:#a11}.blocked{color:#8a5a00}
+</style>
+<h1>Epilogik Quality Engineering Report</h1>
+<p class="meta">Application: <strong>epilogik-web</strong> (full-stack) · Profile: full-stack · Scope: feature · Gate mode: observe</p>
+<p class="meta">Run: 4b3c6e0e-b827-49a7-8824-aa991271490d · Schema 1.2.0 · EQES 1.0 · Runner 0.4.0</p>
+<p class="gate fail">Gate: FAIL · gatePassed=false</p>
+<p>Required check(s) failed: build</p>
+<div class="warn">
+<strong>Process exit policy:</strong> enforce → processExitCode=1.
+ Enforce mode: nonzero exit means the quality gate did not pass.
+</div>
+<p class="meta">Duration: 907654 ms · Started: 2026-12-04T03:04:38.868Z · Finished: 2026-12-04T03:19:46.495Z</p>
+<p class="meta">Repo: https://github.com/Epilogik/epilogik-web.git · fix/web-suite-ui-guards @ 22d014780cad</p>
+<p class="meta">Tools: node:v22.23.5, npm:10.9.9</p>
+<p class="meta">Informational score: 0 — Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.</p>
+<h2>Required outcomes</h2>
+<ul>
+<li>Required failed: build</li>
+<li>Required blocked: <em>none</em></li>
+<li>Executed / skipped / blocked / N/A: 1 / 0 / 1 / 12</li>
+</ul>
+<h2>Prerequisites</h2><ul><li><strong>PASS</strong> node&gt;=20 — node 22.23.5 satisfies &quot;node&gt;=20&quot;.</li><li><strong>PASS</strong> playwright-chromium — Detected playwright: 1.62.1.</li></ul>
+<table>
+<thead><tr><th>Check</th><th>Dimension</th><th>Requiredness</th><th>Adapter</th><th>Status</th><th>Duration (ms)</th><th>Exit</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td>build</td>
+<td>functional</td>
+<td>Required</td>
+<td>generic-command</td>
+<td>FAIL</td>
+<td>904562</td>
+<td>1</td>
+<td>
+<pre class="summary">Command timed out after 900000ms. Full log: /suite/products/web/epilogik-web/qe-results/logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log</pre>
+<div class="log"><a href="./logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log">logs/4b3c6e0e-b827-49a7-8824-aa991271490d/build.log</a></div><pre class="excerpt">• turbo 2.10.11
+
+
+&gt; epilogik-web@0.1.0 build
+&gt; turbo run build --filter=@epilogik/web-app
+
+
+   • Packages in scope: @epilogik/web-app
+   • Running build in 1 packages
+   • Remote caching disabled
+
+@epilogik/web-app:build: cache miss, executing e8db69754d84fcde
+@epilogik/web-app:build: 
+@epilogik/web-app:build: &gt; @epilogik/web-app@0.1.0 build
+@epilogik/web-app:build: &gt; next build --webpack
+@epilogik/web-app:build: 
+@epilogik/web-app:build: ▲ Next.js 16.2.11 (webpack)
+@epilogik/web-app:build: - Experiments (use with caution):
+@epilogik/web-app:build:   · optimizePackageImports
+@epilogik/web-app:build: 
+@epilogik/web-app:build:   Creating an optimized production build ...
+@epilogik/web-app:build: ○ (serwist) The service worker will not be automatically registered, please call &#39;window.serwist.register()&#39; in &#39;componentDidMount&#39; or &#39;useEffect&#39;.
+@epilogik/web-app:build: ✓ (serwist) Bundling the service worker script with the URL &#39;/sw.js&#39; and the scope &#39;/&#39;...
+@epilogik/web-app:build: ✓ Compiled successfully in 12.8min
+@epilogik/web-app:build:   Running TypeScript ...
+Shutting down Turborepo tasks...
+Force killed Turborepo tasks: @epilogik/web-app#build
+
+ Tasks:    0 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    15m0.785s</pre>
+</td>
+</tr><tr>
+<td>lint</td>
+<td>functional</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;lint&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>typecheck</td>
+<td>functional</td>
+<td>Optional</td>
+<td>typescript</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;typecheck&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>contract</td>
+<td>contracts</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;contract&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>accessibility</td>
+<td>accessibility</td>
+<td>Optional</td>
+<td>axe-core</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;accessibility&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>visual</td>
+<td>visual</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;visual&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>responsive</td>
+<td>responsive</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;responsive&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>coverage</td>
+<td>coverage</td>
+<td>Optional</td>
+<td>coverage</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;coverage&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>reliability</td>
+<td>reliability</td>
+<td>Optional</td>
+<td>dotnet-test</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;reliability&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>boundaries</td>
+<td>architecture</td>
+<td>Optional</td>
+<td>dependency-cruiser</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;boundaries&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>architecture</td>
+<td>architecture</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;architecture&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>unit</td>
+<td>functional</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;unit&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>integration</td>
+<td>functional</td>
+<td>Optional</td>
+<td>generic-command</td>
+<td>NOT_APPLICABLE</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Check &quot;integration&quot; marked not_applicable for this project profile/scope.</pre>
+
+</td>
+</tr><tr>
+<td>e2e</td>
+<td>functional</td>
+<td>Required</td>
+<td>playwright</td>
+<td>BLOCKED</td>
+<td>0</td>
+<td>—</td>
+<td>
+<pre class="summary">Not executed because dependency &quot;build&quot; failed or was blocked.</pre>
+
+</td>
+</tr></tbody>
+</table>
+<h2>Limitations</h2>
+<ul><li>Scope &quot;feature&quot; is not full certification. Only listed checks ran; omitted profile checks are not implied PASS.</li></ul>
+<h2>Caveats</h2>
+<ul><li>Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.</li><li>A PASS is meaningful only for checks that were actually executed with valid evidence.</li><li>observe_compat exit 0 means the diagnostic process completed — not that the gate passed.</li></ul>
+<p><strong>Note:</strong> PASS means the configured command ran and exited 0 with captured evidence. Missing required results are BLOCKED, never PASS. The informational score never overrides the gate. Scope <code>feature</code> is not full certification.</p>
+</html>

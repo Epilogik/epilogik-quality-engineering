@@ -1,0 +1,7 @@
+# Keep the captured EQES evidence byte-identical across checkouts.
+/qe-results/** -text
+/*.json -text
+/*.log -text
+/*.yml -text
+/README.md text eol=lf
+/SHA256SUMS text eol=lf
