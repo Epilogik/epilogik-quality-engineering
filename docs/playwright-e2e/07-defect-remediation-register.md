@@ -9,6 +9,7 @@ Separate **product** defects from **EQES platform** defects. Platform changes to
 | PW-EQES-003 | coverage | epilogik-web | Hermetic a11y/responsive/reliability gaps for signed-out surfaces | corrected (new specs) | `eqes-local-*.spec.ts` |
 | PW-EQES-004 | platform-constraint | EQES 0.4.0 | `checks.reliability` hard-requires adapter=`dotnet-test`; browser reliability cannot use native Playwright adapter without candidate change | documented workaround: fold into `commands.e2e`; quality.reliability=not_applicable | `runner/src/runner.ts` |
 | PW-EQES-005 | integration | epilogik-web | Declaring `environment.requires: playwright-chromium` blocked all e2e/a11y/visual/responsive checks before `eqes-ensure-playwright.mjs` could install browsers (run `1fb15f75…`) | corrected: require only `node>=20`; ensure script + adapter fail-closed | `qe-results/report.json` |
+| PW-EQES-006 | test-infra | epilogik-web | `playwright.config.ts` used `import.meta.url`; Playwright loaded config as CJS → SyntaxError (run `a4a46c39…`) | corrected: env-based JSON path, no import.meta | accessibility/visual/e2e logs |
 | PW-RUN-* | product | (fill on failure) | Application defects found during EQES Playwright runs | open/fixed/verified | `qe-results/` |
 
 ## Platform defects (approval required before candidate change)
