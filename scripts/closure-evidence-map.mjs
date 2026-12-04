@@ -1,7 +1,7 @@
 import {dirname,join,relative} from "node:path";
 import {requirements} from "./closure-requirements.mjs";
 import {sha,tally,tallyRequirements} from "./closure-accounting.mjs";
-import {advancedReceipts,all,commit,consumerBytes,currentConsumer,digest,faultControls,measuredCapability,pilotControls,positive,reportAt,store,tapCases} from "./closure-proof.mjs";
+import {advancedReceipts,all,commit,consumerBytes,currentConsumer,digest,failedDependencyRun,faultControls,measuredCapability,pilotControls,positive,reportAt,store,tapCases} from "./closure-proof.mjs";
 import {benchmark,capabilityControls,classifiedCurrent,cleanProof,historicalDefects,imageInventory,pythonRestore,semanticProof} from "./closure-workstreams.mjs";
 
 // Each expression refers to a named executed assertion, not a test filename.
@@ -186,7 +186,7 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
     if(li.tests.some(t=>/locali[sz]ation/i.test(t.testName)) && li.tests.filter(t=>/locali[sz]ation/i.test(t.testName)).every(t=>t.outcome==="Passed"))
       verify("BE-05",le);
     const html=ws.text(join(dirname(row(life).evidence.path),"report.html"));
-    if(verified("BE-04") && verified("BE-03") && html.includes(lr.runId) && html.includes(`gatePassed=${lr.gatePassed}`) &&
+    if(lr.environment.runtimeSha256===runtime && verified("BE-04") && verified("BE-03") && html.includes(lr.runId) && html.includes(`gatePassed=${lr.gatePassed}`) &&
       positive(lr.durationMs) && lr.checks.some(c=>c.id==="build" && c.status==="PASS"))verify("FINAL-PATCH-31",le);
   }
   const ar=raw("epilogik-audit"),ac=ar?.checks.find(c=>c.required && c.id==="unit" && c.adapter==="dotnet-test" &&
@@ -194,7 +194,8 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
   const auditRefusal=ac && ar.scope==="regression" && ar.gate==="BLOCKED" && ar.environment.prerequisites?.some(p=>p.id==="docker-api" && p.status==="PASS") &&
     ar.checks.some(c=>c.id==="build" && c.required && c.status==="PASS") &&
     consumerBytes(ws,row("epilogik-audit"),ar,ac.logPath)?.includes("A total of 1 test files matched");
-  const evaluated=n=>(complete(n) || (n===ai && nativePython) || (n===life && lifeNative) || (n==="epilogik-audit" && auditRefusal)) && raw(n).checks.some(c=>{
+  const evaluated=n=>(complete(n) || failedDependencyRun(raw(n),p=>consumerBytes(ws,row(n),raw(n),p)) ||
+    (n===ai && nativePython) || (n===life && lifeNative) || (n==="epilogik-audit" && auditRefusal)) && raw(n).checks.some(c=>{
     if(!c.required || !Number.isInteger(c.exitCode) || !["PASS","FAIL"].includes(c.status) || !c.command || !c.logPath)return false;
     const r=raw(n),local=relative(r.environment.cwd,c.logPath);
     if(!local.startsWith(`qe-results/logs/${r.runId}/`))return false;

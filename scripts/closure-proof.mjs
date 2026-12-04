@@ -64,6 +64,25 @@ export function consumerBytes(ws,row,r,producerPath,expected){
   return null;
 }
 
+// A regression can prove the platform stopped at a failed dependency without
+// proving the downstream consumer tests ran. Require the actual upstream log.
+export function failedDependencyRun(r,read){
+  if(r?.scope!=="regression" || r.gate!=="FAIL" || r.gatePassed!==false ||
+     !r.environment?.prerequisites?.every(p=>p.status==="PASS"))return false;
+  const required=r.checks.filter(c=>c.required),failed=required.filter(c=>c.status==="FAIL");
+  if(!failed.length || !required.some(c=>c.status==="BLOCKED"))return false;
+  const causes=new Set();
+  for(const c of failed){
+    if(!Number.isInteger(c.exitCode)||c.exitCode===0 || !c.command || !c.logPath ||
+        !["nonzero_exit","assertion","compilation"].includes(c.reason))return false;
+    const log=read(c.logPath)?.toString()??"";
+    if(!log.includes(`# command: ${c.command}`)||!log.includes("# started:")||!log.includes("# finished:"))return false;
+    causes.add(c.id);
+  }
+  return required.every(c=>["PASS","FAIL"].includes(c.status) || (c.status==="BLOCKED" && c.reason==="prerequisite" &&
+    c.exitCode===null && causes.has(/^Not executed because dependency "([^"]+)" failed or was blocked\.$/.exec(c.summary)?.[1])));
+}
+
 // Keep member names relative to the producing checkout. Stream a single
 // declared member to stdout; never unpack an evidence archive onto the host.
 function member(path,key) {

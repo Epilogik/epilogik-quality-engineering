@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname,join} from "node:path";
 import {sha} from "../../scripts/closure-accounting.mjs";
 import {evidenceMap} from "../../scripts/closure-evidence-map.mjs";
-import {advancedReceipts,store} from "../../scripts/closure-proof.mjs";
+import {advancedReceipts,failedDependencyRun,store} from "../../scripts/closure-proof.mjs";
 import {capabilityControls,classifiedCurrent,cleanProof} from "../../scripts/closure-workstreams.mjs";
 import {unaffectedRegression} from "../../scripts/closure-reader-impact.mjs";
 
@@ -47,6 +47,17 @@ test("reader-only patch cannot carry an affected, unknown, quick, or different-r
   assert.equal(unaffectedRegression({...r,checks:[{...r.checks[0],id:"reliability",adapter:"dotnet-test"}]},tr),false);
   assert.equal(unaffectedRegression({...r,scope:"quick"},tr),false);
   assert.equal(unaffectedRegression(r,{...tr,previous:tr.current}),false);
+});
+test("a logged failing upstream proves its dependent was refused, not that dependent tests ran",()=>{
+  const r=run("web"),up={...r.checks[0],id:"build",command:"npm run build",status:"FAIL",reason:"nonzero_exit",exitCode:1};
+  const down={id:"e2e",required:true,status:"BLOCKED",reason:"prerequisite",exitCode:null,summary:'Not executed because dependency "build" failed or was blocked.'};
+  Object.assign(r,{gate:"FAIL",gatePassed:false,checks:[up,down]});r.environment.prerequisites=[{status:"PASS"}];
+  const read=()=>Buffer.from("# command: npm run build\n# started: 2026-01-01\n# finished: 2026-01-01");
+  assert.ok(failedDependencyRun(r,read));assert.equal(down.exitCode,null);
+  assert.equal(failedDependencyRun(r,()=>null),false);
+  assert.equal(failedDependencyRun({...r,checks:[{...up,reason:"timeout"},down]},read),false);
+  assert.equal(failedDependencyRun({...r,checks:[up,{...down,summary:down.summary.replace("build","other")}]},read),false);
+  assert.equal(failedDependencyRun({...r,environment:{prerequisites:[{status:"BLOCKED"}]}},read),false);
 });
 test("closure evidence: empty inventories and free-standing PASS markers certify nothing",t=>{
   const {params,put}=fixture(t);put("product-defects.json",{outcome:"PASS"});put("execution-optimization-benchmark.md","PASS");
