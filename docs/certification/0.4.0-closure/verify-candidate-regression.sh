@@ -5,8 +5,13 @@ central=${1:-/eqes}
 out=docs/certification/0.4.0-closure
 cd "$central"
 candidate="$central/$out/local-candidate.json"
-commit=$(node -p 'require(process.argv[1]).commit' "$candidate")
-expected=$(node -p 'require(process.argv[1]).runtimeSha256' "$candidate")
+if [[ $# == 3 ]]; then
+  commit=$2; expected=$3
+  [[ $commit =~ ^[0-9a-f]{40}$ && $expected =~ ^[0-9a-f]{64}$ ]]
+else
+  commit=$(node -p 'require(process.argv[1]).commit' "$candidate")
+  expected=$(node -p 'require(process.argv[1]).runtimeSha256' "$candidate")
+fi
 tree=$(git -c safe.directory="$central" rev-parse --verify "${commit}^{tree}")
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT

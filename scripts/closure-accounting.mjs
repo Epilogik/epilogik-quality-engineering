@@ -105,6 +105,7 @@ export function inventory(workspace, central, runtime) {
       row.evidence = {path:relative(workspace,join(out,"report.json")), sha256:sha(readFileSync(join(out,"report.json"))),
         runId:report.runId, scope:report.scope, gate:status, gatePassed:report.gatePassed, finishedAt:report.finishedAt,durationMs:report.durationMs,
         attempted:true,runnerCompleted:true,executedCheckIds:applied.map(c=>c.id),incompleteRequiredCheckIds:unfinished.map(c=>c.id),
+        optionalNonpassing:report.checks.filter(c=>!c.required && ["FAIL","BLOCKED"].includes(c.status)).map(c=>({id:c.id,status:c.status,reason:c.reason??null})),
         applicationChecksCompleted:!missingTool && applied.length>0 && unfinished.length===0,
         toolchainBlocked:missingTool || report.environment.prerequisites?.some(p=>["BLOCKED","FAIL"].includes(p.status)) || false,
         reportedConsumerCommit:report.repository?.commit??null, runtimeSha256:report.environment.runtimeSha256 || null, configSha256:report.environment.configSha256 || null,
