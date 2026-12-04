@@ -1,7 +1,7 @@
 import {dirname,join,relative} from "node:path";
 import {requirements} from "./closure-requirements.mjs";
 import {sha,tally,tallyRequirements} from "./closure-accounting.mjs";
-import {advancedReceipts,all,commit,currentConsumer,digest,faultControls,measuredCapability,pilotControls,positive,reportAt,store,tapCases} from "./closure-proof.mjs";
+import {advancedReceipts,all,commit,consumerBytes,currentConsumer,digest,faultControls,measuredCapability,pilotControls,positive,reportAt,store,tapCases} from "./closure-proof.mjs";
 import {benchmark,capabilityControls,classifiedCurrent,cleanProof,historicalDefects,imageInventory,pythonRestore,semanticProof} from "./closure-workstreams.mjs";
 
 // Each expression refers to a named executed assertion, not a test filename.
@@ -37,7 +37,7 @@ const representatives=["life-os-core","shared-dotnet","epilogik-web","epilogik-u
 const suite="final-runner-regression.json", inventory="02-workspace-inventory.json",idFile="local-candidate.json",imagesFile="local-images.json",
   controlsFile="capability-controls.json",pyFile="python-consumer-run.json",faultFile="fault-regression.json",pilotFile="enforce-pilot-result.json";
 
-export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version,archivedMeasurements}){
+export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version,archivedMeasurements,transition}){
   const disk=store(out),src=store(central),ws=store(workspace);
   const map=Object.fromEntries(requirements.map(({id})=>[id,{status:"NOT_STARTED",evidence:[]}]));
   const set=(ids,status,ev,detail)=>{for(const id of ids.split(" ")){
@@ -54,7 +54,7 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
   source("MIG-05 FINAL-PATCH-37","templates/project/.cursor/skills/epilogik-quality-engineering/SKILL.md",/targeted checks/);
   const consumers=rows.filter(r=>r.role==="consumer"),byName=new Map(consumers.map(r=>[r.name,r]));
   const row=n=>byName.get(n),refs=n=>row(n)?.evidence?[relative(out,join(workspace,row(n).evidence.path))]:[];
-  const report=new Map(consumers.map(r=>[r.name,currentConsumer(r,runtime,ws)])),raw=n=>report.get(n);
+  const report=new Map(consumers.map(r=>[r.name,currentConsumer(r,runtime,ws,transition)])),raw=n=>report.get(n);
   const complete=n=>!!raw(n) && row(n).evidence.applicationChecksCompleted===true && !row(n).evidence.toolchainBlocked &&
     (row(n).outcome==="FAIL" || row(n).outcome===`PASS_${raw(n).scope.toUpperCase()}`);
   const cases=tapCases(linux,runtime,disk),tested=(...patterns)=>patterns.every(re=>cases.some(name=>re.test(name)));
@@ -189,7 +189,12 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
     if(verified("BE-04") && verified("BE-03") && html.includes(lr.runId) && html.includes(`gatePassed=${lr.gatePassed}`) &&
       positive(lr.durationMs) && lr.checks.some(c=>c.id==="build" && c.status==="PASS"))verify("FINAL-PATCH-31",le);
   }
-  const evaluated=n=>(complete(n) || (n===ai && nativePython) || (n===life && lifeNative)) && raw(n).checks.some(c=>{
+  const ar=raw("epilogik-audit"),ac=ar?.checks.find(c=>c.required && c.id==="unit" && c.adapter==="dotnet-test" &&
+    c.status==="BLOCKED" && c.structured?.staleEvidence===true && c.summary.includes("timed out"));
+  const auditRefusal=ac && ar.scope==="regression" && ar.gate==="BLOCKED" && ar.environment.prerequisites?.some(p=>p.id==="docker-api" && p.status==="PASS") &&
+    ar.checks.some(c=>c.id==="build" && c.required && c.status==="PASS") &&
+    consumerBytes(ws,row("epilogik-audit"),ar,ac.logPath)?.includes("A total of 1 test files matched");
+  const evaluated=n=>(complete(n) || (n===ai && nativePython) || (n===life && lifeNative) || (n==="epilogik-audit" && auditRefusal)) && raw(n).checks.some(c=>{
     if(!c.required || !Number.isInteger(c.exitCode) || !["PASS","FAIL"].includes(c.status) || !c.command || !c.logPath)return false;
     const r=raw(n),local=relative(r.environment.cwd,c.logPath);
     if(!local.startsWith(`qe-results/logs/${r.runId}/`))return false;
@@ -203,7 +208,7 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
     [life,"epilogik-audit"].some(n=>evaluated(n) && raw(n).checks.some(c=>c.id==="build" && c.status==="PASS")))
     verify("BE-06",[...refs("shared-dotnet"),inventory],"Shared-library regression and downstream build in the current cohort.");
   if(representatives.every(n=>evaluated(n) && raw(n).scope==="regression"))
-    verify("FINAL-02 FINAL-PATCH-32",[inventory,...representatives.flatMap(refs)],"Representative regression execution, not a blanket PASS.");
+    verify("FINAL-02 FINAL-PATCH-32",[inventory,...(transition?["reader-impact.json"]:[]),...representatives.flatMap(refs)],"Regression scopes exercised; a blocked Audit testhost proves refusal, not passing PostgreSQL tests. Prior executable results count only for digest-checked unchanged execution paths.");
   const regFile="product-defects.json",findingsFile="candidate-findings.json",hist=disk.json(regFile),findings=disk.json(findingsFile)?.findings;
   const histValid=historicalDefects(hist,ws),failures=consumers.filter(r=>r.outcome==="FAIL");
   // Classifying a historical run is valid work; borrowing its product

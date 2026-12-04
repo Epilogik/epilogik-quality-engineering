@@ -8,6 +8,7 @@ import {sha} from "../../scripts/closure-accounting.mjs";
 import {evidenceMap} from "../../scripts/closure-evidence-map.mjs";
 import {advancedReceipts,store} from "../../scripts/closure-proof.mjs";
 import {capabilityControls,classifiedCurrent,cleanProof} from "../../scripts/closure-workstreams.mjs";
+import {unaffectedRegression} from "../../scripts/closure-reader-impact.mjs";
 
 const runtime="a".repeat(64),version="0.4.0",revision="b".repeat(40);
 function fixture(t){
@@ -36,6 +37,16 @@ test("closure evidence: frozen restore manifest, not checkout line endings or a 
   const check=r=>cleanProof(r,{path:"consumer"},d);
   assert.equal(check(receipt),"PASS");assert.equal(check({...receipt,manifestSha256:sha(d.bytes("consumer/package-lock.json"))}),null);
   assert.equal(check({...receipt,commit:"0".repeat(40)}),null);
+});
+test("reader-only patch cannot carry an affected, unknown, quick, or different-runtime execution",()=>{
+  const r=run("sample"),tr={previous:runtime,current:"e".repeat(64)};
+  r.checks[0].adapter="generic-command";
+  assert.ok(unaffectedRegression(r,tr));
+  for(const adapter of ["pytest","ruff","pyright","coverage","unproven"])
+    assert.equal(unaffectedRegression({...r,checks:[{...r.checks[0],adapter}]},tr),false);
+  assert.equal(unaffectedRegression({...r,checks:[{...r.checks[0],id:"reliability",adapter:"dotnet-test"}]},tr),false);
+  assert.equal(unaffectedRegression({...r,scope:"quick"},tr),false);
+  assert.equal(unaffectedRegression(r,{...tr,previous:tr.current}),false);
 });
 test("closure evidence: empty inventories and free-standing PASS markers certify nothing",t=>{
   const {params,put}=fixture(t);put("product-defects.json",{outcome:"PASS"});put("execution-optimization-benchmark.md","PASS");

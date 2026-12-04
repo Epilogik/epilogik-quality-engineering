@@ -6,6 +6,7 @@ import { checkCandidate, inventory, json, sha, tally, tallyRequirements } from "
 import { requirements } from "./closure-requirements.mjs";
 import { evidenceMap } from "./closure-evidence-map.mjs";
 import { advancedReceipts, store } from "./closure-proof.mjs";
+import { readerTransition, unaffectedRegression } from "./closure-reader-impact.mjs";
 import { runtimeFingerprint } from "../runner/dist/runtime-identity.js";
 if(process.platform!=="linux") throw new Error("Generate closure records in the Linux execution environment");
 const central=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -27,9 +28,16 @@ const pilot=data("enforce-pilot-result.json");
 const candidateRecord=data("local-candidate.json");
 const candidateIntegrity=checkCandidate(candidateRecord,central,version,runtime);
 const candidate=candidateIntegrity.verified?candidateRecord:null;
+const transition=readerTransition(central,data("reader-baseline.json"),candidate);
+if(transition)write("reader-impact.json",transition);
+for(const row of rows.filter(r=>r.evidence)){
+  const e=row.evidence;
+  e.unchangedPath=!!transition && !e.candidateMatch && e.configSha256===row.configSha256 &&
+    unaffectedRegression(json(join(workspace,e.path)),transition);
+}
 const lifeInventory=data("lifeos-test-inventory.json");
 const archivedMeasurements=advancedReceipts(store(out),runtime);
-const diskVerdicts=evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version,archivedMeasurements});
+const diskVerdicts=evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version,archivedMeasurements,transition});
 if(Object.keys(diskVerdicts).some(id=>!requirements.some(r=>r.id===id))) throw new Error("Unknown requirement in evidence mapping");
 const rtm=requirements.map(r=>({...r,...diskVerdicts[r.id]}));
 for(const r of rtm) for (const e of r.evidence) {
@@ -39,11 +47,11 @@ const req=tallyRequirements(rtm);
 const selected=name=>rows.find(r=>r.name===name)?.evidence;
 const effects=Object.fromEntries(["life-os-core","epilogik-ui","epilogik-web","shared-dotnet","epilogik-ai","epilogik-contracts","epilogik-infra","epilogik-shared-workflows","epilogik-audit"].map(name=>{
   const e=selected(name);
-  return [name,e?{scope:e.scope,gate:e.gate,candidateMatch:e.candidateMatch}:null];
+  return [name,e?{scope:e.scope,gate:e.gate,candidateMatch:e.candidateMatch,unchangedPath:e.unchangedPath}:null];
 }));
 const dashboard={version,generatedAt:new Date().toISOString(),runtimeSha256:runtime,requirements:req,repositories:repos,operatingSystems:["linux"],
   runnerRegression:linux, faultRegression:faults?.summary||null, controlledEnforcement:pilot?.runtimeSha256===runtime?pilot.ok:null,
-  candidate,candidateIntegrity,
+  candidate,candidateIntegrity,readerTransition:transition,
   reportedDuplicateCommands:rows.reduce((n,r)=>n+(r.evidence?.duplicateCommands||0),0),
   lifeosUnintendedOverlap:lifeInventory?.runId===selected("life-os-core")?.runId?lifeInventory?.unintendedOverlapCount??null:null,
   webMandatoryEvidenceFailures:selected("epilogik-web")?.mandatoryEvidenceFailures??null,
@@ -90,7 +98,8 @@ const certified=id=>status(id)==="VERIFIED"?"CERTIFIED":status(id)==="BLOCKED"?"
 const advanced=archivedMeasurements.filter(x=>x.name==="life-os-core" && x.id==="coverage")
   .map(x=>data(x.evidence[0])).sort((a,b)=>a.finishedAt.localeCompare(b.finishedAt)).at(-1);
 const lines=advanced?.measured?.find(c=>c.id==="coverage"&&c.status==="PASS")?.structured?.metrics?.lines;
-const applicationVerdict=r=>!r?.evidence?.candidateMatch?"NOT CERTIFIED":r.outcome==="BLOCKED"?"BLOCKED":r.evidence.gatePassed?"CERTIFIED WITH EXPLICIT LIMITATIONS":"NOT CERTIFIED";
+const applicationVerdict=r=>r?.outcome==="BLOCKED"?"BLOCKED":!(r?.evidence?.candidateMatch||r?.evidence?.unchangedPath)?"NOT CERTIFIED":r.evidence.gatePassed?"CERTIFIED WITH EXPLICIT LIMITATIONS":"NOT CERTIFIED";
+const basis=e=>e.candidateMatch?"this runtime":e.unchangedPath?"prior runtime; unchanged path":"historical";
 dashboard.verdicts={
   "Central runner":certified("FINAL-PATCH-29"),"Linux execution runtime":certified("CORE-10"),
   "Standard capability environment":certified("FINAL-PATCH-25"),"Python capability environment":certified("FINAL-PATCH-06"),
@@ -123,6 +132,7 @@ dashboard.finalMetrics={
   "Clean restore certification":cleanRecords.map(r=>`${r.file}: ${r.outcome}`).join("; ")||null,
   "Discovered repositories":repos.repositories,"Applicable consumers":repos.consumers,
   "Consumers with completed execution":consumers.filter(r=>r.certification.applicationChecksCompleted).length,"Completed diagnostic reports (includes BLOCKED)":repos.evaluated,"Consumers with regression PASS":repos.regression,
+  "Exact candidate runtime and config":repos.matchingCandidate,"Prior runtime with verified unchanged path":consumers.filter(r=>r.evidence?.unchangedPath).length,
   "Consumers with quick PASS":repos.quick,"Consumers with product FAIL":knownFailures.length,
   "Other FAIL gates (fixture-only or not yet attributed)":repos.failed-knownFailures.length,
   "Consumers blocked by toolchain":rows.filter(r=>r.outcome==="BLOCKED" && r.evidence?.toolchainBlocked).length,
@@ -132,7 +142,7 @@ dashboard.finalMetrics={
   "LifeOS tests failed":unique?.failed??null,"LifeOS tests skipped":unique?.skipped??null,
   "LifeOS coverage":lines?`${lines.covered}/${lines.total} lines; targeted ${advanced.target||advanced.scope}, ${advanced.runId}; not whole-solution coverage`:null,"LifeOS execution duration (ms)":lifeRun?.durationMs??null,
   "Shared .NET regression gate":selected("shared-dotnet")?.scope==="regression"?selected("shared-dotnet").gate:null,
-  ...Object.fromEntries(["epilogik-web","epilogik-ui","epilogik-ai"].map(name=>[`${name} gate and scope`,effects[name]?`${effects[name].gate} (${effects[name].scope}; ${effects[name].candidateMatch?"this runtime":"historical"})`:null])),
+  ...Object.fromEntries(["epilogik-web","epilogik-ui","epilogik-ai"].map(name=>[`${name} gate and scope`,effects[name]?`${effects[name].gate} (${effects[name].scope}; ${basis(effects[name])})`:null])),
   "Controlled enforcement pilot":dashboard.controlledEnforcement===true?"PASS":null,"EQES technical readiness":dashboard.releaseReadiness,
   "Release publication authorization":dashboard.publication,"Global enforcement activation":dashboard.globalEnforcement};
 dashboard.capabilityControls=[...new Map(controls.map(c=>[c.id,{id:c.id,exit:c.exit,gate:c.gate,receipt:c.file}])).values()];
@@ -153,7 +163,7 @@ Generated from canonical repository discovery and matching Linux report/current/
 
 | Checkout | Profile | Pin | Scope | Raw gate | Scoped finding | This runtime | Run ID |
 |---|---|---|---|---|---|---|---|
-${rows.filter(r=>r.role==="consumer").map(r=>`| ${r.path} | ${r.profile} | ${r.configPin} | ${r.evidence?.scope||"—"} | ${r.evidence?.gate||"—"} | ${r.outcome}${r.note?`: ${r.note}`:""}${r.evidence?.optionalNonpassing?.length?`; optional: ${r.evidence.optionalNonpassing.map(c=>`${c.id} ${c.status}`).join(", ")}`:""} | ${r.evidence?.candidateMatch?"yes":"no"} | ${r.evidence?.runId||"—"} |`).join("\n")}
+${rows.filter(r=>r.role==="consumer").map(r=>`| ${r.path} | ${r.profile} | ${r.configPin} | ${r.evidence?.scope||"—"} | ${r.evidence?.gate||"—"} | ${r.outcome}${r.note?`: ${r.note}`:""}${r.evidence?.optionalNonpassing?.length?`; optional: ${r.evidence.optionalNonpassing.map(c=>`${c.id} ${c.status}`).join(", ")}`:""} | ${r.evidence?.candidateMatch?"yes":r.evidence?.unchangedPath?"no; [unchanged path](reader-impact.json)":"no"} | ${r.evidence?.runId||"—"} |`).join("\n")}
 
 ${repos.repositories} checkouts = ${repos.consumers} consumers + ${repos.nonConsumers} other checkouts. ${repos.evaluated} evaluated = ${repos.regression} regression PASS + ${repos.quick} quick PASS + ${repos.release} release PASS + ${repos.feature} feature PASS + ${repos.failed} FAIL + ${repos.blocked} BLOCKED. ${repos.unexecuted} unexecuted; ${repos.invalid} unusable. ${repos.matchingCandidate} match this candidate's runtime and config.
 `);
@@ -167,7 +177,7 @@ Executable SHA-256: \`${runtime}\`. See [candidate identity](local-candidate.jso
 ${Object.entries({...dashboard.finalMetrics,"Adapters with mapped runtime evidence":dashboard.nativeAdapters.join(", ")||"UNVERIFIED",
     "Duplicate command diagnostics in reported scopes":dashboard.reportedDuplicateCommands,"LifeOS unintended overlaps":dashboard.lifeosUnintendedOverlap??"UNVERIFIED",
     "Mandatory evidence failures (web, reported scope)":dashboard.webMandatoryEvidenceFailures??"UNVERIFIED",
-    ...Object.fromEntries(Object.entries(effects).map(([k,e])=>[k,e?`${e.gate} (${e.scope}; ${e.candidateMatch?"this runtime":"historical"})`:"UNVERIFIED"])),
+    ...Object.fromEntries(Object.entries(effects).map(([k,e])=>[k,e?`${e.gate} (${e.scope}; ${basis(e)})`:"UNVERIFIED"])),
     "Controlled enforcement":dashboard.controlledEnforcement===true?"PASS":"UNVERIFIED","Enforcement technical readiness":dashboard.globalEnforcementTechnicalReadiness,
     "Release readiness":dashboard.releaseReadiness,"Publication":dashboard.publication,"Global activation":dashboard.globalEnforcement
   }).map(([k,v])=>`| ${k} | ${v??"unavailable"} |`).join("\n")}

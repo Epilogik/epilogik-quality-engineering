@@ -19,7 +19,17 @@ export async function readRunArtifact(ctx: AdapterContext, name: string, startMs
     if (!stat.isFile() || stat.nlink !== 1) throw Error(`Not an independent file: ${name}`);
     // Empty unique run directory is the primary freshness boundary. Also reject backdated copies.
     if (stat.mtimeMs < startMs - 1000 || stat.mtimeMs > Date.now() + 1000) throw Error(`Stale or future artifact: ${name}`);
-    const bytes = await fd.readFile();
+    // Docker Desktop bind mounts can return a short successful pread (65,512
+    // bytes in the AI JUnit regression). Only a zero-byte read means EOF.
+    const bytes = Buffer.alloc(stat.size);
+    for (let offset = 0; offset < bytes.length;) {
+      const { bytesRead } = await fd.read(bytes, offset, bytes.length - offset, offset);
+      if (!bytesRead) throw Error(`Incomplete artifact: ${name}`);
+      offset += bytesRead;
+    }
+    const end = await fd.stat();
+    if (end.size !== stat.size || end.mtimeMs !== stat.mtimeMs || end.ctimeMs !== stat.ctimeMs || end.nlink !== 1)
+      throw Error(`Artifact changed during read: ${name}`);
     return {
       text: bytes.toString("utf8"),
       identity: { path: relative(ctx.projectRoot, path), sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length }

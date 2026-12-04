@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,renameSync} from "node:fs";
 import {dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {checkCandidate,sha,tally,tallyRequirements,validateEvidence} from "../../../scripts/closure-accounting.mjs";
+import {readerTransition,unaffectedRegression} from "../../../scripts/closure-reader-impact.mjs";
 import {runtimeFingerprint} from "../../../runner/dist/runtime-identity.js";
 if(process.platform!=="linux")throw Error("Linux only");
 const out=dirname(fileURLToPath(import.meta.url)),central=resolve(out,"../../.."),ws=resolve(process.argv[2]||join(central,".."));
@@ -29,21 +30,41 @@ for(const c of pilot.cases){
 const identity=local("local-candidate.json");
 assert.ok(checkCandidate(identity,central,d.version,runtime).verified);
 assert.equal(identity.commit,linux.sourceCommit);assert.equal(identity.gitTree,linux.sourceTree);
+const transition=readerTransition(central,local("reader-baseline.json"),identity);
+assert.deepEqual(transition,d.readerTransition);
 const verified=[];
 for(const r of inventory.repositories.filter(r=>r.role==="consumer"&&r.evidence)){
   const dir=dirname(join(ws,r.evidence.path)),raw=bytes(join(dir,"report.json")),report=JSON.parse(raw);
   validateEvidence(report,json(join(dir,"current.json")),bytes(join(dir,"gate.env")).toString(),r.name);
   assert.equal(sha(raw),r.evidence.sha256);assert.equal(report.runId,r.evidence.runId);
-  if(r.evidence.candidateMatch){
+  if(r.evidence.candidateMatch || r.evidence.unchangedPath){
     const html=bytes(join(dir,"report.html"));
     assert.ok(html.includes(report.runId) && html.includes(`gatePassed=${report.gatePassed}`));
-    assert.equal(report.environment.runtimeSha256,runtime);
+    if(r.evidence.candidateMatch)assert.equal(report.environment.runtimeSha256,runtime);
     assert.equal(report.environment.configSha256,sha(bytes(join(ws,r.path,"epilogik-quality.yml"))));
   }
-  verified.push({consumer:r.name,runId:report.runId,scope:report.scope,gate:report.gate,candidateMatch:r.evidence.candidateMatch});
+  const unchangedPath=!!transition && !r.evidence.candidateMatch && report.environment.configSha256===r.configSha256 && unaffectedRegression(report,transition);
+  assert.equal(unchangedPath,r.evidence.unchangedPath);
+  verified.push({consumer:r.name,runId:report.runId,scope:report.scope,gate:report.gate,candidateMatch:r.evidence.candidateMatch,unchangedPath});
 }
 const life=verified.find(r=>r.consumer==="life-os-core"),native=local("lifeos-test-inventory.json");
+assert.equal(verified.length,inventory.counts.consumers,"A consumer lacks a completed report/pointer/gate triplet");
+assert.equal(new Set(verified.map(v=>v.consumer)).size,verified.length);
+for(const name of Object.keys(d.applications)){
+  const rep=verified.find(x=>x.consumer===name);
+  assert.ok((rep?.candidateMatch||rep?.unchangedPath) && rep.scope==="regression",`Missing candidate-relevant representative regression: ${name}`);
+}
 assert.ok(life?.candidateMatch && life.scope==="regression");assert.equal(life.runId,native.runId);assert.equal(life.gate,native.gate);
+const lifeRoot=join(ws,inventory.repositories.find(r=>r.name===life.consumer).path);
+for(const artifact of native.files)assert.equal(sha(bytes(join(lifeRoot,artifact.path))),artifact.sha256);
+assert.equal(native.totals.executed,native.totals.passed+native.totals.failed);
+const launchers=local("consumer-launchers.json");
+assert.equal(launchers.records.length,verified.length);
+for(const row of inventory.repositories.filter(r=>r.role==="consumer")){
+  const record=launchers.records.find(l=>l.consumer===row.name && l.path===row.path);
+  assert.ok(record && record.actualVersion===d.version && record.configSha256===row.configSha256);
+  assert.equal(sha(bytes(join(ws,row.path,"scripts/qe.mjs"))),record.launcherSha256);
+}
 const artifactHashes=Object.fromEntries(["dashboard.json","requirements.json","02-workspace-inventory.json","final-runner-regression.json","fault-regression.json","enforce-pilot-result.json","local-candidate.json","lifeos-test-inventory.json"].map(file=>[file,sha(bytes(join(out,file)))]));
 const result={verifiedAt:new Date().toISOString(),commit:identity.commit,runtime,recordsConsistent:true,releaseReadiness:d.releaseReadiness,verified,artifactHashes};
 const file=join(out,"final-record-integrity.json");writeFileSync(file+".tmp",JSON.stringify(result,null,2)+"\n");renameSync(file+".tmp",file);

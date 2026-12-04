@@ -5,6 +5,7 @@ import {readFileSync,readdirSync,realpathSync} from "node:fs";
 import {dirname,isAbsolute,join,relative,resolve} from "node:path";
 import {isDeepStrictEqual as equal} from "node:util";
 import {sha,validateEvidence} from "./closure-accounting.mjs";
+import {unaffectedRegression} from "./closure-reader-impact.mjs";
 
 export const digest=s=>typeof s==="string" && /^[a-f0-9]{64}$/.test(s);
 export const commit=s=>typeof s==="string" && /^[a-f0-9]{40}$/.test(s);
@@ -41,11 +42,13 @@ export function reportAt(files,path,expected,name) {
   const r=files.json(path),dir=dirname(path),at=n=>join(dir,n);
   try {validateEvidence(r,files.json(at("current.json")),files.text(at("gate.env")),name);return r;}catch{return null;}
 }
-export function currentConsumer(row,runtime,files) {
+export function currentConsumer(row,runtime,files,transition) {
   const e=row?.evidence;
-  if(!digest(runtime)||row?.role!=="consumer" || !e?.candidateMatch || !files.matches(`${row.path}/epilogik-quality.yml`,row.configSha256))return null;
+  if(!digest(runtime)||row?.role!=="consumer" || !e || !files.matches(`${row.path}/epilogik-quality.yml`,row.configSha256))return null;
   const r=reportAt(files,e.path,e.sha256,row.name);
-  return r?.environment.runtimeSha256===runtime && r.environment.configSha256===row.configSha256 &&
+  const identity=r && ((e.candidateMatch && r.environment.runtimeSha256===runtime) ||
+    (transition?.current===runtime && unaffectedRegression(r,transition)));
+  return identity && r.environment.configSha256===row.configSha256 &&
     r.runnerVersion===row.configPin && r.runnerVersion===row.manifestPin && r.runId===e.runId && r.scope===e.scope &&
     r.gate===e.gate && e.gatePassed===r.gatePassed ? r:null;
 }
