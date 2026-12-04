@@ -1,5 +1,5 @@
-# The UUID subtrees contain captured, checksum-bound bytes.
+# The receipt binds the exact driver bytes as well as the captured evidence.
 */* -text
 */** -text
-/replay.mjs text eol=lf
+/replay.mjs -text
 /README.md text eol=lf
