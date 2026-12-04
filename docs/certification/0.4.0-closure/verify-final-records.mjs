@@ -40,7 +40,18 @@ for(const r of inventory.repositories.filter(r=>r.role==="consumer"&&r.evidence)
   if(r.evidence.candidateMatch || r.evidence.unchangedPath){
     const html=bytes(join(dir,"report.html"));
     assert.ok(html.includes(report.runId) && html.includes(`gatePassed=${report.gatePassed}`));
-    if(r.evidence.candidateMatch)assert.equal(report.environment.runtimeSha256,runtime);
+    if(r.evidence.candidateMatch){
+      assert.equal(report.environment.runtimeSha256,runtime);
+      const count=(...statuses)=>report.checks.filter(c=>statuses.includes(c.status)).length;
+      assert.deepEqual([report.summary.executed,report.summary.blocked,report.summary.skipped,report.summary.notApplicable],
+        [count("PASS","FAIL"),count("BLOCKED"),count("SKIPPED"),count("NOT_APPLICABLE")]);
+      if(report.gate==="FAIL"){
+        const ids=(...statuses)=>report.checks.filter(c=>c.required && statuses.includes(c.status)).map(c=>c.id);
+        assert.deepEqual(report.summary.requiredFailed,ids("FAIL"));
+        assert.deepEqual(report.summary.requiredBlocked,ids("BLOCKED","SKIPPED"));
+        for(const id of report.summary.requiredBlocked)assert.ok(html.includes(id));
+      }
+    }
     assert.equal(report.environment.configSha256,sha(bytes(join(ws,r.path,"epilogik-quality.yml"))));
   }
   const unchangedPath=!!transition && !r.evidence.candidateMatch && report.environment.configSha256===r.configSha256 && unaffectedRegression(report,transition);

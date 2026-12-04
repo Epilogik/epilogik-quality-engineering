@@ -8,13 +8,15 @@ export function decideGate(checks: CheckResult[]): GateEvaluation {
   const optionalFailed = checks.filter((c) => !c.required && c.status === "FAIL").map((c) => c.id);
 
   const failed = required.filter((c) => c.status === "FAIL");
+  const incomplete = required.filter(c => !["PASS", "NOT_APPLICABLE", "FAIL"].includes(c.status));
+  const requiredBlocked = incomplete.map(c => c.id);
   if (failed.length) {
     return {
       gate: "FAIL",
       gatePassed: false,
       reason: `Required check(s) failed: ${failed.map((c) => c.id).join(", ")}`,
       requiredFailed: failed.map((c) => c.id),
-      requiredBlocked: [],
+      requiredBlocked,
       optionalFailed
     };
   }
@@ -26,22 +28,19 @@ export function decideGate(checks: CheckResult[]): GateEvaluation {
       gatePassed: false,
       reason: `Required check(s) blocked (missing dependency/result): ${blocked.map((c) => c.id).join(", ")}`,
       requiredFailed: [],
-      requiredBlocked: blocked.map((c) => c.id),
+      requiredBlocked,
       optionalFailed
     };
   }
 
   // Required SKIPPED / unknown → BLOCKED (never PASS)
-  const incomplete = required.filter(
-    (c) => c.status !== "PASS" && c.status !== "NOT_APPLICABLE"
-  );
   if (incomplete.length) {
     return {
       gate: "BLOCKED",
       gatePassed: false,
       reason: `Required check(s) incomplete: ${incomplete.map((c) => `${c.id}=${c.status}`).join(", ")}`,
       requiredFailed: [],
-      requiredBlocked: incomplete.map((c) => c.id),
+      requiredBlocked,
       optionalFailed
     };
   }

@@ -10,11 +10,13 @@ All gate and exit decisions derive from `decideGate(checks)` in `runner/src/gate
 |---|---|
 | `PASS` | Every required applicable check passed, and at least one check supplied passing evidence. |
 | `FAIL` | At least one required check has status `FAIL`. |
-| `BLOCKED` | At least one required check is `BLOCKED`, `SKIPPED`, or otherwise incomplete. |
+| `BLOCKED` | No required check failed, but a required check is blocked or incomplete, or no check provided passing evidence. |
 
 `gatePassed` is `true` only when `gate === "PASS"`.
 
 Optional-check failures are recorded in `summary.optionalFailed` and do not fail the gate.
+
+A required failure takes precedence over a blocked dependency for the gate and exit code. The report still lists **both** `summary.requiredFailed` and `summary.requiredBlocked`; a required check skipped as incomplete also appears in the second list. The numeric status counts and per-check rows retain their literal status.
 
 A required check that is missing, skipped, times out, crashes, or cannot start **never** becomes `PASS`.
 

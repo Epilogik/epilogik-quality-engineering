@@ -48,6 +48,17 @@ test("reader-only patch cannot carry an affected, unknown, quick, or different-r
   assert.equal(unaffectedRegression({...r,scope:"quick"},tr),false);
   assert.equal(unaffectedRegression(r,{...tr,previous:tr.current}),false);
 });
+test("changed gate module requires equivalent summaries from the reviewed native rows",()=>{
+  const r=run("sample"),tr={previous:runtime,current:"e".repeat(64),changedExecutableMembers:["runner/dist/gates.js"]};
+  r.checks[0].adapter="generic-command";
+  Object.assign(r,{gate:"FAIL",gatePassed:false,gateReason:"Required check(s) failed: lint",score:0});
+  Object.assign(r.checks[0],{status:"FAIL",exitCode:1});
+  r.checks.push({...r.checks[0],id:"unit",status:"BLOCKED",exitCode:null});
+  r.summary={requiredFailed:["lint"],requiredBlocked:[],optionalFailed:[]};
+  assert.equal(unaffectedRegression(r,tr),false);
+  r.summary.requiredBlocked.push("unit");
+  assert.equal(unaffectedRegression(r,tr),true);
+});
 test("a logged failing upstream proves its dependent was refused, not that dependent tests ran",()=>{
   const r=run("web"),up={...r.checks[0],id:"build",command:"npm run build",status:"FAIL",reason:"nonzero_exit",exitCode:1};
   const down={id:"e2e",required:true,status:"BLOCKED",reason:"prerequisite",exitCode:null,summary:'Not executed because dependency "build" failed or was blocked.'};
@@ -56,6 +67,13 @@ test("a logged failing upstream proves its dependent was refused, not that depen
   assert.ok(failedDependencyRun(r,read));assert.equal(down.exitCode,null);
   assert.equal(failedDependencyRun(r,()=>null),false);
   assert.equal(failedDependencyRun({...r,checks:[{...up,reason:"timeout"},down]},read),false);
+  const timed={...up,reason:"timeout",summary:"Command timed out after 3000ms.",durationMs:3100,
+    startedAt:"2026-01-01T00:00:00Z",finishedAt:"2026-01-01T00:00:03.200Z"};
+  const timedReport={...r,checks:[timed,down]};
+  const log=end=>()=>Buffer.from(`# command: npm run build\n# started: 2026-01-01T00:00:00.010Z\n# finished: ${end}\n`);
+  assert.ok(failedDependencyRun(timedReport,log("2026-01-01T00:00:03.110Z")));
+  assert.equal(failedDependencyRun(timedReport,log("2026-01-01T00:00:02.500Z")),false);
+  assert.equal(failedDependencyRun(timedReport,log("2026-01-02T00:00:03.110Z")),false);
   assert.equal(failedDependencyRun({...r,checks:[up,{...down,summary:down.summary.replace("build","other")}]},read),false);
   assert.equal(failedDependencyRun({...r,environment:{prerequisites:[{status:"BLOCKED"}]}},read),false);
 });

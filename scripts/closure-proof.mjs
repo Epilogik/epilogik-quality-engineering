@@ -73,10 +73,16 @@ export function failedDependencyRun(r,read){
   if(!failed.length || !required.some(c=>c.status==="BLOCKED"))return false;
   const causes=new Set();
   for(const c of failed){
-    if(!Number.isInteger(c.exitCode)||c.exitCode===0 || !c.command || !c.logPath ||
-        !["nonzero_exit","assertion","compilation"].includes(c.reason))return false;
+    if(!Number.isInteger(c.exitCode)||c.exitCode===0 || !c.command || !c.logPath)return false;
     const log=read(c.logPath)?.toString()??"";
     if(!log.includes(`# command: ${c.command}`)||!log.includes("# started:")||!log.includes("# finished:"))return false;
+    const budget = /^Command timed out after (\d+)ms\./.exec(c.summary ?? "");
+    const logStart=Date.parse(/^# started: ([^\r\n]+)$/m.exec(log)?.[1]??"");
+    const logEnd=Date.parse(/^# finished: ([^\r\n]+)$/m.exec(log)?.[1]??"");
+    const confirmedTimeout = c.reason==="timeout" && budget && Number(budget[1])>0 &&
+      logEnd-logStart>=Number(budget[1]) && c.durationMs>=Number(budget[1]) &&
+      logStart>=Date.parse(c.startedAt) && logEnd<=Date.parse(c.finishedAt);
+    if(!confirmedTimeout && !["nonzero_exit","assertion","compilation"].includes(c.reason))return false;
     causes.add(c.id);
   }
   return required.every(c=>["PASS","FAIL"].includes(c.status) || (c.status==="BLOCKED" && c.reason==="prerequisite" &&

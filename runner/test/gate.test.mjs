@@ -44,6 +44,20 @@ test("3. one required check is blocked", () => {
   assert.deepEqual(g.requiredBlocked, ["unit"]);
 });
 
+test("mixed required outcomes remain visible even when a failure determines the gate", () => {
+  const checks = [
+    check({id:"build",status:"FAIL"}), check({id:"unit",status:"BLOCKED"}),
+    check({id:"e2e",status:"SKIPPED"}), check({id:"visual",status:"BLOCKED",required:false})
+  ];
+  for (const selection of [checks,checks.slice(1)]) {
+    const g = decideGate(selection);
+    assert.equal(g.gate, selection===checks ? "FAIL" : "BLOCKED");
+    assert.deepEqual(g.requiredFailed, selection===checks ? ["build"] : []);
+    assert.deepEqual(g.requiredBlocked, ["unit","e2e"]);
+    assert.equal(g.gatePassed,false);
+  }
+});
+
 test("4. required check missing from results treated as incomplete when only SKIPPED present", () => {
   // Missing evidence represented as SKIPPED/unknown status on a required check
   const g = decideGate([check({ id: "unit", status: "SKIPPED" })]);
