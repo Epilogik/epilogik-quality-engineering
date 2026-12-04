@@ -1,0 +1,19 @@
+{
+  "stageRunId": "04d013d3-ada5-47cd-bf9c-c0f228a79774",
+  "sourceArchiveSha256": "15e6a2ffb37fe594c2c110017a4f7a21849faa692dda331170251c4ae401d494",
+  "stagedTestProjectAssetsSha256": "52d0d365e6cc82f6ca96acbb399408414664bb40a93c7c6d9b9d56076fce1a2d",
+  "offlinePackageCount": 55,
+  "base": "2f8fa278de5a7a09eb9a7f3709a77180099b452d",
+  "commit": "5f7f3c1a61d501d91b767c03660414c1a9ad0427",
+  "branch": "fix/outbox-recovery-testcontainers-endpoint",
+  "path": "tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs",
+  "fixtureBeforeSha256": "83f459572721cbe1d1326f7f01535c4d8b48416c72bd50be356efd0bb467a9c4",
+  "fixtureAfterSha256": "59f753dc84f69f82ebf44159bb478597579826c854873870dd9b29c6aa8eaa35",
+  "testFile": "tests/Epilogik.Shared.Tests/Messaging/OutboxPublisherRecoveryTests.cs",
+  "testFileSha256": "0b4814b9b1a9f13a18a5b70a8a268fba7d3143e31376347ec30efd128d571f21",
+  "consumerConfigSha256": "de336ec977a999b86d2d15bc02ca6d2e6a839479d4cdd7014149d0a8f866ad39",
+  "launcherSha256": "6ca4cf6f6d48c146dde4200f95de133483522064f2f338775be88697835b692d",
+  "engineArchiveSha256": "49ad2fb203da0f8e413ca9cc5e8f23e747dba503f19a8219f20b315dd5a263f3",
+  "linuxImage": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+  "test": "Epilogik.Shared.Tests.Messaging.OutboxPublisherRecoveryTests.A_duplicate_publish_of_the_same_message_id_has_no_second_business_effect"
+}

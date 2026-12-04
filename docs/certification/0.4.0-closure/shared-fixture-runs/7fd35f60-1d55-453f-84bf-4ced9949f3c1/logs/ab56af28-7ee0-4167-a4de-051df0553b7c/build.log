@@ -1,0 +1,41 @@
+# EQES check log
+# command: dotnet build tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj -c Release --nologo -p:RestoreConfigFile=/inputs/nuget-offline.config -p:NuGetAudit=false -m:2
+# cwd: /tmp/shared
+# started: 2026-12-04T02:34:47.648Z
+
+[stdout]   Determining projects to restore...
+[stdout]   Restored /tmp/shared/src/Epilogik.Shared.Kernel/Epilogik.Shared.Kernel.csproj (in 1.06 sec).
+[stdout]   Restored /tmp/shared/src/Epilogik.Messaging.Contracts/Epilogik.Messaging.Contracts.csproj (in 1.07 sec).
+[stdout]   Restored /tmp/shared/src/Epilogik.Security/Epilogik.Security.csproj (in 13.83 sec).
+[stdout]   Restored /tmp/shared/src/Epilogik.Payments.Contracts/Epilogik.Payments.Contracts.csproj (in 3 ms).
+[stdout]   Restored /tmp/shared/src/Epilogik.Observability/Epilogik.Observability.csproj (in 39 ms).
+[stdout]   Restored /tmp/shared/src/Epilogik.Identity.Client/Epilogik.Identity.Client.csproj (in 14.58 sec).
+[stdout]   Restored /tmp/shared/src/Epilogik.Evolution/Epilogik.Evolution.csproj (in 24.59 sec).
+[stdout]   Restored /tmp/shared/src/Epilogik.Shared/Epilogik.Shared.csproj (in 1.11 min).
+[stdout]   Restored /tmp/shared/src/Epilogik.Directory.Client/Epilogik.Directory.Client.csproj (in 14.35 sec).
+[stdout]   Restored /tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj (in 1.93 min).
+[stdout]   Epilogik.Shared.Kernel -> /tmp/shared/src/Epilogik.Shared.Kernel/bin/Release/net10.0/Epilogik.Shared.Kernel.dll
+[stdout]   Epilogik.Messaging.Contracts -> /tmp/shared/src/Epilogik.Messaging.Contracts/bin/Release/net10.0/Epilogik.Messaging.Contracts.dll
+[stdout]   Epilogik.Payments.Contracts -> /tmp/shared/src/Epilogik.Payments.Contracts/bin/Release/net10.0/Epilogik.Payments.Contracts.dll
+[stdout]   Epilogik.Observability -> /tmp/shared/src/Epilogik.Observability/bin/Release/net10.0/Epilogik.Observability.dll
+[stdout]   Epilogik.Identity.Client -> /tmp/shared/src/Epilogik.Identity.Client/bin/Release/net10.0/Epilogik.Identity.Client.dll
+[stdout]   Epilogik.Shared -> /tmp/shared/src/Epilogik.Shared/bin/Release/net10.0/Epilogik.Shared.dll
+[stdout]   Epilogik.Evolution -> /tmp/shared/src/Epilogik.Evolution/bin/Release/net10.0/Epilogik.Evolution.dll
+[stdout]   Epilogik.Security -> /tmp/shared/src/Epilogik.Security/bin/Release/net10.0/Epilogik.Security.dll
+[stdout]   Epilogik.Directory.Client -> /tmp/shared/src/Epilogik.Directory.Client/bin/Release/net10.0/Epilogik.Directory.Client.dll
+[stdout] /tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs(35,18): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+[stdout] /tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherUserIdTests.cs(14,50): warning CS0618: 'RabbitMqBuilder.RabbitMqBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+[stdout] /tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherReconnectTests.cs(23,43): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+[stdout]   Epilogik.Shared.Tests -> /tmp/shared/tests/Epilogik.Shared.Tests/bin/Release/net10.0/Epilogik.Shared.Tests.dll
+[stdout] 
+[stdout] Build succeeded.
+
+/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs(35,18): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherUserIdTests.cs(14,50): warning CS0618: 'RabbitMqBuilder.RabbitMqBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+/tmp/shared/tests/Epilogik.Shared.Tests/Messaging/RabbitMqJsonPublisherReconnectTests.cs(23,43): warning CS0618: 'ContainerBuilder.ContainerBuilder()' is obsolete: 'This parameterless constructor is obsolete and will be removed. Use the constructor with the image parameter instead: https://github.com/testcontainers/testcontainers-dotnet/discussions/1470#discussioncomment-15185721.' [/tmp/shared/tests/Epilogik.Shared.Tests/Epilogik.Shared.Tests.csproj]
+[stdout]     3 Warning(s)
+    0 Error(s)
+[stdout] 
+Time Elapsed 00:03:20.36
+
+# finished: 2026-12-04T02:38:09.817Z

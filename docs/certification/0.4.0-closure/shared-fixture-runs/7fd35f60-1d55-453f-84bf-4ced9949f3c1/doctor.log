@@ -1,0 +1,5 @@
+EQES launcher → /tmp/eqes/runner/dist/index.js (pin 0.4.0)
+EQES doctor — shared-dotnet (library)
+Profile: library · gate_mode: observe
+Pinned EQES: 0.4.0
+Configuration readiness checks passed for required release-scope commands.

@@ -1,0 +1,32 @@
+diff --git a/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs b/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs
+index 0b29b22..fd90400 100644
+--- a/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs
++++ b/tests/Epilogik.Shared.Tests/Messaging/RabbitRecoveryTestBase.cs
+@@ -20,6 +20,7 @@ namespace Epilogik.Shared.Tests.Messaging;
+ /// </summary>
+ public abstract class RabbitRecoveryTestBase : IAsyncLifetime
+ {
++    private const ushort AmqpPort = 5672;
+     protected const string User = "recovery";
+     protected const string Pass = "recovery-test";
+     protected const string Exchange = "test.recovery";
+@@ -35,7 +36,7 @@ public abstract class RabbitRecoveryTestBase : IAsyncLifetime
+             .WithImage("rabbitmq:4-alpine")
+             .WithEnvironment("RABBITMQ_DEFAULT_USER", User)
+             .WithEnvironment("RABBITMQ_DEFAULT_PASS", Pass)
+-            .WithPortBinding(_hostPort, 5672)
++            .WithPortBinding(_hostPort, AmqpPort)
+             .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete"))
+             .Build();
+         await Rabbit.StartAsync();
+@@ -66,8 +67,8 @@ public abstract class RabbitRecoveryTestBase : IAsyncLifetime
+         builder.Services.AddSingleton<IConsumerInboxStore>(sharedInbox ?? new InMemoryInbox());
+         builder.Services.Configure<RabbitMqOptions>(o =>
+         {
+-            o.Host = "127.0.0.1";
+-            o.Port = _hostPort;
++            o.Host = Rabbit.Hostname;
++            o.Port = Rabbit.GetMappedPublicPort(AmqpPort);
+             o.Username = User;
+             o.Password = Pass;
+         });
