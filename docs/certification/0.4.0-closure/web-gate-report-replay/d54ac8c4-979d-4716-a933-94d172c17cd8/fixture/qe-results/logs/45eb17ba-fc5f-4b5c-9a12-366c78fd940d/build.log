@@ -1,0 +1,15 @@
+# EQES check log
+# command: node --check input.mjs
+# cwd: /tmp/mixed-gate-control
+# started: 2026-12-04T03:49:04.449Z
+
+[stderr] /tmp/mixed-gate-control/input.mjs:1
+const missing = ;
+                ^
+
+SyntaxError: Unexpected token ';'
+    at checkSyntax (node:internal/main/check_syntax:72:5)
+
+Node.js v24.18.1
+
+# finished: 2026-12-04T03:49:04.763Z

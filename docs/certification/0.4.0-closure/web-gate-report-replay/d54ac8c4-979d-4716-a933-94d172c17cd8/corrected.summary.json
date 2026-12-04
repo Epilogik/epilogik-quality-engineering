@@ -1,0 +1,25 @@
+{
+  "gate": "FAIL",
+  "gatePassed": false,
+  "gateReason": "Required check(s) failed: build, contract",
+  "processExitCode": 1,
+  "processExitPolicy": "enforce",
+  "summary": {
+    "requiredFailed": [
+      "build",
+      "contract"
+    ],
+    "requiredBlocked": [
+      "boundaries",
+      "unit",
+      "e2e"
+    ],
+    "optionalFailed": [
+      "security"
+    ],
+    "executed": 5,
+    "skipped": 7,
+    "blocked": 3,
+    "notApplicable": 1
+  }
+}

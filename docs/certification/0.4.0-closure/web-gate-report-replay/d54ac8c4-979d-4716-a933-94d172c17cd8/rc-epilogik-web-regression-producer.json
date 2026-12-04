@@ -1,0 +1,85 @@
+{
+  "target": "epilogik-web",
+  "sources": {
+    "ui": {
+      "gitHead": "34e9b30da0994557f1df6a21a3d54dbf7126d381",
+      "archiveSha256": "8c7991c67d94a3caa114541203d20f5d6ced3e7eb1e29f64df69a63d0651435f",
+      "files": 274,
+      "configSha256": "a9a0d6bc1da2170847ff52beae2c1de3b54b73b35bcfd06de7bc73eebe24953f",
+      "lockSha256": "8e375aea55a644df819dadaeac3c17526fffb1ce7f0d03f3d2549c47c442865b"
+    },
+    "web": {
+      "gitHead": "22d014780cada66ff602fbe910d6b780939a9070",
+      "archiveSha256": "79289e27b3cd1e48d790d934ca53977e2257bfe32846725b68ce5d94a9b2ea67",
+      "files": 2127,
+      "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+      "lockSha256": "f10e997650e4319e6d06eba2bade6e0eed56940287fc8d09b1e018296b14e8e2"
+    }
+  },
+  "imageId": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+  "toolchainImageId": "sha256:7fa19c6e7eab1ef9b2ddd65ddcd6989486b7b9c430bfe563412219a6a7774744",
+  "producerCommit": "ae87f6301992293d4f248278ca2473fff5d61e23",
+  "runtimeSha256": "0e9ce0598066b97354194b05d56c50633a120a0e00cd039f01760e4099825191",
+  "producerReceipt": "rc-epilogik-web-regression.json",
+  "receiptSha256": "224a1c3368534cdc55d4a7511d96580d5a1b6b5821f8a1073fc13bdb5815e161",
+  "results": "products/web/epilogik-web/qe-results",
+  "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "scope": "regression",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "processExit": 1,
+  "doctorExit": 0,
+  "statusCounts": {
+    "PASS": 2,
+    "FAIL": 3,
+    "BLOCKED": 3,
+    "SKIPPED": 7,
+    "NOT_APPLICABLE": 1
+  },
+  "requiredCounts": {
+    "PASS": 2,
+    "FAIL": 2,
+    "BLOCKED": 3,
+    "SKIPPED": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "previousRunId": "332df0fb-0b2b-43bb-bb86-fc14ab9431e2",
+  "previousGate": "FAIL",
+  "previousArtifacts": {
+    "report.json": "9f5e161cb1c1e4ead2e58390261692b1733b941dcb28f6f17fc8972615822f25",
+    "report.html": "5a37fe1d190bd044195ce70e655d022b6905756d24123961d5521b794b2902b6",
+    "current.json": "a88a8230a7abdaddcebc0cd8a3336e97908053fcaa8b9adda74ff4b179414065",
+    "gate.env": "68eeb5621a9b5434d0859b318cbe7190e0c16b94b90b40d954a659cb1bf45708"
+  },
+  "previousHistory": "products/web/epilogik-web/qe-results/history/332df0fb-0b2b-43bb-bb86-fc14ab9431e2",
+  "previousProducerEvidence": "web-regression-history/332df0fb-0b2b-43bb-bb86-fc14ab9431e2/retained.json",
+  "preparationLog": "rc-epilogik-web-regression-prepare.log",
+  "preparationSha256": "2f668ab8e8a170ff3beca51f38fddb54de272f23aa30d62b77461a2f80911293",
+  "executionEgress": "Independent internal Docker network; fixed-target TLS routes only to fonts.googleapis.com, fonts.gstatic.com and registry.npmjs.org. Local Playwright uses loopback. No DB, Homelab, host port, Docker socket, publication, or remote Git.",
+  "inputProof": "rc-epilogik-web-regression-343c2ff0-ec5e-48b3-8cd6-55c0548c4940-inputs.json",
+  "inputProofSha256": "b27b5ec928355dc625e236be7c1541a72175b3075a20bc5a0f57806d3bd70b5d",
+  "causeProof": "rc-epilogik-web-regression-343c2ff0-ec5e-48b3-8cd6-55c0548c4940-causes.json",
+  "causeProofSha256": "83fc0bf9a7af4e827886c65a940b63709ce489c4d0aa7962bc9f41da0f07974d",
+  "files": {
+    "report.json": "7e75831ce705f70d89bde6bc2f0800c6d944209140d83d1f4cf6cff1f0eec918",
+    "report.html": "19bab5e52890e93083b72f1992936719ebd4f8f594c91c85588104e6561814e3",
+    "current.json": "d40f3dcc66e8505d09c4b1c9b4e07f1b0325cb07f2f52a79fb8861a52881f00e",
+    "gate.env": "22e23336755448a03cbf6f0d79dd873937e79a8d7d5c643cd4669cbf21376747"
+  },
+  "relativeLogs": {
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log": "d7aa643a3be4fcf9f68acd5a38f6762d725c76f3aa9d9f9d1a18420d38364837",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log": "9ea41966eec65b04795a50c1b2cbe14a928f733570873035782361e4c8d3c39a",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log": "8489abfb1ad0142730fdb397d996d0612d96242ea483ce4a2dfec10a971301f9",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log": "5a24bd4234f6a0c441b568c7f472693a8e51ab9474b760bb0c8e936c4c2116f3",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log": "0034ed0965fd56a8afeee2da83757f28606f81609073bd79a93dc6a4321b78f6"
+  },
+  "currentRunAuxiliaryArtifacts": {
+    "npm-audit.json": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3"
+  },
+  "retainedPrerequisiteStop": {
+    "runId": "8f1c1180-8d50-49c9-b20a-4a9ddf231c80",
+    "gate": "BLOCKED",
+    "productCommandsExecuted": 0,
+    "proof": "web-regression-history/8f1c1180-8d50-49c9-b20a-4a9ddf231c80/cause.json"
+  }
+}

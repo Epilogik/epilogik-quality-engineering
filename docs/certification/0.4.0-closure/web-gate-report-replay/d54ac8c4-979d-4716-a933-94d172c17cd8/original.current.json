@@ -1,0 +1,8 @@
+{
+  "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "gate": "FAIL",
+  "gatePassed": false,
+  "finishedAt": "2026-12-04T03:37:35.474Z",
+  "reportJson": "report.json",
+  "schemaVersion": "1.2.0"
+}

@@ -1,0 +1,48 @@
+# EQES check log
+# command: npm run lint
+# cwd: /suite/products/web/epilogik-web
+# started: 2026-12-04T03:33:00.998Z
+
+[stdout] 
+> epilogik-web@0.1.0 lint
+> turbo run lint --filter=@epilogik/web-app
+
+[stderr] • turbo 2.10.11
+[stdout] 
+   • Packages in scope: @epilogik/web-app
+   • Running lint in 1 packages
+   • Remote caching disabled
+
+[stdout] @epilogik/web-app:lint: cache miss, executing 6f89b38d0b91f774
+[stdout] @epilogik/web-app:lint: 
+@epilogik/web-app:lint: > @epilogik/web-app@0.1.0 lint
+@epilogik/web-app:lint: > eslint .
+@epilogik/web-app:lint: 
+[stdout] @epilogik/web-app:lint: 
+@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/account-commerce-design-freeze-visual.spec.ts
+@epilogik/web-app:lint:   10:7  warning  'BASE' is assigned a value but never used  @typescript-eslint/no-unused-vars
+@epilogik/web-app:lint: 
+@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/db-hardening-slice12.spec.ts
+@epilogik/web-app:lint:   1:53  warning  'Page' is defined but never used  @typescript-eslint/no-unused-vars
+@epilogik/web-app:lint: 
+@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/finance-cert-helpers.ts
+@epilogik/web-app:lint:   107:3  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+@epilogik/web-app:lint: 
+@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/health-cert-helpers.ts
+@epilogik/web-app:lint:   189:3  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+@epilogik/web-app:lint: 
+@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/schedule-debt-closure-homelab.spec.ts
+@epilogik/web-app:lint:   2:53  warning  'Page' is defined but never used  @typescript-eslint/no-unused-vars
+@epilogik/web-app:lint: 
+@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/src/app/[locale]/(health)/health/patients/[id]/prescriptions/page.tsx
+@epilogik/web-app:lint:   17:9  warning  't' is assigned a value but never used  @typescript-eslint/no-unused-vars
+@epilogik/web-app:lint: 
+@epilogik/web-app:lint: ✖ 6 problems (0 errors, 6 warnings)
+@epilogik/web-app:lint: 
+[stdout] 
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    1m5.106s 
+
+
+# finished: 2026-12-04T03:34:09.078Z

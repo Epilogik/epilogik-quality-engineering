@@ -1,0 +1,367 @@
+{
+  "standard": "EQES",
+  "schemaVersion": "1.2.0",
+  "standardVersion": "1.0",
+  "runnerVersion": "0.4.0",
+  "runId": "343c2ff0-ec5e-48b3-8cd6-55c0548c4940",
+  "application": "epilogik-web",
+  "applicationType": "full-stack",
+  "profile": "full-stack",
+  "scope": "regression",
+  "target": null,
+  "gateMode": "observe",
+  "gatePassed": false,
+  "processExitPolicy": "enforce",
+  "processExitCode": 1,
+  "startedAt": "2026-12-04T03:17:55.823Z",
+  "finishedAt": "2026-12-04T03:37:35.474Z",
+  "durationMs": 1179660,
+  "repository": {
+    "remote": "https://github.com/Epilogik/epilogik-web.git",
+    "branch": "fix/web-suite-ui-guards",
+    "commit": "22d014780cada66ff602fbe910d6b780939a9070"
+  },
+  "environment": {
+    "platform": "linux",
+    "runtimeSha256": "0e9ce0598066b97354194b05d56c50633a120a0e00cd039f01760e4099825191",
+    "configSha256": "83a7314479b3e78d6e207e535cd59202ca450b5a1455f7bded2012ced77562eb",
+    "effectiveConfigSha256": "707523745a337e3d39d5d0c04fcfd4e84ace1b4e90a18d5d8385d6944b42ec7c",
+    "node": "v22.23.5",
+    "cwd": "/suite/products/web/epilogik-web",
+    "detectedTools": [
+      "node:v22.23.5",
+      "npm:10.9.9"
+    ],
+    "prerequisites": [
+      {
+        "id": "node",
+        "declared": "node>=20",
+        "status": "PASS",
+        "expected": ">=20",
+        "detected": "22.23.5",
+        "summary": "node 22.23.5 satisfies \"node>=20\"."
+      },
+      {
+        "id": "playwright",
+        "declared": "playwright-chromium",
+        "status": "PASS",
+        "expected": "playwright present",
+        "detected": "1.62.1",
+        "summary": "Detected playwright: 1.62.1."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "build",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "build",
+      "command": "npm run build",
+      "adapter": "generic-command",
+      "status": "FAIL",
+      "summary": "Command timed out after 900000ms. Full log: /suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log",
+      "exitCode": 1,
+      "durationMs": 902094,
+      "startedAt": "2026-12-04T03:17:58.796Z",
+      "finishedAt": "2026-12-04T03:33:00.906Z",
+      "reason": "timeout",
+      "failureCategory": "timeout",
+      "logPath": "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log",
+      "excerpt": "• turbo 2.10.11\n\n\n> epilogik-web@0.1.0 build\n> turbo run build --filter=@epilogik/web-app\n\n\n   • Packages in scope: @epilogik/web-app\n   • Running build in 1 packages\n   • Remote caching disabled\n\n@epilogik/web-app:build: cache miss, executing e8db69754d84fcde\n@epilogik/web-app:build: \n@epilogik/web-app:build: > @epilogik/web-app@0.1.0 build\n@epilogik/web-app:build: > next build --webpack\n@epilogik/web-app:build: \n@epilogik/web-app:build: ▲ Next.js 16.2.11 (webpack)\n@epilogik/web-app:build: - Experiments (use with caution):\n@epilogik/web-app:build:   · optimizePackageImports\n@epilogik/web-app:build: \n@epilogik/web-app:build:   Creating an optimized production build ...\n@epilogik/web-app:build: ○ (serwist) The service worker will not be automatically registered, please call 'window.serwist.register()' in 'componentDidMount' or 'useEffect'.\n@epilogik/web-app:build: ✓ (serwist) Bundling the service worker script with the URL '/sw.js' and the scope '/'...\n@epilogik/web-app:build: ✓ Compiled successfully in 8.6min\n@epilogik/web-app:build:   Running TypeScript ...\n@epilogik/web-app:build:   Finished TypeScript in 4.5min ...\n@epilogik/web-app:build:   Collecting page data using 11 workers ...\n@epilogik/web-app:build:   Generating static pages using 11 workers (0/428) ...\n@epilogik/web-app:build:   Generating static pages using 11 workers (107/428) \r\nShutting down Turborepo tasks...\nForce killed Turborepo tasks: @epilogik/web-app#build\n\n Tasks:    0 successful, 1 total\nCached:    0 cached, 1 total\n  Time:    14m55.056s",
+      "truncated": false,
+      "evidence": [
+        "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log"
+      ]
+    },
+    {
+      "id": "lint",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "lint",
+      "command": "npm run lint",
+      "adapter": "generic-command",
+      "status": "PASS",
+      "summary": "Command succeeded. Output excerpt: • turbo 2.10.11\n\n\n> epilogik-web@0.1.0 lint\n> turbo run lint --filter=@epilogik/web-app\n\n\n   • Packages in scope: @epilogik/web-app\n   • Running lint in 1 packages\n   • Remote caching disabled\n\n@epilogik/web-app:lint: cache miss, executing 6f89b38d0b91f774\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: > @epilogik/web-app@0.1.0 lint\n@epilogik/web-app:lint: > eslint .\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/account-commerce-design-freeze-visual.spec.ts\n@epilogik/web-app:lint:   10:7  warning  'BASE' is assigned a value but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/db-hardening-slice12.spec.ts\n@epilogik/web-app:lint:   1:53  warning  'Page' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/finance-cert-helpers.ts\n@epilogik/web-app:lint:   107:3  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/health-cert-helpers.ts\n@epilogik/web-app:lint:   189:3  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/schedule-debt-closure-homelab.spec.ts\n@epilogik/web-app:lint:   2:53  warning  'Page' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/src/app/[locale]/(health)/health/patients/[id]/prescriptions/page.tsx\n@epilogik/web-app:lint:   17:9  warning  't' is assigned a value but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: ✖ 6 problems (0 errors, 6 warnings)\n@epilogik/web-app:lint: \n\n Tasks:    1 successful, 1 total\nCached:    0 cached, 1 total\n  Time:    1m5.106s",
+      "exitCode": 0,
+      "durationMs": 68134,
+      "startedAt": "2026-12-04T03:33:00.931Z",
+      "finishedAt": "2026-12-04T03:34:09.079Z",
+      "logPath": "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log",
+      "excerpt": "• turbo 2.10.11\n\n\n> epilogik-web@0.1.0 lint\n> turbo run lint --filter=@epilogik/web-app\n\n\n   • Packages in scope: @epilogik/web-app\n   • Running lint in 1 packages\n   • Remote caching disabled\n\n@epilogik/web-app:lint: cache miss, executing 6f89b38d0b91f774\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: > @epilogik/web-app@0.1.0 lint\n@epilogik/web-app:lint: > eslint .\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/account-commerce-design-freeze-visual.spec.ts\n@epilogik/web-app:lint:   10:7  warning  'BASE' is assigned a value but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/db-hardening-slice12.spec.ts\n@epilogik/web-app:lint:   1:53  warning  'Page' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/finance-cert-helpers.ts\n@epilogik/web-app:lint:   107:3  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/health-cert-helpers.ts\n@epilogik/web-app:lint:   189:3  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/e2e/schedule-debt-closure-homelab.spec.ts\n@epilogik/web-app:lint:   2:53  warning  'Page' is defined but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: /suite/products/web/epilogik-web/apps/app/src/app/[locale]/(health)/health/patients/[id]/prescriptions/page.tsx\n@epilogik/web-app:lint:   17:9  warning  't' is assigned a value but never used  @typescript-eslint/no-unused-vars\n@epilogik/web-app:lint: \n@epilogik/web-app:lint: ✖ 6 problems (0 errors, 6 warnings)\n@epilogik/web-app:lint: \n\n Tasks:    1 successful, 1 total\nCached:    0 cached, 1 total\n  Time:    1m5.106s",
+      "truncated": false,
+      "evidence": [
+        "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log"
+      ]
+    },
+    {
+      "id": "typecheck",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "typecheck",
+      "command": "npm run typecheck",
+      "adapter": "typescript",
+      "status": "PASS",
+      "summary": "TypeScript typecheck OK (0 errors). Command succeeded. Output excerpt: • turbo 2.10.11\n\n\n> epilogik-web@0.1.0 typecheck\n> turbo run typecheck --filter=@epilogik/web-app\n\n\n   • Packages in scope: @epilogik/web-app\n   • Running typecheck in 1 packages\n   • Remote caching disabled\n\n@epilogik/web-app:typecheck: cache miss, executing 1ce63bc93dca1a5e\n@epilogik/web-app:typecheck: \n@epilogik/web-app:typecheck: > @epilogik/web-app@0.1.0 typecheck\n@epilogik/web-app:typecheck: > tsc --noEmit\n@epilogik/web-app:typecheck: \n\n Tasks:    1 successful, 1 total\nCached:    0 cached, 1 total\n  Time:    1m54.638s",
+      "exitCode": 0,
+      "durationMs": 115072,
+      "startedAt": "2026-12-04T03:34:09.087Z",
+      "finishedAt": "2026-12-04T03:36:04.161Z",
+      "logPath": "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log",
+      "excerpt": "• turbo 2.10.11\n\n\n> epilogik-web@0.1.0 typecheck\n> turbo run typecheck --filter=@epilogik/web-app\n\n\n   • Packages in scope: @epilogik/web-app\n   • Running typecheck in 1 packages\n   • Remote caching disabled\n\n@epilogik/web-app:typecheck: cache miss, executing 1ce63bc93dca1a5e\n@epilogik/web-app:typecheck: \n@epilogik/web-app:typecheck: > @epilogik/web-app@0.1.0 typecheck\n@epilogik/web-app:typecheck: > tsc --noEmit\n@epilogik/web-app:typecheck: \n\n Tasks:    1 successful, 1 total\nCached:    0 cached, 1 total\n  Time:    1m54.638s",
+      "truncated": false,
+      "evidence": [
+        "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log"
+      ],
+      "semanticCapability": "typecheck",
+      "structured": {
+        "capability": "typecheck",
+        "errorCount": 0
+      }
+    },
+    {
+      "id": "contract",
+      "dimension": "contracts",
+      "required": true,
+      "commandKey": "contract",
+      "command": "npm run test:contract",
+      "adapter": "generic-command",
+      "status": "FAIL",
+      "summary": "Command failed with exit code 1. Test: \u001b[22m\u001b[49m src/contract.test.ts\u001b[2m > \u001b[22mpinned epilogik-commerce contract\u001b[2m > \u001b[22mmatches the committed sha256, so a re-pin is deliberate. Assertion: 'e74612dfe2dfc6f7593e58c292401aa357ff8…' to be 'b407f8ded749acaaf21b19c7bba7d9fcf491e…' // Object.is equality\u001b[39m. Full log: /suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log. Excerpt:\n\n\n> epilogik-web@0.1.0 test:contract\n> turbo run test --concurrency=1 --filter=@epilogik/ai-client --filter=@epilogik/commerce-client --filter=@epilogik/finance-client --filter=@epilogik/crm-client\n\n\n   • Packages in scope: @epilogik/ai-client, @epilogik/commerce-client, @epilogik/crm-client, @epilogik/finance-client\n   • Running test in 4 packages\n   • Remote caching disabled\n\n@epilogik/finance-client:test: cache miss, executing d9e5c83219cf96ae\n@epilogik/finance-client:test: \n@epilogik/finance-client:test: > @epilogik/finance-client@0.1.0 test\n@epilogik/finance-client:test: > vitest run\n@epilogik/finance-client:test: \n@epilogik/finance-client:test: \n@epilogik/finance-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/finance-client\u001b[39m\n@epilogik/finance-client:test: \n@epilogik/finance-client:test:  \u001b[32m✓\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/finance-client:test: \n@epilogik/finance-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n@epilogik/finance-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n@epilogik/finance-client:test: \u001b[2m   Start at \u001b[22m 00:36:06\n@epilogik/finance-client:test: \u001b[2m   Duration \u001b[22m 426ms\u001b[2m (transform 93ms, setup 0ms, import 133ms, tests 18ms, environment 0ms)\u001b[22m\n@epilogik/finance-client:test: \n@epilogik/crm-client:test: cache miss, executing 8060efe4ea643bd4\n@epilogik/crm-client:test: \n@epilogik/crm-client:test: > @epilogik/crm-client@0.1.0 test\n@epilogik/crm-client:test: > vitest run\n@epilogik/crm-client:test: \n@epilogik/crm-client:test: \n@epilogik/crm-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/crm-client\u001b[39m\n@epilogik/crm-client:test: \n@epilogik/crm-client:test:  \u001b[32m✓\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 16\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/crm-client:test: \n@epilogik/crm-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n@epilogik/crm-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n@epilogik/crm-client:test: \u001b[2m   Start at \u001b[22m 00:36:07\n@epilogik/crm-client:test: \u001b[2m   Duration \u001b[22m 368ms\u001b[2m (transform 51ms, setup 0ms, import 84ms, tests 16ms, environment 0ms)\u001b[22m\n@epilogik/crm-client:test: \n@epilogik/ai-client:test: cache miss, executing 633292e88a4ca521\n@epilogik/ai-client:test: \n@epilogik/ai-client:test: > @epilogik/ai-client@0.1.0 test\n@epilogik/ai-client:test: > vitest run\n@epilogik/ai-client:test: \n@epilogik/ai-client:test: \n@epilogik/ai-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/ai-client\u001b[39m\n@epilogik/ai-client:test: \n@epilogik/ai-client:test:  \u001b[32m✓\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 86\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/ai-client:test: \n@epilogik/ai-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n@epilogik/ai-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n@epilogik/ai-client:test: \u001b[2m   Start at \u001b[22m 00:36:08\n@epilogik/ai-client:test: \u001b[2m   Duration \u001b[22m 456ms\u001b[2m (transform 47ms, setup 0ms, import 103ms, tests 86ms, environment 0ms)\u001b[22m\n@epilogik/ai-client:test: \n@epilogik/commerce-client:test: cache miss, executing e240ee023473eafa\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: > @epilogik/commerce-client@0.1.0 test\n@epilogik/commerce-client:test: > vitest run\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/commerce-client\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test:  \u001b[32m✓\u001b[39m src/waitForWorkspaceEntitlement.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:  \u001b[31m❯\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m1 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 97\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test: \u001b[31m     \u001b[31m×\u001b[31m matches the committed sha256, so a re-pin is deliberate\u001b[39m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the customer surface and the operator identity read\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the operator read surface the commerce administration screens use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the catalog administration surface the plan screens use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the subscription lifecycle surface the operator journeys use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the discount and promotion code surface the operator journeys use\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the workspace access and bundle reapply surface the operator journeys use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m does not publish service-only routes a browser client must never call\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m cover every contract operation exactly once, so a re-pin was regenerated\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m keep operator routes out of the customer client\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m put only operator routes in the operator client\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m finds the web sources to scan\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m every operation the web imports comes from the client for its surface\u001b[32m 61\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m src/contract.test.ts\u001b[2m > \u001b[22mpinned epilogik-commerce contract\u001b[2m > \u001b[22mmatches the committed sha256, so a re-pin is deliberate\n@epilogik/commerce-client:test: \u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'e74612dfe2dfc6f7593e58c292401aa357ff8…' to be 'b407f8ded749acaaf21b19c7bba7d9fcf491e…' // Object.is equality\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: Expected: \u001b[32m\"b407f8ded749acaaf21b19c7bba7d9fcf491e4ddb2a90e372d44943b536cad5b\"\u001b[39m\n@epilogik/commerce-client:test: Received: \u001b[31m\"e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503\"\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[36m \u001b[2m❯\u001b[22m src/contract.test.ts:\u001b[2m86:20\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m 84|\u001b[39m     const expected = readFileSync(`${CONTRACT_PATH}.sha256`, \"utf8\").t…\n@epilogik/commerce-client:test:     \u001b[90m 85|\u001b[39m     const actual = createHash(\"sha256\").update(readFileSync(CONTRACT_P…\n@epilogik/commerce-client:test:     \u001b[90m 86|\u001b[39m     \u001b[34mexpect\u001b[39m(actual)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(expected)\u001b[33m;\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m 87|\u001b[39m   })\u001b[33m;\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m 88|\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n@epilogik/commerce-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m15 passed\u001b[39m\u001b[22m\u001b[90m (16)\u001b[39m\n@epilogik/commerce-client:test: \u001b[2m   Start at \u001b[22m 00:36:10\n@epilogik/commerce-client:test: \u001b[2m   Duration \u001b[22m 521ms\u001b[2m",
+      "exitCode": 1,
+      "durationMs": 10218,
+      "startedAt": "2026-12-04T03:36:04.207Z",
+      "finishedAt": "2026-12-04T03:36:14.426Z",
+      "reason": "assertion",
+      "failureCategory": "assertion",
+      "logPath": "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log",
+      "excerpt": "\n\n> epilogik-web@0.1.0 test:contract\n> turbo run test --concurrency=1 --filter=@epilogik/ai-client --filter=@epilogik/commerce-client --filter=@epilogik/finance-client --filter=@epilogik/crm-client\n\n\n   • Packages in scope: @epilogik/ai-client, @epilogik/commerce-client, @epilogik/crm-client, @epilogik/finance-client\n   • Running test in 4 packages\n   • Remote caching disabled\n\n@epilogik/finance-client:test: cache miss, executing d9e5c83219cf96ae\n@epilogik/finance-client:test: \n@epilogik/finance-client:test: > @epilogik/finance-client@0.1.0 test\n@epilogik/finance-client:test: > vitest run\n@epilogik/finance-client:test: \n@epilogik/finance-client:test: \n@epilogik/finance-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/finance-client\u001b[39m\n@epilogik/finance-client:test: \n@epilogik/finance-client:test:  \u001b[32m✓\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/finance-client:test: \n@epilogik/finance-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n@epilogik/finance-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n@epilogik/finance-client:test: \u001b[2m   Start at \u001b[22m 00:36:06\n@epilogik/finance-client:test: \u001b[2m   Duration \u001b[22m 426ms\u001b[2m (transform 93ms, setup 0ms, import 133ms, tests 18ms, environment 0ms)\u001b[22m\n@epilogik/finance-client:test: \n@epilogik/crm-client:test: cache miss, executing 8060efe4ea643bd4\n@epilogik/crm-client:test: \n@epilogik/crm-client:test: > @epilogik/crm-client@0.1.0 test\n@epilogik/crm-client:test: > vitest run\n@epilogik/crm-client:test: \n@epilogik/crm-client:test: \n@epilogik/crm-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/crm-client\u001b[39m\n@epilogik/crm-client:test: \n@epilogik/crm-client:test:  \u001b[32m✓\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 16\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/crm-client:test: \n@epilogik/crm-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n@epilogik/crm-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n@epilogik/crm-client:test: \u001b[2m   Start at \u001b[22m 00:36:07\n@epilogik/crm-client:test: \u001b[2m   Duration \u001b[22m 368ms\u001b[2m (transform 51ms, setup 0ms, import 84ms, tests 16ms, environment 0ms)\u001b[22m\n@epilogik/crm-client:test: \n@epilogik/ai-client:test: cache miss, executing 633292e88a4ca521\n@epilogik/ai-client:test: \n@epilogik/ai-client:test: > @epilogik/ai-client@0.1.0 test\n@epilogik/ai-client:test: > vitest run\n@epilogik/ai-client:test: \n@epilogik/ai-client:test: \n@epilogik/ai-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/ai-client\u001b[39m\n@epilogik/ai-client:test: \n@epilogik/ai-client:test:  \u001b[32m✓\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 86\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/ai-client:test: \n@epilogik/ai-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n@epilogik/ai-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n@epilogik/ai-client:test: \u001b[2m   Start at \u001b[22m 00:36:08\n@epilogik/ai-client:test: \u001b[2m   Duration \u001b[22m 456ms\u001b[2m (transform 47ms, setup 0ms, import 103ms, tests 86ms, environment 0ms)\u001b[22m\n@epilogik/ai-client:test: \n@epilogik/commerce-client:test: cache miss, executing e240ee023473eafa\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: > @epilogik/commerce-client@0.1.0 test\n@epilogik/commerce-client:test: > vitest run\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/suite/products/web/epilogik-web/packages/commerce-client\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test:  \u001b[32m✓\u001b[39m src/waitForWorkspaceEntitlement.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:  \u001b[31m❯\u001b[39m src/contract.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m1 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 97\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test: \u001b[31m     \u001b[31m×\u001b[31m matches the committed sha256, so a re-pin is deliberate\u001b[39m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the customer surface and the operator identity read\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the operator read surface the commerce administration screens use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the catalog administration surface the plan screens use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the subscription lifecycle surface the operator journeys use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the discount and promotion code surface the operator journeys use\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m publishes the workspace access and bundle reapply surface the operator journeys use\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m does not publish service-only routes a browser client must never call\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m cover every contract operation exactly once, so a re-pin was regenerated\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m keep operator routes out of the customer client\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m put only operator routes in the operator client\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m finds the web sources to scan\u001b[32m 0\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:      \u001b[32m✓\u001b[39m every operation the web imports comes from the client for its surface\u001b[32m 61\u001b[2mms\u001b[22m\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m src/contract.test.ts\u001b[2m > \u001b[22mpinned epilogik-commerce contract\u001b[2m > \u001b[22mmatches the committed sha256, so a re-pin is deliberate\n@epilogik/commerce-client:test: \u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'e74612dfe2dfc6f7593e58c292401aa357ff8…' to be 'b407f8ded749acaaf21b19c7bba7d9fcf491e…' // Object.is equality\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: Expected: \u001b[32m\"b407f8ded749acaaf21b19c7bba7d9fcf491e4ddb2a90e372d44943b536cad5b\"\u001b[39m\n@epilogik/commerce-client:test: Received: \u001b[31m\"e74612dfe2dfc6f7593e58c292401aa357ff8f7cd8360dd6f2b5372ea81d0503\"\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[36m \u001b[2m❯\u001b[22m src/contract.test.ts:\u001b[2m86:20\u001b[22m\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m 84|\u001b[39m     const expected = readFileSync(`${CONTRACT_PATH}.sha256`, \"utf8\").t…\n@epilogik/commerce-client:test:     \u001b[90m 85|\u001b[39m     const actual = createHash(\"sha256\").update(readFileSync(CONTRACT_P…\n@epilogik/commerce-client:test:     \u001b[90m 86|\u001b[39m     \u001b[34mexpect\u001b[39m(actual)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(expected)\u001b[33m;\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m 87|\u001b[39m   })\u001b[33m;\u001b[39m\n@epilogik/commerce-client:test:     \u001b[90m 88|\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m\n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \n@epilogik/commerce-client:test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n@epilogik/commerce-client:test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m15 passed\u001b[39m\u001b[22m\u001b[90m (16)\u001b[39m\n@epilogik/commerce-client:test: \u001b[2m   Start at \u001b[22m 00:36:10\n@epilogik/commerce-client:test: \u001b[2m   Duration \u001b[22m 521ms\u001b[2m",
+      "truncated": false,
+      "evidence": [
+        "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log"
+      ],
+      "diagnostics": {
+        "failingTest": "\u001b[22m\u001b[49m src/contract.test.ts\u001b[2m > \u001b[22mpinned epilogik-commerce contract\u001b[2m > \u001b[22mmatches the committed sha256, so a re-pin is deliberate",
+        "assertion": "'e74612dfe2dfc6f7593e58c292401aa357ff8…' to be 'b407f8ded749acaaf21b19c7bba7d9fcf491e…' // Object.is equality\u001b[39m",
+        "signal": null
+      }
+    },
+    {
+      "id": "accessibility",
+      "dimension": "accessibility",
+      "required": false,
+      "commandKey": "accessibility",
+      "adapter": "axe-core",
+      "status": "SKIPPED",
+      "summary": "Optional axe-core check is not configured.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "visual",
+      "dimension": "visual",
+      "required": false,
+      "commandKey": "visual",
+      "adapter": "generic-command",
+      "status": "NOT_APPLICABLE",
+      "summary": "Check \"visual\" marked not_applicable for this project profile/scope.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "not_applicable"
+    },
+    {
+      "id": "responsive",
+      "dimension": "responsive",
+      "required": false,
+      "commandKey": "responsive",
+      "adapter": "generic-command",
+      "status": "SKIPPED",
+      "summary": "Optional responsive: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T03:36:14.493Z",
+      "finishedAt": "2026-12-04T03:36:14.493Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "performance",
+      "dimension": "performance",
+      "required": false,
+      "commandKey": "performance",
+      "adapter": "lighthouse",
+      "status": "SKIPPED",
+      "summary": "Optional lighthouse check is not configured.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "security",
+      "dimension": "security",
+      "required": false,
+      "commandKey": "security",
+      "command": "npm audit --json > qe-results/npm-audit.json",
+      "adapter": "npm-audit",
+      "status": "FAIL",
+      "summary": "Security policy failed: 4 critical finding(s) exceed policy (critical=4, high=14). Findings redacted from detailed listing. Command failed with exit code 1. Full log: /suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log.",
+      "exitCode": 1,
+      "durationMs": 80828,
+      "startedAt": "2026-12-04T03:36:14.557Z",
+      "finishedAt": "2026-12-04T03:37:35.386Z",
+      "reason": "nonzero_exit",
+      "failureCategory": "nonzero_exit",
+      "logPath": "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log",
+      "truncated": false,
+      "evidence": [
+        "/suite/products/web/epilogik-web/qe-results/logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log",
+        "/suite/products/web/epilogik-web/qe-results/npm-audit.json"
+      ],
+      "diagnostics": {
+        "signal": null
+      },
+      "semanticCapability": "security",
+      "structured": {
+        "capability": "security",
+        "errorCount": 18,
+        "warningCount": 10,
+        "evidenceFiles": [
+          "/suite/products/web/epilogik-web/qe-results/npm-audit.json"
+        ]
+      }
+    },
+    {
+      "id": "coverage",
+      "dimension": "coverage",
+      "required": false,
+      "commandKey": "coverage",
+      "adapter": "coverage",
+      "status": "SKIPPED",
+      "summary": "Optional coverage: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T03:37:35.465Z",
+      "finishedAt": "2026-12-04T03:37:35.465Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "reliability",
+      "dimension": "reliability",
+      "required": false,
+      "commandKey": "reliability",
+      "adapter": "dotnet-test",
+      "status": "SKIPPED",
+      "summary": "Optional reliability: missing or placeholder command.",
+      "exitCode": null,
+      "durationMs": 0,
+      "startedAt": "2026-12-04T03:37:35.470Z",
+      "finishedAt": "2026-12-04T03:37:35.470Z",
+      "reason": "missing_command",
+      "failureCategory": "missing_command"
+    },
+    {
+      "id": "boundaries",
+      "dimension": "architecture",
+      "required": true,
+      "commandKey": "boundaries",
+      "command": "node ./node_modules/dependency-cruiser/bin/dependency-cruise.mjs --config .dependency-cruiser.cjs --output-type json --output-to qe-results/depcruise.json --validate apps packages",
+      "adapter": "dependency-cruiser",
+      "status": "BLOCKED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    },
+    {
+      "id": "architecture",
+      "dimension": "architecture",
+      "required": false,
+      "commandKey": "architecture",
+      "adapter": "generic-command",
+      "status": "SKIPPED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    },
+    {
+      "id": "unit",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "unit",
+      "command": "npm run test:unit",
+      "adapter": "generic-command",
+      "status": "BLOCKED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    },
+    {
+      "id": "integration",
+      "dimension": "functional",
+      "required": false,
+      "commandKey": "integration",
+      "adapter": "generic-command",
+      "status": "SKIPPED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    },
+    {
+      "id": "e2e",
+      "dimension": "functional",
+      "required": true,
+      "commandKey": "e2e",
+      "command": "npm run test:e2e:local",
+      "adapter": "playwright",
+      "status": "BLOCKED",
+      "summary": "Not executed because dependency \"build\" failed or was blocked.",
+      "exitCode": null,
+      "durationMs": 0,
+      "reason": "prerequisite",
+      "failureCategory": "prerequisite"
+    }
+  ],
+  "gate": "FAIL",
+  "gateReason": "Required check(s) failed: build, contract",
+  "summary": {
+    "requiredFailed": [
+      "build",
+      "contract"
+    ],
+    "requiredBlocked": [],
+    "optionalFailed": [
+      "security"
+    ],
+    "executed": 5,
+    "skipped": 7,
+    "blocked": 3,
+    "notApplicable": 1
+  },
+  "score": 40,
+  "scoreMeaning": "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+  "caveats": [
+    "Informational ratio of PASS among executed PASS+FAIL checks only. Does not measure product quality and never overrides the gate.",
+    "A PASS is meaningful only for checks that were actually executed with valid evidence.",
+    "observe_compat exit 0 means the diagnostic process completed — not that the gate passed."
+  ],
+  "limitations": [
+    "Scope \"regression\" is not full certification. Only listed checks ran; omitted profile checks are not implied PASS."
+  ],
+  "configDiagnostics": [],
+  "correlatedFailures": [],
+  "executionCompleteness": {
+    "scopeIsFullCertification": false,
+    "omittedCheckIds": []
+  }
+}

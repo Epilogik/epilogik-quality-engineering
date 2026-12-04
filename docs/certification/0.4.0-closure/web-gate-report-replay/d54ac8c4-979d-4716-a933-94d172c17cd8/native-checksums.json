@@ -1,0 +1,37 @@
+{
+  "algorithm": "sha256",
+  "originalSource": "products/web/epilogik-web/qe-results",
+  "anchoredTo": "rc-epilogik-web-regression-producer.json",
+  "expected": {
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log": "d7aa643a3be4fcf9f68acd5a38f6762d725c76f3aa9d9f9d1a18420d38364837",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log": "9ea41966eec65b04795a50c1b2cbe14a928f733570873035782361e4c8d3c39a",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log": "8489abfb1ad0142730fdb397d996d0612d96242ea483ce4a2dfec10a971301f9",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log": "5a24bd4234f6a0c441b568c7f472693a8e51ab9474b760bb0c8e936c4c2116f3",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log": "0034ed0965fd56a8afeee2da83757f28606f81609073bd79a93dc6a4321b78f6",
+    "npm-audit.json": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3"
+  },
+  "before": {
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log": "d7aa643a3be4fcf9f68acd5a38f6762d725c76f3aa9d9f9d1a18420d38364837",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log": "9ea41966eec65b04795a50c1b2cbe14a928f733570873035782361e4c8d3c39a",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log": "8489abfb1ad0142730fdb397d996d0612d96242ea483ce4a2dfec10a971301f9",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log": "5a24bd4234f6a0c441b568c7f472693a8e51ab9474b760bb0c8e936c4c2116f3",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log": "0034ed0965fd56a8afeee2da83757f28606f81609073bd79a93dc6a4321b78f6",
+    "npm-audit.json": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3"
+  },
+  "after": {
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log": "d7aa643a3be4fcf9f68acd5a38f6762d725c76f3aa9d9f9d1a18420d38364837",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log": "9ea41966eec65b04795a50c1b2cbe14a928f733570873035782361e4c8d3c39a",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log": "8489abfb1ad0142730fdb397d996d0612d96242ea483ce4a2dfec10a971301f9",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log": "5a24bd4234f6a0c441b568c7f472693a8e51ab9474b760bb0c8e936c4c2116f3",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log": "0034ed0965fd56a8afeee2da83757f28606f81609073bd79a93dc6a4321b78f6",
+    "npm-audit.json": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3"
+  },
+  "retainedCopies": {
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/build.log": "d7aa643a3be4fcf9f68acd5a38f6762d725c76f3aa9d9f9d1a18420d38364837",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/lint.log": "9ea41966eec65b04795a50c1b2cbe14a928f733570873035782361e4c8d3c39a",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/typecheck.log": "8489abfb1ad0142730fdb397d996d0612d96242ea483ce4a2dfec10a971301f9",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/contract.log": "5a24bd4234f6a0c441b568c7f472693a8e51ab9474b760bb0c8e936c4c2116f3",
+    "logs/343c2ff0-ec5e-48b3-8cd6-55c0548c4940/security.log": "0034ed0965fd56a8afeee2da83757f28606f81609073bd79a93dc6a4321b78f6",
+    "npm-audit.json": "f4545c43eb0132519edac8b440acd05655a5f516ee19c63ac2495067a4ecacd3"
+  }
+}

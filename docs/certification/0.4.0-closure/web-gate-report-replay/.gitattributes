@@ -1,0 +1,5 @@
+# The UUID subtrees contain captured, checksum-bound bytes.
+*/* -text
+*/** -text
+/replay.mjs text eol=lf
+/README.md text eol=lf
