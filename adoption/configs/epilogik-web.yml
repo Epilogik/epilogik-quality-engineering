@@ -1,7 +1,7 @@
-﻿standard: EQES
+standard: EQES
 standard_version: "1.0"
 eqes:
-  version: "0.2.0"
+  version: "0.4.0"
   source: workspace
 profile: full-stack
 gate_mode: observe
@@ -11,12 +11,32 @@ application:
   description: Unified Experience Platform host
 commands:
   build: "npm run build"
-  lint: "npm run gate:static"
+  # Decomposed static checks (no longer aggregated gate:static as lint)
+  lint: "npm run lint"
+  typecheck: "npm run typecheck"
+  boundaries: "node ./node_modules/dependency-cruiser/bin/dependency-cruise.mjs --config .dependency-cruiser.cjs --output-type json --output-to qe-results/depcruise.json --validate apps packages"
   unit: "npm run test:unit"
   contract: "npm run test:contract"
   e2e: "npm run test:e2e:local"
+  security: "npm audit --json > qe-results/npm-audit.json"
+checks:
+  # Turbo-wrapped lint/unit do not yet emit single structured reports — use generic until reporters are wired.
+  # Boundaries/security use structured adapters with on-disk JSON.
+  unit:
+    # Linux container + multi-package turbo regularly exceeds the 15m default under load.
+    timeout_ms: 1800000
+  boundaries:
+    adapter: dependency-cruiser
+  security:
+    adapter: npm-audit
+  e2e:
+    adapter: playwright
+  typecheck:
+    adapter: typescript
 quality:
   functional: required
+  typecheck: required
+  boundaries: required
   contracts: required
   accessibility: optional
   visual: not_applicable
@@ -33,5 +53,5 @@ reporting:
   formats: [json, html]
   include_environment_variables: false
 environment:
-  notes: "Local e2e does not require Homelab. Homelab e2e remains separate and opt-in."
-  requires: [node20, playwright-chromium]
+  notes: "Local e2e does not require Homelab. Structured ESLint/Vitest JSON reporters are a follow-up for full native evidence on turbo tasks."
+  requires: ["node>=20", "playwright-chromium"]

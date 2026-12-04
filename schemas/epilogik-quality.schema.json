@@ -53,6 +53,46 @@
         "enum": ["required", "optional", "not_applicable"]
       }
     },
+    "coverage": {
+      "type": "object", "required": ["inputs"], "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "type": "array", "minItems": 1, "items": {
+            "type": "object", "required": ["project", "workspace", "format", "artifact"], "additionalProperties": false,
+            "properties": {
+              "project": {"$ref": "#/$defs/name"}, "workspace": {"$ref": "#/$defs/name"},
+              "criticality": {"$ref": "#/$defs/name"}, "artifact": {"$ref": "#/$defs/name"},
+              "source_root": {"$ref": "#/$defs/name"}, "format": {"enum": ["cobertura", "istanbul-summary"]}
+            }
+          }
+        },
+        "policies": {
+          "type": "array", "items": {
+            "type": "object", "required": ["metric", "minimum"], "additionalProperties": false,
+            "properties": {
+              "metric": {"enum": ["lines", "branches", "functions", "statements"]},
+              "minimum": {"type": "number", "minimum": 0, "maximum": 100},
+              "scope": {"enum": ["quick", "feature", "regression", "release"]},
+              "profile": {"$ref": "#/$defs/name"}, "project": {"$ref": "#/$defs/name"},
+              "workspace": {"$ref": "#/$defs/name"}, "criticality": {"$ref": "#/$defs/name"}
+            }
+          }
+        }
+      }
+    },
+    "reliability": {
+      "type": "object", "required": ["artifact", "scenarios"], "additionalProperties": false,
+      "properties": {
+        "artifact": {"$ref": "#/$defs/name"},
+        "scenarios": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["id", "category", "test", "fault", "expected"], "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/name"}, "category": {"$ref": "#/$defs/name"},
+            "test": {"$ref": "#/$defs/name"}, "fault": {"$ref": "#/$defs/name"}, "expected": {"$ref": "#/$defs/name"}
+          }
+        }}
+      }
+    },
     "checks": {
       "type": "object",
       "additionalProperties": {
@@ -60,7 +100,16 @@
         "properties": {
           "required": { "type": "boolean" },
           "timeout_ms": { "type": "integer", "minimum": 1000 },
-          "adapter": { "type": "string" }
+          "adapter": { "type": "string" },
+          "shared_evidence_with": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "trx_directory": { "type": "string" }
         },
         "additionalProperties": false
       }
@@ -91,14 +140,31 @@
     "environment": {
       "type": "object",
       "properties": {
+        "capability": { "enum": ["standard", "python"] },
+        "python_restore": { "type": "string", "minLength": 1 },
         "notes": { "type": "string" },
         "requires": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["tool"],
+                "properties": {
+                  "tool": { "type": "string" },
+                  "version": { "type": "string" },
+                  "required": { "type": "boolean" }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
         }
       },
       "additionalProperties": true
     }
   },
+  "$defs": { "name": {"type": "string", "pattern": "\\S"} },
   "additionalProperties": true
 }

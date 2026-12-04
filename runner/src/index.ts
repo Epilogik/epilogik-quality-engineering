@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 import { resolve } from "node:path";
 import { loadConfig, resolveConfigPath, projectRootFromConfig, ConfigValidationError, loadRunnerVersion } from "./config.js";
-import { exitCodeForGate } from "./gates.js";
 import { runScope } from "./runner.js";
 import { syncProjectFiles, installRunnerIntoProject, verifyPinnedVersion } from "./sync.js";
-import { isPlaceholderCommand } from "./process.js";
-import { checksForScope } from "./checks.js";
-import { qualityModeForCheck } from "./config.js";
+import { analyzeConfiguration } from "./config-diagnostics.js";
+import { knownAdapterIds } from "./adapters/index.js";
+import { assertLinuxExecutionRuntime } from "./runtime.js";
+import { EXIT } from "./types.js";
 import type { GateMode, Scope } from "./types.js";
+
+// Native runner is Linux-only. Host Windows/macOS must use scripts/host-qe.mjs (container/WSL).
+assertLinuxExecutionRuntime();
 
 const SCOPES: Scope[] = ["quick", "feature", "regression", "release"];
 
@@ -34,15 +37,23 @@ async function help(): Promise<void> {
 
 Usage:
   qe doctor  --config <path>
-  qe test    --config <path> --scope <quick|feature|regression|release> [--target <name>] [--gate-mode observe|enforce]
+  qe test    --config <path> --scope <quick|feature|regression|release> [--target <name>] [--gate-mode observe|enforce] [--require-gate-pass]
   qe sync    --project <path> [--force] [--include-config]
   qe install --project <path>
   qe version
   qe verify-pin --project <path> [--expect <version>]
 
-Reports are written to qe-results/ by default.
-Required checks that are missing or unconfigured are BLOCKED, never PASS.
-Invalid configuration yields a nonzero exit code.`);
+Exit codes:
+  0  Diagnostic completed (observe_compat) OR gatePassed under enforce / --require-gate-pass
+  1  Gate did not pass under enforce / --require-gate-pass
+  2  Runner/config/schema error
+  3  Sync conflicts
+  4  Unsupported native OS (EQES executes on Linux only)
+
+Execution OS: Linux only (native, container, or WSL2). Host Windows/macOS: use scripts/host-qe.mjs.
+
+Machine consumers MUST read report.gatePassed (and qe-results/gate.env), not assume exit 0 means the quality gate passed in observe mode.
+Required checks that are missing or unconfigured are BLOCKED, never PASS.`);
 }
 
 async function cmdDoctor(configPath: string): Promise<number> {
@@ -57,13 +68,9 @@ async function cmdDoctor(configPath: string): Promise<number> {
     if (!pin.ok) warnings.push(pin.message);
   }
 
-  for (const spec of checksForScope("release")) {
-    const mode = qualityModeForCheck(config, spec.id, spec.dimension);
-    if (mode !== "required") continue;
-    const cmd = config.commands?.[spec.commandKey];
-    if (isPlaceholderCommand(cmd)) {
-      issues.push(`${spec.id}: required command "${spec.commandKey}" is missing or placeholder`);
-    }
+  for (const diag of analyzeConfiguration(config, knownAdapterIds(), "release")) {
+    if (diag.severity === "error") issues.push(`${diag.code}: ${diag.message}`);
+    if (diag.severity === "warning") warnings.push(`${diag.code}: ${diag.message}`);
   }
 
   console.log(`EQES doctor — ${config.application.name} (${config.application.type})`);
@@ -111,12 +118,15 @@ async function cmdTest(args: Record<string, string | boolean>): Promise<number> 
     projectRoot: projectRootFromConfig(configPath),
     scope,
     target: typeof args.target === "string" ? args.target : null,
-    gateModeOverride
+    gateModeOverride,
+    requireGatePass: Boolean(args["require-gate-pass"])
   });
 
-  console.log(`EQES gate: ${report.gate} (${report.gateMode})`);
+  console.log(`EQES gate: ${report.gate} (gatePassed=${report.gatePassed}, mode=${report.gateMode}, exitPolicy=${report.processExitPolicy})`);
   console.log(`Reason: ${report.gateReason}`);
-  if (report.score !== null) console.log(`Informational score: ${report.score}`);
+  if (report.score !== null) {
+    console.log(`Informational score: ${report.score} — ${report.scoreMeaning}`);
+  }
   console.log(`Report JSON: ${jsonPath}`);
   if (htmlPath) console.log(`Report HTML: ${htmlPath}`);
   if (schemaIssues.length) {
@@ -126,8 +136,9 @@ async function cmdTest(args: Record<string, string | boolean>): Promise<number> 
     const tag = c.required ? "required" : "optional";
     console.log(`${c.status.padEnd(16)} ${c.id} [${tag}] (${c.adapter})`);
   }
-  if (schemaIssues.length) return 2;
-  return exitCodeForGate(report.gate, report.gateMode);
+  if (schemaIssues.length) return EXIT.RUNNER_ERROR;
+
+  return report.processExitCode;
 }
 
 async function main(): Promise<void> {
@@ -178,20 +189,7 @@ async function main(): Promise<void> {
       const project = resolve(typeof args.project === "string" ? args.project : process.cwd());
       const sync = await syncProjectFiles(project, { force: false, includeConfig: false });
       const installed = await installRunnerIntoProject(project);
-      // Install runtime deps for the copied runner
-      const { spawnSync } = await import("node:child_process");
-      const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-      const npm = spawnSync(npmCmd, ["install", "--omit=dev"], {
-        cwd: resolve(project, ".eqes", "runner"),
-        encoding: "utf8",
-        shell: false,
-        windowsHide: true
-      });
-      if (npm.status !== 0) {
-        console.error(npm.stderr || npm.stdout);
-        throw new Error("npm install failed for .eqes/runner");
-      }
-      console.log(`Installed EQES ${installed.version}`);
+      console.log(`Linked central EQES ${installed.version}`);
       console.log(`Runner: ${installed.runnerPath}`);
       console.log(`Synced: ${sync.written.join(", ") || "(no new files)"}`);
       if (sync.conflicts.length) {

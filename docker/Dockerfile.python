@@ -1,0 +1,20 @@
+FROM node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e AS node
+FROM python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+  && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+  && useradd --create-home --uid 10001 --shell /bin/bash eqes \
+  && mkdir /workspace /eqes \
+  && chown eqes:eqes /workspace /eqes \
+  && python --version && node -v && npm -v && git --version
+ENV EQES_EXECUTION_OS=linux \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    NPM_CONFIG_UPDATE_NOTIFIER=false
+WORKDIR /workspace
+USER eqes
+LABEL org.epilogik.eqes.version="0.4.0" \
+      org.epilogik.eqes.runtime="linux" \
+      org.epilogik.eqes.capability="python" \
+      org.epilogik.eqes.image="eqes-linux-python"

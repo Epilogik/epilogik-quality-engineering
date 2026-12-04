@@ -1,0 +1,21 @@
+# Coverage and reliability evidence (0.4.0)
+
+Use the existing project test suites. `commands.coverage` and `commands.reliability` run through the same orchestrator as other checks. Each invocation gets its own **empty** `EQES_EVIDENCE_DIR` inside the current report's artifacts directory. Write native reports there; retained reports in a previous run cannot satisfy the new run. These are trusted project commands: EQES cannot authenticate a deliberately forged report from a malicious producer.
+
+See the executable [LifeOS](certification/0.4.0-closure/advanced-evidence/lifeos-target.yml) and [TypeScript](certification/0.4.0-closure/advanced-evidence/ui-target.yml) overlays. They select only the named evidence capability in isolated checkouts; they do not replace either consumer's normal quality profile.
+
+## Coverage
+Set `quality.coverage: required` only when the consumer requires coverage evidence. Each `coverage.inputs` entry names its workspace, project, native format, report path relative to `EQES_EVIDENCE_DIR`, and optionally its criticality and source root. The command must produce **all** declared inputs and exit successfully. No default threshold applies. No active policies means **measured only**, even when required evidence passes.
+
+* `cobertura`: reads class-level source lines and branch counts (not redundant method copies). Producer header totals must match the measured source lines. Methods listed by Coverlet are not reliable function-coverage totals. Function and statement metrics are unavailable. Relative paths resolve against the document's single source root, or set `source_root` for portable path mapping.
+* `istanbul-summary`: uses individual source records in `coverage-summary.json` from Vitest/V8 or Istanbul's `json-summary` reporter. A totals-only summary cannot establish file identities and is rejected. Supplied total counts must reconcile; rounded producer percentages are not used in gates.
+* Source paths resolve to real paths inside the consumer. Disjoint sources aggregate by covered and total counts, not by an average of percentages. Overlapping sources or incompatible native formats block aggregation; merge overlapping shards using their native coverage tool first. An unavailable metric is `null`; a supported metric with zero denominator has a `null` percentage. A required policy for such a metric cannot pass.
+
+`coverage.policies` is an optional array of `{metric, minimum}` records. Optional `profile` and `scope` select when the policy applies; `project`, `workspace` and `criticality` select which declared inputs it measures. The consumer owns its configuration, and an applicable policy matching no inputs blocks evaluation. Set `minimum` only to an approved percentage. An explicit violated threshold is FAIL. Missing, stale, malformed, incomplete or zero-instrumented required evidence is not a PASS.
+
+## Reliability
+Set `quality.reliability: required` for the relevant feature/regression/release checks. The native `dotnet-test` adapter reuses its TRX parser and binds `reliability.scenarios[]` to exact result names in `reliability.artifact`. Each scenario specifies a unique scenario ID, category, fully qualified test name, fault, and expected behavior. Categories name actual product behavior (for example `dependency_unavailability` or `resource_cleanup`); no global list is mandatory.
+
+The report records the EQES run ID/scope/consumer, native run ID, native test ID, observed result/outcome and relative artifact path plus SHA-256. A classified skipped test cannot pass; extra unrelated passed tests cannot stand in for absent classifications. Repeated IDs or ambiguous matches invalidate the evidence. A failed native test or nonzero producer cannot be promoted to PASS. A generic command override cannot bypass evidence validation.
+
+Only run tests with isolated fault boundaries. The [measured LifeOS domain run](certification/0.4.0-closure/advanced-evidence/lifeos/33eebec2-e9be-4b84-8066-936432e963e4.json) classified two native results: duplicate finance delivery and idempotent task start. Both belong to the 75-test domain suite, not 75 additional tests. This proves those domain behaviors, not service availability. The earlier worker heartbeat attempt timed out without a TRX and is not passing evidence.

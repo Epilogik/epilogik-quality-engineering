@@ -1,0 +1,6 @@
+*.sh text eol=lf
+Dockerfile* text eol=lf
+VERSION text eol=lf
+runner/src/**/*.ts text eol=lf
+runner/*.json text eol=lf
+schemas/**/*.json text eol=lf

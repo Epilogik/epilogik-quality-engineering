@@ -56,16 +56,10 @@ if (!(await exists(runnerEntry))) {
   process.exit(2);
 }
 
-const sync = spawnSync(process.execPath, [runnerEntry, "sync", "--project", project], {
-  encoding: "utf8",
-  cwd: eqesRoot
-});
-process.stdout.write(sync.stdout || "");
-process.stderr.write(sync.stderr || "");
-
-const install = spawnSync(process.execPath, [runnerEntry, "install", "--project", project], {
-  encoding: "utf8",
-  cwd: eqesRoot
+// host-qe maps the consumer to its container working directory. Do not pass
+// a host-absolute path to the native runner inside that container.
+const install = spawnSync(process.execPath, [join(eqesRoot,"scripts","host-qe.mjs"), "--project", project, "install"], {
+  encoding: "utf8", cwd: project
 });
 process.stdout.write(install.stdout || "");
 process.stderr.write(install.stderr || "");

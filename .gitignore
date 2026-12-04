@@ -4,6 +4,8 @@ runner/dist/
 *.log
 .DS_Store
 qe-results/
+local-dist/
+docs/certification/0.4.0-closure/lifeos-prepatch-*.tgz
 adoption/evidence/
 .eqes/
 *.eqes-backup

@@ -1,15 +1,19 @@
 # Severity and Quality Gate Policy
 
+Normative process/exit semantics for the runner: `docs/exit-codes-and-gates.md` (runner 0.3.0+, report schema 1.1.0).
+
 ## Default rules
 
 1. Required check exits non-zero -> `FAIL`.
-2. Required command missing or environment unavailable -> `BLOCKED`.
+2. Required command missing, start failure, or environment unavailable -> `BLOCKED`.
 3. Explicitly irrelevant check with rationale -> `NOT_APPLICABLE`.
 4. Optional check not run -> `SKIPPED`.
-5. A report with any required `BLOCKED` check cannot be `PASS`.
+5. A report with any required `BLOCKED` / incomplete required check cannot be `PASS`.
 6. Any unresolved S0/S1 finding fails the gate.
-7. Quality score cannot override the gate.
+7. Quality score cannot override the gate (`score` is informational only).
 8. Test execution does not authorize deployment or production mutation.
+9. In `observe` mode, process exit 0 means diagnostic completion — not gate success. Use `gatePassed` / `gate.env` / `--require-gate-pass`.
+10. In `enforce` mode, required `FAIL` or blocking `BLOCKED` yields nonzero exit.
 
 ## Baseline policy
 

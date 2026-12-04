@@ -75,16 +75,22 @@ export async function loadConfig(path: string): Promise<ProjectConfig> {
 }
 
 export function qualityModeForDimension(config: ProjectConfig, dimension: string): QualityMode {
-  return config.quality?.[dimension] ?? "required";
+  return config.quality?.[dimension] ?? "optional";
 }
 
-/** Prefer per-check override, then dimension, then required. */
+/**
+ * Prefer per-check override, then dimension, then optional.
+ * Missing keys must not silently become mandatory — profiles and project quality
+ * declare requiredness explicitly (avoids library/web BLOCKED on NetArchTest).
+ */
 export function qualityModeForCheck(
   config: ProjectConfig,
   checkId: string,
   dimension: string
 ): QualityMode {
-  return config.quality?.[checkId] ?? config.quality?.[dimension] ?? "required";
+  const override = config.checks?.[checkId]?.required;
+  if (override !== undefined) return override ? "required" : "optional";
+  return config.quality?.[checkId] ?? config.quality?.[dimension] ?? "optional";
 }
 
 export function resolveConfigPath(arg?: string): string {

@@ -1,19 +1,23 @@
-﻿standard: EQES
+standard: EQES
 standard_version: "1.0"
 eqes:
-  version: "0.2.0"
-  source: workspace
+  version: "0.4.0"
+  source: "https://github.com/Epilogik/epilogik-quality-engineering"
 profile: contracts
 gate_mode: observe
 application:
   name: epilogik-contracts
   type: contracts
 commands:
-  lint: "git ls-files"
-  unit: "git ls-files catalog envelope identity"
+  lint: "python3 scripts/check_public_message_types.py"
+  contract: >-
+    node "${EQES_HOME:-.eqes}/runner/dist/semantic-files.js" json-schema-fixtures
+    envelope/message-envelope.schema.json scripts/fixtures
+    && test -s scripts/baselines/message-envelope.required.json
+    && python3 scripts/check_schema_breaking.py
 quality:
   functional: optional
-  contracts: optional
+  contracts: required
   security: optional
   performance: not_applicable
   accessibility: not_applicable
@@ -22,11 +26,23 @@ quality:
   e2e: not_applicable
   integration: not_applicable
   build: not_applicable
-  lint: optional
+  lint: required
   unit: optional
 reporting:
   directory: qe-results
   formats: [json, html]
 environment:
-  notes: "Contract catalog repository; prefer schema/catalog validators when added. Placeholder commands only prove EQES wiring."
-  requires: []
+  capability: python
+  notes: "Public catalog names, draft 2020-12 envelope fixtures and the repository's frozen required-field baseline. No live producer/consumer interoperability claim."
+  not_applicable_reasons:
+    build: "This repository distributes schemas and Markdown, not a compiled product."
+    typecheck: "No application source is compiled by a TypeScript or .NET compiler."
+    architecture: "No deployable application layers or dependency graph."
+    performance: "The schema catalog exposes no running service to benchmark."
+    accessibility: &no_ui "This repository has no rendered product UI."
+    visual: *no_ui
+    responsive: *no_ui
+    e2e: "No end-user application or browser workflow is shipped."
+    integration: "Live integration belongs to the event producers and consumers, not this catalog."
+    reliability: "No executable message handler or service is owned here."
+  requires: ["python>=3.9"]

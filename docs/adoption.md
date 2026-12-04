@@ -1,6 +1,6 @@
 # Adoption guide
 
-## Current state (0.2.0)
+## Current state (0.4.0; Linux execution)
 
 Application repositories in the workspace are integrated with:
 
