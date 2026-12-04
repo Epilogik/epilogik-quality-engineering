@@ -37,7 +37,7 @@ const representatives=["life-os-core","shared-dotnet","epilogik-web","epilogik-u
 const suite="final-runner-regression.json", inventory="02-workspace-inventory.json",idFile="local-candidate.json",imagesFile="local-images.json",
   controlsFile="capability-controls.json",pyFile="python-consumer-run.json",faultFile="fault-regression.json",pilotFile="enforce-pilot-result.json";
 
-export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version}){
+export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version,archivedMeasurements}){
   const disk=store(out),src=store(central),ws=store(workspace);
   const map=Object.fromEntries(requirements.map(({id})=>[id,{status:"NOT_STARTED",evidence:[]}]));
   const set=(ids,status,ev,detail)=>{for(const id of ids.split(" ")){
@@ -107,7 +107,7 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
   if(pilotOk && tested(/^FI-20 /))verify("OPT-06",[pilotFile,...suiteEv],"Interrupted container and invalidated current evidence.");
   if(faultsOk.additional && pilotOk && tested(/mutation: required FAIL/,/mutation: HTML injection/))
     verify("FINAL-03 FINAL-04",[faultFile,pilotFile,...suiteEv],"Independent executable fault controls and mutation assertions.");
-  const evidence=advancedReceipts(disk,runtime);
+  const evidence=[...(archivedMeasurements??advancedReceipts(disk,runtime))];
   const domainConfig="advanced-evidence/lifeos-domain.yml",uiConfig="advanced-evidence/ui-target.yml",aiConfig=`${row("epilogik-ai")?.path}/epilogik-quality.yml`;
   // An inventory of declared producers or classified tests is a source audit,
   // distinct from executing those producers/tests on this candidate.
@@ -152,9 +152,12 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
   if(imgOK && restored && ctrl.python && tested(/^pytest distinguishes/,/^ruff and pyright/))
     verify("FINAL-PATCH-05",[imagesFile,...controlEv("python"),pyFile,...suiteEv],"Local Python image; same central Linux executable.");
   if(imgOK && ctrl.selection)verify("FINAL-PATCH-06",[imagesFile,...controlEv("default-standard","python","missing-python","unsupported-capability","wrong-image-capability","wrong-runner-pin")]);
-  if(aiRun?.scope==="regression" && complete(ai) && tooling.every(t=>aiRun.environment.prerequisites?.some(p=>p.id===t && p.status==="PASS")) &&
+  // Live credentials can block a required application tier after the native
+  // Linux toolchain has run. Do not turn that blocked gate into a product PASS.
+  const nativePython=aiRun?.scope==="regression" && tooling.every(t=>aiRun.environment.prerequisites?.some(p=>p.id===t && p.status==="PASS")) &&
     ["ruff","pyright","pytest"].every(t=>aiRun.checks.some(c=>c.adapter===t && c.exitCode!=null && ["FAIL","PASS"].includes(c.status) &&
-      [c.structured?.artifact,...(c.structured?.artifacts??[])].some(a=>a && ws.matches(`${aiRow.path}/${a.path}`,a.sha256)))) && pyCov)
+      [c.structured?.artifact,...(c.structured?.artifacts??[])].some(a=>a && ws.matches(`${aiRow.path}/${a.path}`,a.sha256)))) && !!pyCov;
+  if(nativePython)
     verify("FINAL-PATCH-07",refs(ai),`Python regression ${aiRun.gate}; execution proof is not an application PASS.`);
   else if(py?.reportSha256 && restored)partial("FINAL-PATCH-07",[pyFile],"Recorded Python consumer run; full current runtime, required native checks and coverage not all confirmed.");
   const dockerEv=controlEv("missing-daemon","api-without-cli","cli-absent-even-with-daemon");
@@ -169,7 +172,10 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
     verify("FINAL-PATCH-25",[imagesFile,...controlEv("default-standard","python","failed-mandatory-restore"),pyFile,...cleanFiles.slice(0,2),pilotFile],"Local standard and Python capability images; no private-feed success or publication claimed.");
 
   const life="life-os-core",lr=raw(life),li=lifeInventory,lifeFile="lifeos-test-inventory.json";
-  if(lr?.scope==="regression" && complete(life))verify("BE-04",refs(life),`Full regression executed; application gate ${lr.gate}.`);
+  const lifeNative=lr?.scope==="regression" && lr.checks.some(c=>c.id==="build" && c.required && c.status==="PASS") &&
+    ["unit","integration","architecture"].every(id=>lr.checks.some(c=>c.id===id && c.adapter==="dotnet-test" &&
+      ["PASS","FAIL"].includes(c.status) && c.structured?.executedTests>0 && !c.structured.staleEvidence));
+  if(lifeNative)verify("BE-04",refs(life),`Regression scope ran; application gate ${lr.gate}. Earlier failing projects can prevent later chained projects from executing.`);
   if(li && lr?.scope==="regression" && lr.runId===li.runId && lr.gate===li.gate && li.repository===life &&
     positive(li.totals?.executed) && li.totals.executed===li.totals.passed+li.totals.failed &&
     all(li.files,f=>ws.matches(`${row(life).path}/${f.path}`,f.sha256)) && all(li.tests,t=>t.testId && t.testName && t.check && t.outcome) &&
@@ -183,7 +189,7 @@ export function evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInven
     if(verified("BE-04") && verified("BE-03") && html.includes(lr.runId) && html.includes(`gatePassed=${lr.gatePassed}`) &&
       positive(lr.durationMs) && lr.checks.some(c=>c.id==="build" && c.status==="PASS"))verify("FINAL-PATCH-31",le);
   }
-  const evaluated=n=>complete(n) && raw(n).checks.some(c=>{
+  const evaluated=n=>(complete(n) || (n===ai && nativePython) || (n===life && lifeNative)) && raw(n).checks.some(c=>{
     if(!c.required || !Number.isInteger(c.exitCode) || !["PASS","FAIL"].includes(c.status) || !c.command || !c.logPath)return false;
     const r=raw(n),local=relative(r.environment.cwd,c.logPath);
     if(!local.startsWith(`qe-results/logs/${r.runId}/`))return false;

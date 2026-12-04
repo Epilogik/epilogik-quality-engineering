@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { checkCandidate, inventory, json, sha, tally, tallyRequirements } from "./closure-accounting.mjs";
 import { requirements } from "./closure-requirements.mjs";
 import { evidenceMap } from "./closure-evidence-map.mjs";
+import { advancedReceipts, store } from "./closure-proof.mjs";
 import { runtimeFingerprint } from "../runner/dist/runtime-identity.js";
 if(process.platform!=="linux") throw new Error("Generate closure records in the Linux execution environment");
 const central=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -27,10 +28,10 @@ const candidateRecord=data("local-candidate.json");
 const candidateIntegrity=checkCandidate(candidateRecord,central,version,runtime);
 const candidate=candidateIntegrity.verified?candidateRecord:null;
 const lifeInventory=data("lifeos-test-inventory.json");
-const diskVerdicts=evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version});
+const archivedMeasurements=advancedReceipts(store(out),runtime);
+const diskVerdicts=evidenceMap({rows,linux,runtime,faults,pilot,candidate,lifeInventory,out,central,workspace,version,archivedMeasurements});
 if(Object.keys(diskVerdicts).some(id=>!requirements.some(r=>r.id===id))) throw new Error("Unknown requirement in evidence mapping");
-const rtm=requirements.map(r=>({...r,status:"NOT_STARTED",evidence:[],...diskVerdicts[r.id],
-  ...(r.id==="CORE-10-NATIVE"?{status:"SUPERSEDED_BY_APPROVED_DECISION",evidence:["adr-linux-only-runtime.md"]}:{})}));
+const rtm=requirements.map(r=>({...r,...diskVerdicts[r.id]}));
 for(const r of rtm) for (const e of r.evidence) {
   if(!existsSync(resolve(out,e))) throw new Error(`Missing evidence ${r.id}: ${e}`);
 }
@@ -81,11 +82,13 @@ if(pythonProof?.restore?.pipCheckExit===0 && pythonProof.restore.pipCacheUsed===
   pythonProof.restore.localProjectsBuilt>0 && pythonProof.restore.lockSha256===sha(readFileSync(join(workspace,"products/ai/epilogik-ai/tests/quality/requirements-linux-py312.lock"))))
   cleanRecords.push({file:"python-consumer-run.json",outcome:"PASS"});
 const privateFeedBlocked=cleanRecords.some(r=>r.file==="clean-dotnet-audit-trusted.json" && r.outcome==="BLOCKED");
-const controls=data("capability-controls.json")||[];
+const launcherSha=sha(readFileSync(join(central,"scripts/host-qe.mjs")));
+const controls=[...readdirSync(out).filter(f=>/^capability-rc(?:-[\w-]+)?\.json$/.test(f)),"capability-controls.json"]
+  .flatMap(file=>(data(file)??[]).filter(c=>c.runId?c.runtimeSha256===runtime:c.launcherSha256===launcherSha).map(c=>({...c,file})));
 const images=dashboard.candidate?.images ?? data("local-images.json")?.images ?? [];
 const certified=id=>status(id)==="VERIFIED"?"CERTIFIED":status(id)==="BLOCKED"?"BLOCKED":"NOT CERTIFIED";
-const advancedDir=join(out,"advanced-evidence/lifeos");
-const advanced=existsSync(advancedDir)?readdirSync(advancedDir).filter(f=>f.endsWith(".json")).map(f=>json(join(advancedDir,f))).filter(r=>r.consumer==="life-os-core" && r.measured?.some(c=>c.id==="coverage"&&c.status==="PASS"&&c.structured?.evidenceValid)).sort((a,b)=>a.finishedAt.localeCompare(b.finishedAt)).at(-1):null;
+const advanced=archivedMeasurements.filter(x=>x.name==="life-os-core" && x.id==="coverage")
+  .map(x=>data(x.evidence[0])).sort((a,b)=>a.finishedAt.localeCompare(b.finishedAt)).at(-1);
 const lines=advanced?.measured?.find(c=>c.id==="coverage"&&c.status==="PASS")?.structured?.metrics?.lines;
 const applicationVerdict=r=>!r?.evidence?.candidateMatch?"NOT CERTIFIED":r.outcome==="BLOCKED"?"BLOCKED":r.evidence.gatePassed?"CERTIFIED WITH EXPLICIT LIMITATIONS":"NOT CERTIFIED";
 dashboard.verdicts={
@@ -94,7 +97,7 @@ dashboard.verdicts={
   "Native adapters":certified("FE-07"),"Coverage evidence":certified("FE-06"),"Reliability evidence":certified("REL-02"),
   "Semantic gate integrity":certified("FINAL-PATCH-12"),"Artifact security":certified("CORE-05"),
   "Docker capability integration":certified("FINAL-PATCH-22"),
-  "Dependency restoration":cleanRecords.some(r=>r.outcome==="BLOCKED")?"CERTIFIED WITH EXPLICIT LIMITATIONS":certified("FINAL-PATCH-24"),
+  "Dependency restoration":privateFeedBlocked && certified("FINAL-PATCH-25")==="CERTIFIED"?"CERTIFIED WITH EXPLICIT LIMITATIONS":certified("FINAL-PATCH-24"),
   "Report consistency":certified("CORE-07"),"Controlled enforcement":certified("FINAL-PATCH-33"),
   "LifeOS regression":lifeRun?.scope==="regression"?applicationVerdict(consumers.find(r=>r.name==="life-os-core")):"NOT CERTIFIED",
   ...Object.fromEntries(Object.keys(effects).map(n=>[n,applicationVerdict(consumers.find(r=>r.name===n))])),
@@ -132,7 +135,7 @@ dashboard.finalMetrics={
   ...Object.fromEntries(["epilogik-web","epilogik-ui","epilogik-ai"].map(name=>[`${name} gate and scope`,effects[name]?`${effects[name].gate} (${effects[name].scope}; ${effects[name].candidateMatch?"this runtime":"historical"})`:null])),
   "Controlled enforcement pilot":dashboard.controlledEnforcement===true?"PASS":null,"EQES technical readiness":dashboard.releaseReadiness,
   "Release publication authorization":dashboard.publication,"Global enforcement activation":dashboard.globalEnforcement};
-dashboard.capabilityControls=controls.map(c=>({id:c.id,exit:c.exit,gate:c.gate}));
+dashboard.capabilityControls=[...new Map(controls.map(c=>[c.id,{id:c.id,exit:c.exit,gate:c.gate,receipt:c.file}])).values()];
 write("02-workspace-inventory.json",{version,discovery:"Canonical top-level Git roots and nested platform/products checkouts. Umbrella and runner are not consumers.",counts:repos,repositories:rows});
 write("requirements.json",rtm);
 write("dashboard.json",dashboard);

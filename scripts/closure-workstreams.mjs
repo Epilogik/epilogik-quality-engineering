@@ -1,4 +1,6 @@
 import {dirname,join} from "node:path";
+import {execFileSync} from "node:child_process";
+import {sha} from "./closure-accounting.mjs";
 import {all,commit,consumerBytes,digest,positive,reportAt} from "./closure-proof.mjs";
 
 export function semanticProof({name,row,report,disk,ws}){
@@ -70,7 +72,14 @@ export function pythonRestore(p,row,ws){
 }
 export function cleanProof(r,row,ws){
   if(!row || !r || !["npm","dotnet"].includes(r.kind) || r.isolated!==true || r.cacheEntriesBefore!==0 || r.tlsVerification!==true ||
-    r.restoreIgnoreFailedSources!==false || !ws.matches(`${row.path}/${r.kind==="npm"?"package-lock.json":"nuget.config"}`,r.manifestSha256))return null;
+    r.restoreIgnoreFailedSources!==false || !commit(r.commit) || !digest(r.manifestSha256))return null;
+  const manifest=r.kind==="npm"?"package-lock.json":"nuget.config",root=join(ws.root,row.path);
+  // The restore harness builds a Git archive, not the live checkout. An LF
+  // blob and a CRLF checkout can legitimately have different SHA-256 values.
+  try{
+    const blob=execFileSync("git",["-c",`safe.directory=${root}`,"-C",root,"cat-file","blob",`${r.commit}:${manifest}`],{timeout:30000,maxBuffer:40_000_000,stdio:["ignore","pipe","pipe"]});
+    if(sha(blob)!==r.manifestSha256)return null;
+  }catch{return null;}
   if(r.outcome==="PASS" && r.exit===0 && positive(r.cacheEntriesAfter) && r.diagnostics?.some(x=>/added \d+ packages|Restored .*\.csproj/.test(x)))return "PASS";
   if(r.outcome==="BLOCKED" && r.exit>0 && r.operatorTrustedCaSupplied && !r.credentialSupplied && r.diagnostics?.some(x=>x.includes("401 (Unauthorized)")))return "BLOCKED";
   return null;

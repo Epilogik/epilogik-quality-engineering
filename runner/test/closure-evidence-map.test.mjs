@@ -7,7 +7,7 @@ import {dirname,join} from "node:path";
 import {sha} from "../../scripts/closure-accounting.mjs";
 import {evidenceMap} from "../../scripts/closure-evidence-map.mjs";
 import {advancedReceipts,store} from "../../scripts/closure-proof.mjs";
-import {capabilityControls,classifiedCurrent} from "../../scripts/closure-workstreams.mjs";
+import {capabilityControls,classifiedCurrent,cleanProof} from "../../scripts/closure-workstreams.mjs";
 
 const runtime="a".repeat(64),version="0.4.0",revision="b".repeat(40);
 function fixture(t){
@@ -25,6 +25,18 @@ function run(name){
     environment:{platform:"linux",cwd:"/project",runtimeSha256:runtime,configSha256:sha("config")},
     checks:[{id:"lint",required:true,status:"PASS",exitCode:0,command:"npm run lint",logPath:"/project/qe-results/logs/id-1/lint.log"}]};
 }
+test("closure evidence: frozen restore manifest, not checkout line endings or a substituted receipt",t=>{
+  const {root,put,d}=fixture(t),repo=join(root,"consumer"),manifest='{"lockfileVersion":3}\n';
+  put("consumer/package-lock.json",manifest);
+  const git=(...args)=>execFileSync("git",["-C",repo,"-c","user.email=test@invalid","-c","user.name=fixture","-c","core.autocrlf=false",...args],{encoding:"utf8"}).trim();
+  git("init","-q");git("add","package-lock.json");git("commit","-qm","fixture");
+  const receipt={kind:"npm",isolated:true,cacheEntriesBefore:0,cacheEntriesAfter:1,tlsVerification:true,
+    restoreIgnoreFailedSources:false,commit:git("rev-parse","HEAD"),manifestSha256:sha(manifest),outcome:"PASS",exit:0,diagnostics:["added 1 packages"]};
+  put("consumer/package-lock.json",manifest.replace("\n","\r\n"));
+  const check=r=>cleanProof(r,{path:"consumer"},d);
+  assert.equal(check(receipt),"PASS");assert.equal(check({...receipt,manifestSha256:sha(d.bytes("consumer/package-lock.json"))}),null);
+  assert.equal(check({...receipt,commit:"0".repeat(40)}),null);
+});
 test("closure evidence: empty inventories and free-standing PASS markers certify nothing",t=>{
   const {params,put}=fixture(t);put("product-defects.json",{outcome:"PASS"});put("execution-optimization-benchmark.md","PASS");
   const m=evidenceMap({...params,linux:{complete:true,runtimeSha256:runtime},faults:{runtimeSha256:runtime,summary:{complete:true}},pilot:{runtimeSha256:runtime,ok:true}});
